@@ -14,6 +14,7 @@ import {
   ChallengeActionKey,
   Flag
 } from '../shared/services/api.service';
+import { challengePath } from '../shared/utils/challenge-url';
 
 type AdminTab = 'dashboard' | 'users' | 'content' | 'flags' | 'actions' | 'cases' | 'donations';
 type ContentTab = 'ideas' | 'comments' | 'challenges';
@@ -35,6 +36,7 @@ const ACTION_LABELS: Record<ChallengeActionKey, string> = {
 })
 export class Admin implements OnInit {
   private apiService = inject(ApiService);
+  readonly challengePath = challengePath;
 
   activeTab = signal<AdminTab>('dashboard');
   activeContentTab = signal<ContentTab>('ideas');

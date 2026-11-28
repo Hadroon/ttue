@@ -22,7 +22,10 @@ import { handleAdminStats, handleAdminGetUsers, handleAdminUpdateUser, handleAdm
 import { handleCreateFlag, handleDeleteFlag, handleCheckFlag } from "./routes/flags";
 import { handleFollowUser, handleGetCivicProfile, handleGetDomains, handleGetFollowingUpdates, handleGetUserActivity, handleGetUserReputation, handleUnfollowUser } from "./routes/profiles";
 import { handleGetPublicStats } from "./routes/stats";
+import { handleFollowChallenge, handleGetChallengeFollow, handleGetNotificationSettings, handleUnfollowChallenge, handleUnsubscribe, handleUpdateNotificationSettings } from "./routes/notifications";
 import { injectSocialMeta } from "./utils/social-meta";
+import { handleRobotsTxt, handleSitemapXml } from "./utils/seo";
+import { redirectLegacyChallengeUrl } from "./utils/legacy-challenge-redirect";
 
 // Log configuration on startup
 logConfig();
@@ -103,6 +106,16 @@ serve({
       }
       if (url.pathname === "/api/users/me/following-updates" && req.method === "GET") {
         return handleGetFollowingUpdates(req);
+      }
+      // Email notification settings; unsubscribe works without sign-in through a signed token
+      if (url.pathname === "/api/users/me/notifications" && req.method === "GET") {
+        return handleGetNotificationSettings(req);
+      }
+      if (url.pathname === "/api/users/me/notifications" && req.method === "PUT") {
+        return handleUpdateNotificationSettings(req);
+      }
+      if (url.pathname === "/api/notifications/unsubscribe" && req.method === "POST") {
+        return handleUnsubscribe(req);
       }
       if (url.pathname.match(/^\/api\/users\/[^/]+\/follow$/) && (req.method === "POST" || req.method === "DELETE")) {
         const username = decodeURIComponent(url.pathname.split("/")[3]);
@@ -233,6 +246,11 @@ serve({
       if (url.pathname.match(/^\/api\/challenges\/\d+\/comments$/) && req.method === "GET") {
         const challengeId = parseInt(url.pathname.split("/")[3]);
         return handleGetThreadComments(req, "challenge", challengeId);
+      }
+      if (url.pathname.match(/^\/api\/challenges\/\d+\/follow$/) && ["GET", "POST", "DELETE"].includes(req.method)) {
+        const challengeId = parseInt(url.pathname.split("/")[3]);
+        if (req.method === "GET") return handleGetChallengeFollow(req, challengeId);
+        return req.method === "POST" ? handleFollowChallenge(req, challengeId) : handleUnfollowChallenge(req, challengeId);
       }
       if (url.pathname === "/api/challenges/vote" && req.method === "POST") {
         return handleVoteChallenge(req);
@@ -391,6 +409,19 @@ serve({
         headers: { "Content-Type": "application/json" },
       });
     }
+
+    // Crawler documents, generated per request
+    if (url.pathname === "/robots.txt") {
+      return handleRobotsTxt(req);
+    }
+    if (url.pathname === "/sitemap.xml") {
+      return handleSitemapXml(req);
+    }
+
+    const legacyRedirect = await redirectLegacyChallengeUrl(req, url);
+    if (legacyRedirect) {
+      return legacyRedirect;
+    }
     
     // Serve static files
     try {
@@ -431,7 +462,7 @@ serve({
   },
 });
 
-// Serves index.html with per-page social preview tags
+// Serves index.html with per-page meta tags and a crawlable content snapshot
 async function serveIndexWithMeta(file: ReturnType<typeof Bun.file>, req: Request, url: URL): Promise<Response> {
   const html = await injectSocialMeta(await file.text(), req, url);
   return new Response(html, {

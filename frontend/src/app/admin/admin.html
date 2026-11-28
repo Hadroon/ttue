@@ -303,8 +303,7 @@
                 </td>
                 <td class="content-cell">
                   @if (flag.contentType === 'challenge') {
-                    <a [routerLink]="['/article-workbench']"
-                       [queryParams]="{challengeId: flag.contentId}"
+                    <a [routerLink]="challengePath(flag.contentId, flag.contentTitle)"
                        class="content-link"
                        target="_blank">
                       {{ truncate(flag.contentTitle ?? '(untitled)', 60) }}
@@ -367,8 +366,8 @@
             @for (r of visibleRecommendations(); track r.challengeId + ':' + r.actionKey) {
               <tr>
                 <td class="content-cell">
-                  <a [routerLink]="['/article-workbench']"
-                     [queryParams]="{ challengeId: r.challengeId, section: 'actions' }"
+                  <a [routerLink]="challengePath(r.challengeId, r.challengeTitle)"
+                     [queryParams]="{ section: 'actions' }"
                      class="content-link"
                      target="_blank">
                     {{ truncate(r.challengeTitle, 60) }}
@@ -439,8 +438,8 @@
                   }
                 </td>
                 <td class="content-cell">
-                  <a [routerLink]="['/article-workbench']"
-                     [queryParams]="{ challengeId: a.challengeId, section: 'actions' }"
+                  <a [routerLink]="challengePath(a.challengeId, a.challengeTitle)"
+                     [queryParams]="{ section: 'actions' }"
                      class="content-link"
                      target="_blank">
                     {{ truncate(a.challengeTitle, 50) }}
@@ -518,8 +517,8 @@
                 </td>
                 <td class="content-cell">
                   @if (d.challengeId) {
-                    <a [routerLink]="['/article-workbench']"
-                       [queryParams]="{ challengeId: d.challengeId, section: 'actions' }"
+                    <a [routerLink]="challengePath(d.challengeId, d.challengeTitle)"
+                       [queryParams]="{ section: 'actions' }"
                        class="content-link"
                        target="_blank">
                       {{ truncate(d.challengeTitle ?? '(untitled)', 60) }}

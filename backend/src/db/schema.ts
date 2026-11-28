@@ -20,6 +20,7 @@ export const users = pgTable("users", {
   isAdmin: boolean("is_admin").default(false).notNull(),
   lastLoginAt: timestamp("last_login_at"),
   previousLoginAt: timestamp("previous_login_at"), // Login before the current one; baseline for "since last login"
+  emailNotifications: boolean("email_notifications").default(true).notNull(), // Replies and followed-challenge emails
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => ({
@@ -216,6 +217,9 @@ export const challenges = pgTable("challenges", {
   tags: json("tags").$type<string[]>().default([]).notNull(),
   votes: integer("votes").default(0).notNull(),
   isMarked: boolean("is_marked").default(false).notNull(),
+  countryCode: text("country_code"), // ISO 3166-1 alpha-2, upper case; NULL = worldwide
+  place: text("place"), // free-text region or city, only set together with a country
+  language: text("language").default("en").notNull(), // ISO 639-1, lower case
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => ({
@@ -227,6 +231,8 @@ export const challenges = pgTable("challenges", {
   urgencyIdx: index("challenge_urgency_idx").on(table.urgency),
   votesIdx: index("challenge_votes_idx").on(table.votes),
   deadlineIdx: index("challenge_deadline_idx").on(table.deadline),
+  countryIdx: index("challenge_country_idx").on(table.countryCode),
+  languageIdx: index("challenge_language_idx").on(table.language),
 }));
 
 // Challenge votes table
@@ -239,6 +245,16 @@ export const challengeVotes = pgTable("challenge_votes", {
 }, (table) => ({
   challengeUserUnique: uniqueIndex("challenge_user_vote_unique").on(table.challengeId, table.userId),
   valueCheck: check("challenge_vote_value_check", sql`${table.value} = 1`),
+}));
+
+// Users following a challenge receive email notifications about its activity
+export const challengeFollows = pgTable("challenge_follows", {
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  challengeId: integer("challenge_id").notNull().references(() => challenges.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  pk: primaryKey({ columns: [table.userId, table.challengeId] }),
+  challengeIdx: index("challenge_follows_challenge_idx").on(table.challengeId),
 }));
 
 // Which community actions people recommend for a challenge (one vote per user per action)

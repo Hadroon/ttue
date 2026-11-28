@@ -12,7 +12,6 @@
   <div class="challenge-content">
     <div class="challenge-header">
       <!-- <div class="challenge-meta">
-        <span class="chip">{{ challenge.category }}</span>
         <span class="urgency-badge" [class]="getUrgencyClass(challenge.urgency)">
           {{ challenge.urgency }}
         </span>
@@ -26,10 +25,21 @@
 
     <div class="challenge-body">
       <div class="challenge-step-row">
-        <span class="step-badge">1. {{ challenge().type === 'proposal' ? 'Proposal' : 'Challenge' }}</span>
+        <span class="challenge-meta">
+          <span class="step-badge">1. {{ challenge().type === 'proposal' ? 'Proposal' : 'Challenge' }}</span>
+          @if (topic(); as topic) {
+          <button type="button" class="chip chip-filter" title="Show challenges in this topic" (click)="filterBy({ category: topic })">{{ topic }}</button>
+          }
+          @if (location(); as location) {
+          <button type="button" class="chip chip-filter location-chip" [title]="'Show challenges in ' + location" (click)="filterBy({ country: challenge().countryCode! })">{{ location }}</button>
+          }
+          @if (languageLabel(); as languageLabel) {
+          <button type="button" class="chip chip-filter language-chip" title="Show challenges in this language" [attr.lang]="challenge().language" (click)="filterBy({ language: challenge().language! })">{{ languageLabel }}</button>
+          }
+        </span>
         <span class="share-tools">
-          <app-share-button [title]="challenge().title" [text]="challenge().description" path="/article-workbench"
-            [queryParams]="{ challengeId: challenge().id }" ariaLabel="Share this challenge">
+          <app-share-button [title]="challenge().title" [text]="challenge().description" [path]="challengePath()"
+            ariaLabel="Share this challenge">
           </app-share-button>
           <app-content-actions-menu contentType="challenge" [contentId]="challenge().id"
             [contentLabel]="challenge().title">
@@ -43,8 +53,7 @@
           <span class="vote-count">{{ challenge().votes }}</span>
         </button>
         <h3>
-          <a class="challenge-title-link" [routerLink]="['/article-workbench']"
-            [queryParams]="{ challengeId: challenge().id }">
+          <a class="challenge-title-link" [routerLink]="challengePath()">
             {{ challenge().title }}
           </a>
         </h3>

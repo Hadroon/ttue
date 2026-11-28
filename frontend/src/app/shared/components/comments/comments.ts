@@ -11,6 +11,7 @@ import { ApiService, Comment as ApiComment } from '../../services/api.service';
 import { ContentActionsMenu } from '../content-actions-menu/content-actions-menu';
 import { ShareButton } from '../share-button/share-button';
 import { AutofocusDirective } from '../../directives/autofocus.directive';
+import { challengePath } from '../../utils/challenge-url';
 
 export type CommentSort = 'recent' | 'votes' | 'oldest' | 'replies';
 
@@ -37,6 +38,8 @@ export class Comments implements OnInit, OnChanges {
   @Input() autoLoad: boolean = false;
   // Where shared links to a comment should land; defaults to the challenge thread
   @Input() shareChallengeId?: string | number;
+  // Title of shareChallengeId, so shared links carry the readable slug
+  @Input() shareChallengeTitle?: string | null;
   @Input() shareSection: 'challenge' | 'draft' | 'ideas' = 'challenge';
   // Overrides the per-comment anchor (e.g. an idea thread shares the idea itself)
   @Input() shareFragment?: string;
@@ -60,6 +63,14 @@ export class Comments implements OnInit, OnChanges {
 
   get shareChallengeIdValue(): string | number | undefined {
     return this.shareChallengeId ?? (this.entityType === 'challenge' ? this.entityId : undefined);
+  }
+
+  sharePathFor(commentChallengeId?: string): string {
+    const id = this.shareChallengeIdValue;
+    if (id != null && id !== '') {
+      return challengePath(id, this.shareChallengeTitle);
+    }
+    return commentChallengeId ? challengePath(commentChallengeId) : '/challenges';
   }
 
   constructor() {

@@ -48,8 +48,6 @@ export class Home implements OnInit {
     this.isLoadingFeatured = true;
     this.apiService.getFeaturedChallenge().subscribe({
       next: (featuredList) => {
-        console.log('Loaded featured challenges:', featuredList);
-        
         const challengesList: Challenge[] = [];
         const ideasMap = new Map<number, Idea[]>();
         const ideaCountMap = new Map<number, number>();
@@ -63,7 +61,6 @@ export class Home implements OnInit {
             deadline: featured.challenge.deadline ? new Date(featured.challenge.deadline) : undefined
           };
           challengesList.push(challenge);
-          console.log('✅ Processed featured challenge:', challenge);
           ideaCountMap.set(challenge.id, featured.ideaCount);
           
           // Convert API Idea to component Idea model
@@ -82,10 +79,8 @@ export class Home implements OnInit {
               voted: featured.topIdea.voted || false
             };
             ideasMap.set(challenge.id, [idea]);
-            console.log('✅ Set idea for challenge', challenge.id, ':', [idea]);
           } else {
             ideasMap.set(challenge.id, []);
-            console.log('⚠️ No top idea found for challenge', challenge.id);
           }
           
           // Convert API Comments to component Comment model
@@ -101,7 +96,6 @@ export class Home implements OnInit {
             voted: c.voted || false
           }));
           commentsMap.set(challenge.id, comments);
-          console.log('✅ Set comments for challenge', challenge.id, ':', comments);
         });
         
         this.featuredChallenges.set(challengesList);
@@ -133,7 +127,6 @@ export class Home implements OnInit {
     }
     this.apiService.voteChallenge(challengeId).subscribe({
       next: (response: { message: string; voted: boolean }) => {
-        console.log('Vote response for challenge', challengeId, ':', response);
         const voted = response.voted;
         this.featuredChallenges.update(challenges => 
           challenges.map(c => 
@@ -190,11 +183,9 @@ export class Home implements OnInit {
     if (!this.authGuard.requireAuth('vote on this idea')) {
       return;
     }
-    console.log('Voting on idea:', ideaId);
     const postId = parseInt(ideaId);
     this.apiService.voteIdea(postId).subscribe({
       next: (response: { message: string; score: number; voted: boolean }) => {
-        console.log('Vote response for idea', ideaId, ':', response);
         const voted = response.voted;
         this.featuredIdeasMap.update(ideasMap => {
           const newMap = new Map(ideasMap);
@@ -222,7 +213,6 @@ export class Home implements OnInit {
     const commentIdNum = parseInt(commentId);
     this.apiService.voteComment(commentIdNum).subscribe({
       next: (response: { message: string; score: number; voted: boolean }) => {
-        console.log('Vote response for comment', commentId, ':', response);
         const voted = response.voted;
         this.featuredCommentsMap.update(commentsMap => {
           const newMap = new Map(commentsMap);
@@ -255,21 +245,6 @@ export class Home implements OnInit {
     return this.featuredCommentsMap().get(challengeId) || [];
   }
 
-  onChallengeClick(challengeId: number) {
-    console.log('Challenge clicked:', challengeId);
-    // Navigate to challenge detail page or open modal
-  }
-
-  onIdeaClick(ideaId: string) {
-    console.log('Idea clicked:', ideaId);
-    // Navigate to idea detail page or open modal
-  }
-
-  onViewAllComments(challengeId: number) {
-    console.log('View all comments for challenge:', challengeId);
-    // Navigate to full discussion page
-  }
-
   openDonationModal() {
     this.dialog.open(DonationModalComponent, {
       width: '520px',
@@ -286,7 +261,6 @@ export class Home implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result && result.success) {
-        console.log('Challenge created:', result.challenge);
         // Reload challenges to show the new one
         this.loadFeaturedChallenge();
       }

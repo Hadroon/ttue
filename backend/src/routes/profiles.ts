@@ -3,6 +3,7 @@ import { db } from "../db";
 import {
   challengeDraftProposals,
   challengeDrafts,
+  challengeFollows, // CHANGE: followed challenges are listed in the profile "Following" tab
   challenges,
   comments,
   domains,
@@ -14,6 +15,7 @@ import {
 } from "../db/schema";
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { CIVIC_RANKS, getCivicRank, getNextCivicRank } from "../services/reputation";
+import { limitWrite } from "../utils/rate-limit";
 
 const DEFAULT_PAGE_SIZE = 20;
 const MAX_PAGE_SIZE = 50;
@@ -41,6 +43,7 @@ async function findUserByUsername(username: string) {
       location: users.location,
       websiteUrl: users.websiteUrl,
       reputation: users.reputation,
+      emailNotifications: users.emailNotifications,
       createdAt: users.createdAt,
     })
     .from(users)
@@ -286,6 +289,7 @@ export async function handleGetCivicProfile(req: Request, username: string): Pro
         websiteUrl: user.websiteUrl,
         joinedAt: user.createdAt,
         email: isOwner ? user.email : undefined,
+        emailNotifications: isOwner ? user.emailNotifications : undefined,
       },
       isOwner,
       civicStatus: {
@@ -356,6 +360,11 @@ async function getFollowerCount(userId: number): Promise<number> {
 async function changeFollow(req: Request, username: string, follow: boolean): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  // Unfollowing (DELETE) stays unlimited, like other removals; capping follows already bounds churn
+  if (follow) {
+    const limited = limitWrite(authResult.user.userId, "follow");
+    if (limited) return limited;
+  }
 
   try {
     const target = await findUserByUsername(username);
@@ -420,7 +429,27 @@ export async function handleGetFollowingUpdates(req: Request): Promise<Response>
       LIMIT 50
     `);
 
-    return Response.json({ since: viewer.previousLoginAt ?? viewer.createdAt, items: Array.from(rows) });
+    // CHANGE: challenges the viewer follows (alongside the people they follow), newest follow first
+    const followedChallenges = await db
+      .select({
+        id: challenges.id,
+        title: challenges.title,
+        type: challenges.type,
+        votes: challenges.votes,
+        domainName: domains.name,
+        followedAt: challengeFollows.createdAt,
+      })
+      .from(challengeFollows)
+      .innerJoin(challenges, eq(challenges.id, challengeFollows.challengeId))
+      .innerJoin(domains, eq(domains.id, challenges.domainId))
+      .where(eq(challengeFollows.userId, viewerId))
+      .orderBy(desc(challengeFollows.createdAt));
+
+    return Response.json({
+      since: viewer.previousLoginAt ?? viewer.createdAt,
+      items: Array.from(rows),
+      challenges: followedChallenges,
+    });
   } catch (error) {
     console.error("Get following updates error:", error);
     return Response.json({ error: "Failed to get updates from followed users" }, { status: 500 });

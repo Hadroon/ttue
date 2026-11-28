@@ -22,6 +22,20 @@
       "when": 1795768492989,
       "tag": "0002_email_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795781038940,
+      "tag": "0003_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795793909724,
+      "tag": "0004_challenge_location_language",
+      "breakpoints": true
     }
   ]
 }

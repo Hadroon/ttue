@@ -1,10 +1,6 @@
 <!-- ===== Header ===== -->
 <app-header></app-header>
 <main id="main" role="main">
-  <!-- ===== Filter bar ===== -->
-  <section>
-    <!-- Here comes the filter bar -->
-  </section>
   <!-- ===== Ideas & Challenges ===== -->
   <section class="ideas-challenges" id="ideas-challenges">
     <div class="container">
@@ -33,6 +29,62 @@
             <mat-option value="proposal">Proposals</mat-option>
           </mat-select>
         </mat-form-field>
+        <mat-form-field class="toolbar-topic" appearance="outline" subscriptSizing="dynamic">
+          <mat-select aria-label="Filter by topic" [value]="categoryFilter()" (selectionChange)="categoryFilter.set($event.value)">
+            <mat-option value="">All topics</mat-option>
+            @for (category of categories; track category) {
+              <mat-option [value]="category">{{ category }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="toolbar-topic" appearance="outline" subscriptSizing="dynamic">
+          <mat-select aria-label="Filter by civic domain" [value]="domainFilter()" (selectionChange)="domainFilter.set($event.value)">
+            <mat-option value="">All civic domains</mat-option>
+            @for (domain of domains(); track domain.slug) {
+              <mat-option [value]="domain.slug">{{ domain.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="toolbar-country" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>public</mat-icon>
+          <input #countryInput matInput placeholder="All countries" aria-label="Filter by country" autocomplete="off"
+            [value]="countrySearch()" (input)="onCountrySearch(countryInput.value)" [matAutocomplete]="countryAuto">
+          <mat-autocomplete #countryAuto autoActiveFirstOption [displayWith]="countryLabel"
+            (optionSelected)="selectCountryFilter($event.option.value)">
+            @for (country of countryOptions(); track country.code) {
+              <mat-option [value]="country.code">{{ country.name }}</mat-option>
+            }
+          </mat-autocomplete>
+          @if (countrySearch()) {
+            <button matIconButton matSuffix type="button" aria-label="Clear country" (click)="clearCountryFilter()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+        <mat-form-field class="toolbar-language" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>translate</mat-icon>
+          <input #languageInput matInput placeholder="All languages" aria-label="Filter by language" autocomplete="off"
+            [value]="languageSearch()" (input)="onLanguageSearch(languageInput.value)" [matAutocomplete]="languageAuto">
+          <mat-autocomplete #languageAuto autoActiveFirstOption [displayWith]="languageLabel"
+            (optionSelected)="selectLanguageFilter($event.option.value)">
+            @for (language of languageOptions(); track language.code) {
+              <mat-option [value]="language.code" [attr.lang]="language.code">{{ language.name }}</mat-option>
+            }
+          </mat-autocomplete>
+          @if (languageSearch()) {
+            <button matIconButton matSuffix type="button" aria-label="Clear language" (click)="clearLanguageFilter()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+        <mat-form-field class="toolbar-sort" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>sort</mat-icon>
+          <mat-select aria-label="Sort challenges" [value]="sortOrder()" (selectionChange)="sortOrder.set($event.value)">
+            <mat-option value="top">Top</mat-option>
+            <mat-option value="new">New</mat-option>
+            <mat-option value="active">Active</mat-option>
+          </mat-select>
+        </mat-form-field>
         <mat-form-field class="toolbar-date" appearance="outline" subscriptSizing="dynamic">
           <mat-date-range-input [rangePicker]="rangePicker" aria-label="Created between">
             <input matStartDate placeholder="From" [value]="fromDate()" (dateChange)="fromDate.set($event.value)">
@@ -56,6 +108,23 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-toolbar>
+      <div class="loading-bar">
+        @if (isLoading()) {
+          <mat-progress-bar mode="indeterminate" aria-label="Loading challenges"></mat-progress-bar>
+        }
+      </div>
+      @if (activeFilterChips().length) {
+        <mat-chip-set class="selected-tags" aria-label="Active filters">
+          @for (chip of activeFilterChips(); track chip.key) {
+            <mat-chip (removed)="chip.remove()">
+              {{ chip.label }}
+              <button matChipRemove [attr.aria-label]="'Remove filter ' + chip.label">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip>
+          }
+        </mat-chip-set>
+      }
       @if (selectedTags().length) {
         <mat-chip-set class="selected-tags" aria-label="Selected tags">
           @for (tag of selectedTags(); track tag) {
@@ -83,14 +152,7 @@
       }
 
       <!-- Challenges Tab -->
-        <div class="challenges-grid">
-          <!-- Debug info -->
-          <div style="display: none;">
-            Data count: {{ challengesData().length }} | 
-            Computed count: {{ challenges().length }} |
-            Loading: {{ isLoading() }}
-          </div>
-          
+        <div class="challenges-grid" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
           @for (item of challenges(); track item.challenge.id) {
             <app-challenge-item 
               [challenge]="item.challenge" 
@@ -105,7 +167,12 @@
           
           @if (challenges().length === 0 && !isLoading()) {
             <div class="empty-state">
-              <p>No challenges yet. Be the first to create one!</p>
+              @if (hasActiveFilters()) {
+                <p>No challenges match these filters.</p>
+                <button type="button" class="btn secondary" (click)="clearFilters()">Clear filters</button>
+              } @else {
+                <p>No challenges yet. Be the first to create one!</p>
+              }
             </div>
           }
         </div>
@@ -118,7 +185,8 @@
         }
         
         @if (isLoading()) {
-          <div class="loading-indicator">
+          <div class="loading-indicator" role="status">
+            <mat-spinner diameter="32"></mat-spinner>
             <p>Loading challenges...</p>
           </div>
         }
@@ -150,7 +218,7 @@
         <li class="badge">🪟 Nothing hidden, nothing sold</li>
         <li class="badge">🌍 One planet, one conversation</li>
         <li class="badge">🌱 A shared future, built together</li>
-        <li class="badge">⚖️ One person, one vote</li>
+        <li class="badge">⚖️ One account, one vote</li>
         <li class="badge">🕊️ Every voice, equal standing</li>
       </ul>
       <p class="fineprint">Designed to elevate thoughtful contributions — not volume.</p>
@@ -161,10 +229,10 @@
   <section class="section cta" id="cta">
     <div class="container cta-inner">
       <h2>Ready to propose something better?</h2>
-      <p>Draft a law in minutes with guidance and real-time feedback.</p>
+      <p>Draft a challenge in minutes with simple guidance.</p>
       <div>
-        <a class="btn primary lg" href="#create">Create proposal</a>
-        <a class="btn secondary lg" href="#learn">Learn more</a>
+        <a class="btn primary lg" routerLink="/add-challenge">Add challenge</a>
+        <a class="btn secondary lg" routerLink="/how-it-works">How it works</a>
       </div>
     </div>
   </section>

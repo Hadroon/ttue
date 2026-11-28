@@ -255,10 +255,21 @@ main {
 
 .field-row.two {
   grid-template-columns: repeat(2, 1fr);
+  align-items: start;
 }
 
 .field-row.three {
   grid-template-columns: repeat(3, 1fr);
+}
+
+/* Hints in this row are dynamic and may wrap, so the row reserves its own space below */
+.field-row.location-row {
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+.hint-warning {
+  color: #ef4444;
 }
 
 .full-width,
@@ -427,6 +438,10 @@ main {
 
   .error-message {
     margin: 0 16px 16px;
+  }
+
+  .field-row.location-row {
+    gap: 16px;
   }
 
   .form-actions {

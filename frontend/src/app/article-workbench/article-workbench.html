@@ -8,16 +8,39 @@
       <header class="challenge-header">
         <div class="share-row">
           <span class="category-badge">{{ challenge()!.type === 'proposal' ? 'Proposal' : 'Challenge' }}</span>
-          <app-share-button
-            [title]="challenge()!.title"
-            [text]="challenge()!.description"
-            path="/article-workbench"
-            [queryParams]="{ challengeId: challengeId(), section: 'challenge' }"
-            label="Share"
-            ariaLabel="Share this challenge">
-          </app-share-button>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="follow-button"
+              [class.is-following]="following()"
+              [attr.aria-pressed]="following()"
+              [attr.aria-label]="'Follow this challenge (' + followerCount() + (followerCount() === 1 ? ' follower)' : ' followers)')"
+              [disabled]="followBusy()"
+              [title]="following() ? 'Stop email updates about this challenge' : 'Get email updates about new ideas, comments and draft changes'"
+              (click)="toggleFollow()">
+              <span>{{ following() ? 'Following' : 'Follow' }}</span>
+              <span class="follow-count">{{ followerCount() }}</span>
+            </button>
+            <app-share-button
+              [title]="challenge()!.title"
+              [text]="challenge()!.description"
+              [path]="sharePath()"
+              [queryParams]="{ section: 'challenge' }"
+              label="Share"
+              ariaLabel="Share this challenge">
+            </app-share-button>
+          </div>
         </div>
-        <h1 class="document-title">{{ challenge()!.title }}</h1>
+        @if (followError()) {
+          <p class="follow-error" role="alert">{{ followError() }}</p>
+        }
+        <h1 class="document-title" [attr.lang]="challenge()!.language || 'en'">{{ challenge()!.title }}</h1>
+        <div class="challenge-tags" aria-label="Challenge details">
+          @for (chip of detailChips(); track chip.label) {
+            <button type="button" class="tag" [attr.title]="'Show challenges: ' + chip.label" (click)="openFilter(chip.query)">{{ chip.label }}</button>
+          }
+          @if (challenge()!.place) { <span class="challenge-place">{{ challenge()!.place }}</span> }
+        </div>
       </header>
     }
     <div class="page-nav">
@@ -63,10 +86,10 @@
           <p class="document-body" style="color: var(--color-error, red);">{{ challengeError() }}</p>
         } @else {
           <h1 class="document-title">Compose long-form proposals with precision.</h1>
-          <p class="document-body">Use the workbench to craft evidence-rich drafts, compare revisions, and prepare your article for expert review before it reaches the community feed.</p>
+          <p class="document-body">Use the workbench to craft evidence-rich drafts and compare revisions before they reach the community feed. Expert review is planned.</p>
         }
 
-        <div class="editor-controls">
+        <!-- <div class="editor-controls">
           <div class="action-buttons">
             <button type="button" class="btn primary" (click)="publishDraft()" [disabled]="savingDraft()">
               {{ savingDraft() ? 'Publishing...' : 'Publish current draft' }}
@@ -83,7 +106,7 @@
             <li class="stat-item"><span aria-hidden="true">✂️</span> {{ diffStats().removed }} words trimmed</li>
             <li class="stat-item"><span aria-hidden="true">🕒</span> {{ revisions().length }} tracked revisions</li>
           </ul>
-        </div>
+        </div> -->
       </article>
 
       @if (challengeId() != null) {
@@ -95,6 +118,7 @@
               [entityId]="challengeId()!"
               entityType="challenge"
               [shareChallengeId]="challengeId() ?? undefined"
+              [shareChallengeTitle]="challenge()?.title"
               [allComments]="challengeComments()"
               [parentIsMarked]="!!challenge()?.isMarked"
               [serverPaging]="true"
@@ -128,8 +152,8 @@
             <app-share-button
               [title]="'Draft bill: ' + (challenge()?.title ?? '')"
               [text]="backendDraft()?.content ?? challenge()?.description ?? ''"
-              path="/article-workbench"
-              [queryParams]="{ challengeId: challengeId(), section: 'draft' }"
+              [path]="sharePath()"
+              [queryParams]="{ section: 'draft' }"
               label="Share"
               ariaLabel="Share this draft bill">
             </app-share-button>
@@ -354,6 +378,7 @@
       } @else {
         <app-challenge-ideas
           [challengeId]="challengeId() ?? ''"
+          [challengeTitle]="challenge()?.title"
           [allIdeas]="mappedIdeas()"
           [compact]="false"
           [showStepBadge]="false"
@@ -413,7 +438,7 @@
       }
 
       @if (activeSection() === 'draft' && backendDraft(); as draft) {
-          <app-comments [entityId]="draft.id" entityType="draft" [autoLoad]="true" [shareChallengeId]="challengeId() ?? undefined" shareSection="draft"></app-comments>
+          <app-comments [entityId]="draft.id" entityType="draft" [autoLoad]="true" [shareChallengeId]="challengeId() ?? undefined" [shareChallengeTitle]="challenge()?.title" shareSection="draft"></app-comments>
       }
 
       @if (activeSection() === 'draft') {
@@ -425,21 +450,6 @@
       }
   </div>
   </section>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div>
-        <a class="brand" routerLink="/">
-          <span class="brand-logo" aria-hidden="true">⚖️</span>
-          <span class="brand-text">Time to unite Earth</span>
-        </a>
-        <p class="fineprint">Collaborative drafting tools for accountable civic legislation.</p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#guides">Guides</a>
-        <a href="#policies">Policies</a>
-        <a href="#support">Support</a>
-      </nav>
-    </div>
-  </footer>
 </main>
+
+<app-footer />

@@ -76,8 +76,8 @@
                 <app-share-button
                   [title]="'Comment by ' + comment.author"
                   [text]="comment.content"
-                  path="/article-workbench"
-                  [queryParams]="{ challengeId: shareChallengeIdValue ?? comment.challengeId, section: shareSection }"
+                  [path]="sharePathFor(comment.challengeId)"
+                  [queryParams]="{ section: shareSection }"
                   [fragment]="shareFragment ?? 'comment-' + comment.id"
                   ariaLabel="Share this comment">
                 </app-share-button>
@@ -158,8 +158,8 @@
                         <app-share-button
                           [title]="'Reply by ' + reply.author"
                           [text]="reply.content"
-                          path="/article-workbench"
-                          [queryParams]="{ challengeId: shareChallengeIdValue ?? reply.challengeId, section: shareSection }"
+                          [path]="sharePathFor(reply.challengeId)"
+                          [queryParams]="{ section: shareSection }"
                           [fragment]="shareFragment ?? 'comment-' + reply.id"
                           ariaLabel="Share this reply">
                         </app-share-button>

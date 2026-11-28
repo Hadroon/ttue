@@ -110,11 +110,65 @@
   margin: 0;
 }
 
+.challenge-header .challenge-place {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .share-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.follow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.follow-button:hover:not(:disabled) {
+  background: var(--border);
+  color: var(--brand);
+}
+
+.follow-button.is-following {
+  border-color: #0d9488;
+  color: #0d9488;
+}
+
+.follow-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.follow-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.follow-error {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: #b91c1c;
 }
 
 .category-badge {
@@ -1016,10 +1070,6 @@
   color: var(--muted);
 }
 
-.site-footer {
-  margin-top: 40px;
-}
-
 @media (max-width: 1080px) {
   .compose-grid {
     grid-template-columns: 1fr;
@@ -1186,4 +1236,31 @@
   outline: none;
   border-color: var(--primary, #2563eb);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.challenge-header .challenge-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.challenge-header .tag {
+  background: var(--panel);
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.challenge-header .tag:hover {
+  color: var(--text);
+}
+
+.challenge-header .challenge-tags .challenge-place {
+  margin: 0;
 }

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,11 +10,22 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { SigninModalComponent } from '../shared/components/signin-modal/signin-modal';
 import { AuthService } from '../shared/services/auth.service';
 import { ApiService, ChallengeType } from '../shared/services/api.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { CivicDomain } from '../shared/models/civic-profile';
+import { CHALLENGE_CATEGORIES, GENERAL_CIVIC_DOMAIN_SLUG, categoryToDomainSlug } from '../shared/constants/challenge-categories';
+import { filterCountries, findCountry } from '../shared/constants/countries';
+
+const EARTH_LABEL = 'Earth';
+import { LANGUAGES, preferredLanguage } from '../shared/constants/languages';
+
+function browserLanguages(): readonly string[] {
+  if (typeof navigator === 'undefined') return [];
+  return navigator.languages?.length ? navigator.languages : [navigator.language].filter(Boolean);
+}
 
 @Component({
   selector: 'app-add-challenge',
@@ -28,7 +39,8 @@ import { CivicDomain } from '../shared/models/civic-profile';
     MatSelectModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatChipsModule
+    MatChipsModule,
+    MatAutocompleteModule
   ],
   templateUrl: './add-challenge.html',
   styleUrl: './add-challenge.css'
@@ -43,18 +55,21 @@ export class AddChallenge implements OnInit {
   readonly isAuthenticated = signal(false);
   isLoading = false;
 
-  // Category, domain, urgency and reward pool are hidden in the form for now,
-  // but the backend still requires them, so sensible defaults are submitted.
+  // Urgency and reward pool are hidden in the form for now,
+  // but the backend still requires urgency, so a sensible default is submitted.
   challenge = {
     type: 'challenge' as ChallengeType,
-    category: 'Other',
-    domainSlug: 'general-civic',
+    category: '',
+    domainSlug: '',
     title: '',
     description: '',
     urgency: 'Medium',
     rewardPool: '',
     deadline: null as Date | null,
-    tags: [] as string[]
+    tags: [] as string[],
+    countryCode: null as string | null,
+    place: '',
+    language: preferredLanguage(browserLanguages())
   };
 
   readonly typeOptions: { value: ChallengeType; label: string; icon: string; description: string }[] = [
@@ -62,20 +77,24 @@ export class AddChallenge implements OnInit {
     { value: 'proposal', label: 'Proposal', icon: '💡', description: 'Put forward a concrete change or solution.' }
   ];
 
-  categories = [
-    'Environment',
-    'Health',
-    'Education',
-    'Economy',
-    'Technology',
-    'Social',
-    'Infrastructure',
-    'Other'
-  ];
+  readonly categories = CHALLENGE_CATEGORIES;
+  readonly languages = LANGUAGES;
+
+  // Text typed into the country field; only a picked list entry sets challenge.countryCode
+  readonly countryQuery = signal('');
+  // "Earth" (first in the list) means worldwide: it is stored as no country
+  readonly countryOptions = computed(() => {
+    const term = this.countryQuery().trim().toLowerCase();
+    const earth = !term || EARTH_LABEL.toLowerCase().includes(term) ? [{ code: '', name: EARTH_LABEL }] : [];
+    return [...earth, ...filterCountries(this.countryQuery())];
+  });
+  readonly isEarthSelected = computed(() => this.countryQuery().trim().toLowerCase() === EARTH_LABEL.toLowerCase());
 
   urgencyLevels = ['Low', 'Medium', 'High', 'Critical'];
   readonly domains = signal<CivicDomain[]>([]);
   readonly domainsLoading = signal(true);
+  // Once the author picks a domain themselves, topic changes no longer overwrite it
+  private domainChosenManually = false;
 
   readonly minDeadline = (() => {
     const today = new Date();
@@ -84,11 +103,12 @@ export class AddChallenge implements OnInit {
   })();
 
   tagInput = '';
-  isSubmitting = false;
-  errorMessage = '';
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal('');
 
   ngOnInit() {
     this.checkAuthentication();
+    this.loadDomains();
   }
 
   private loadDomains() {
@@ -98,11 +118,43 @@ export class AddChallenge implements OnInit {
         this.domainsLoading.set(false);
       },
       error: () => {
-        this.domains.set([{ id: 0, slug: 'general-civic', name: 'General Civic', description: null }]);
-        this.challenge.domainSlug = 'general-civic';
+        this.domains.set([{ id: 0, slug: GENERAL_CIVIC_DOMAIN_SLUG, name: 'General Civic', description: null }]);
+        this.challenge.domainSlug = GENERAL_CIVIC_DOMAIN_SLUG;
+        this.domainChosenManually = true;
         this.domainsLoading.set(false);
       }
     });
+  }
+
+  onCategoryChange(category: string) {
+    this.challenge.category = category;
+    if (!this.domainChosenManually) {
+      this.challenge.domainSlug = category ? categoryToDomainSlug(category) : '';
+    }
+  }
+
+  onDomainSelected() {
+    this.domainChosenManually = true;
+  }
+
+  // Typing selects a country only on an exact name match; clearing the field also clears the place
+  onCountryInput(text: string) {
+    this.countryQuery.set(text);
+    this.challenge.countryCode = findCountry(text)?.code ?? null;
+    if (!text.trim()) {
+      this.challenge.place = '';
+    }
+  }
+
+  onCountryBlur() {
+    if (this.isEarthSelected()) {
+      this.countryQuery.set(EARTH_LABEL);
+      return;
+    }
+    const match = findCountry(this.countryQuery());
+    if (match) {
+      this.countryQuery.set(match.name);
+    }
   }
 
   checkAuthentication() {
@@ -135,7 +187,7 @@ export class AddChallenge implements OnInit {
     const tag = this.tagInput.trim();
     if (tag && !this.challenge.tags.includes(tag)) {
       if (this.challenge.tags.length >= 10) {
-        this.errorMessage = 'You can add at most 10 tags';
+        this.errorMessage.set('You can add at most 10 tags');
         return;
       }
       this.challenge.tags.push(tag);
@@ -152,21 +204,25 @@ export class AddChallenge implements OnInit {
       return;
     }
     if (!this.challenge.title || !this.challenge.description) {
-      this.errorMessage = 'Please fill in all required fields';
+      this.errorMessage.set('Please fill in all required fields');
       return;
     }
     if (this.challenge.deadline && this.challenge.deadline < this.minDeadline) {
-      this.errorMessage = 'Deadline cannot be in the past';
+      this.errorMessage.set('Deadline cannot be in the past');
       return;
     }
     // The description is stored as HTML, so the limit includes formatting markup.
     if (this.challenge.description.length > 5000) {
-      this.errorMessage = 'Description is too long (max 5000 characters including formatting)';
+      this.errorMessage.set('Description is too long (max 5000 characters including formatting)');
+      return;
+    }
+    if (this.countryQuery().trim() && !this.challenge.countryCode && !this.isEarthSelected()) {
+      this.errorMessage.set('Please choose a country from the list, or leave it empty for a worldwide challenge');
       return;
     }
 
-    this.isSubmitting = true;
-    this.errorMessage = '';
+    this.isSubmitting.set(true);
+    this.errorMessage.set('');
 
     const challengeData = {
       type: this.challenge.type,
@@ -177,17 +233,19 @@ export class AddChallenge implements OnInit {
       urgency: this.challenge.urgency,
       rewardPool: this.challenge.rewardPool || undefined,
       deadline: this.challenge.deadline?.toISOString(),
-      tags: this.challenge.tags
+      tags: this.challenge.tags,
+      countryCode: this.challenge.countryCode,
+      place: this.challenge.countryCode ? this.challenge.place.trim() || null : null,
+      language: this.challenge.language
     };
 
     this.apiService.createChallenge(challengeData).subscribe({
       next: (response) => {
-        console.log('Challenge created:', response);
         this.router.navigate(['/challenges']);
       },
       error: (error) => {
-        this.isSubmitting = false;
-        this.errorMessage = error.error?.message || 'Failed to create challenge';
+        this.isSubmitting.set(false);
+        this.errorMessage.set(error.error?.error || error.error?.message || 'Failed to create challenge');
       }
     });
   }

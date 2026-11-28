@@ -29,6 +29,9 @@ export interface Challenge {
   votes: number;
   voted?: boolean;
   isMarked?: boolean;
+  countryCode?: string | null; // ISO 3166-1 alpha-2; null = worldwide
+  place?: string | null;
+  language?: string; // ISO 639-1
   createdAt: string;
   updatedAt: string;
 }

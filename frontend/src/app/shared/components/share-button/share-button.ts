@@ -20,7 +20,7 @@ export class ShareButton {
   /** Headline used as the shared title/subject */
   readonly title = input<string>('');
   readonly text = input<string>('');
-  /** App route to share, e.g. '/article-workbench' */
+  /** App route to share, e.g. '/c/12-clean-water' (see challengePath) */
   readonly path = input<string>('/');
   readonly queryParams = input<ShareParams>({});
   readonly fragment = input<string | null>(null);

@@ -1,9 +1,9 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, Inject, PLATFORM_ID, ViewChild, WritableSignal, signal, computed, effect, viewChild } from '@angular/core';
-import { RouterLink, ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
-import { Header } from '../shared/components';
+import { Header, Footer } from '../shared/components';
 import { ApiService, Challenge, ChallengeDraft, ChallengeDraftRevision, ChallengeDraftProposal, ChallengeLink, DraftVoteSummary, Idea } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
@@ -13,6 +13,10 @@ import { ShareButton } from '../shared/components/share-button/share-button';
 import { Actions } from './actions/actions';
 import { ChallengeLinks } from './links/challenge-links';
 import { Idea as BaseIdea, Comment as BaseComment } from '../shared/models/baseModels';
+import { challengeLink, challengePath, challengeSegment, parseChallengeId } from '../shared/utils/challenge-url';
+import { countryName } from '../shared/constants/countries';
+import { DEFAULT_LANGUAGE, languageName } from '../shared/constants/languages';
+import { combineLatest } from 'rxjs';
 
 type DiffKind = 'added' | 'removed' | 'unchanged';
 
@@ -31,7 +35,7 @@ interface RevisionSnapshot {
 @Component({
   selector: 'app-article-workbench',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatTabsModule, Header, ChallengeIdeas, Comments, ShareButton, Actions, ChallengeLinks],
+  imports: [CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, Actions, ChallengeLinks],
   templateUrl: './article-workbench.html',
   styleUrl: './article-workbench.css'
 })
@@ -92,6 +96,30 @@ export class ArticleWorkbench implements AfterViewInit {
   readonly challenge: WritableSignal<Challenge | null> = signal(null);
   readonly loadingChallenge: WritableSignal<boolean> = signal(false);
   readonly challengeError: WritableSignal<string | null> = signal(null);
+  readonly sharePath = computed(() => challengePath(this.challengeId() ?? '', this.challenge()?.title));
+  // Clickable details under the title; each opens /challenges filtered by that value
+  readonly detailChips = computed(() => {
+    const c = this.challenge();
+    if (!c) return [];
+    const language = c.language || DEFAULT_LANGUAGE;
+    const chips: { label: string; query: Record<string, string> }[] = [
+      { label: c.countryCode ? countryName(c.countryCode) : 'Earth', query: { country: c.countryCode || 'global' } },
+      { label: languageName(language) ?? language, query: { language } },
+    ];
+    if (c.category) chips.push({ label: c.category, query: { category: c.category } });
+    if (c.domainSlug && c.domainName) chips.push({ label: c.domainName, query: { domain: c.domainSlug } });
+    return chips;
+  });
+
+  openFilter(query: Record<string, string>) {
+    this.router.navigate(['/challenges'], { queryParams: query });
+  }
+
+  // Follow state (followers get email notifications)
+  readonly following: WritableSignal<boolean> = signal(false);
+  readonly followerCount: WritableSignal<number> = signal(0);
+  readonly followBusy: WritableSignal<boolean> = signal(false);
+  readonly followError: WritableSignal<string | null> = signal(null);
 
   // Ideas state
   readonly ideas: WritableSignal<Idea[]> = signal([]);
@@ -196,21 +224,19 @@ export class ArticleWorkbench implements AfterViewInit {
       requestAnimationFrame(() => this.draftOverflows.set(el.scrollHeight > el.clientHeight + 1));
     });
     
-    // Read challengeId from query parameters and fetch challenge
-    this.route.queryParams.subscribe(params => {
+    // The id comes from /c/<id>-<slug>, or from ?challengeId= on the legacy route
+    combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(([params, query]) => {
       // Old ?section=comments links now land on the Challenge tab, which hosts its comments
-      const requested = params['section'];
+      const requested = query.get('section');
       const section = requested === 'diff' ? 'draft' : requested === 'comments' ? 'challenge' : requested;
-      if (['challenge', 'draft', 'ideas', 'links', 'actions'].includes(section)) {
+      if (section && ['challenge', 'draft', 'ideas', 'links', 'actions'].includes(section)) {
         this.activeSection.set(section);
       }
-      const id = params['challengeId'];
+      const id = parseChallengeId(params.get('slug')) ?? parseChallengeId(query.get('challengeId'));
       // Section-only query param changes must not refetch the challenge
-      if (id && Number(id) !== this.challengeId()) {
-        const numericId = Number(id);
-        this.challengeId.set(numericId);
-        console.log('Article Workbench loaded with challengeId:', id);
-        this.fetchChallenge(numericId);
+      if (id !== null && id !== this.challengeId()) {
+        this.challengeId.set(id);
+        this.fetchChallenge(id);
       }
     });
 
@@ -223,6 +249,7 @@ export class ArticleWorkbench implements AfterViewInit {
       this.loadIdeas();
       this.loadChallengeComments(challengeId);
       this.loadDraftVotes(challengeId);
+      this.loadFollow(challengeId);
     });
   }
 
@@ -234,7 +261,7 @@ export class ArticleWorkbench implements AfterViewInit {
       next: (challenge) => {
         this.challenge.set(challenge);
         this.loadingChallenge.set(false);
-        console.log('Challenge loaded:', challenge);
+        this.syncChallengeUrl(id, challenge.title);
         // Load draft after challenge is loaded
         this.loadDraft(id);
         // Load ideas after challenge is loaded
@@ -244,6 +271,7 @@ export class ArticleWorkbench implements AfterViewInit {
         // Load comments for this challenge
         this.loadChallengeComments(id);
         this.loadDraftVotes(id);
+        this.loadFollow(id);
       },
       error: (error) => {
         console.error('Error loading challenge:', error);
@@ -251,6 +279,20 @@ export class ArticleWorkbench implements AfterViewInit {
         this.loadingChallenge.set(false);
       }
     });
+  }
+
+  // Shows /c/<id>-<correct slug> once the title is known, without a new history entry; section and anchor stay
+  private syncChallengeUrl(id: number, title: string): void {
+    if (!this.isBrowser || this.challengeId() !== id) {
+      return;
+    }
+    const segment = challengeSegment(id, title);
+    const snapshot = this.route.snapshot;
+    if (snapshot.paramMap.get('slug') === segment) {
+      return;
+    }
+    const { challengeId: _, ...queryParams } = snapshot.queryParams;
+    this.router.navigate(challengeLink(id, title), { queryParams, preserveFragment: true, replaceUrl: true });
   }
 
   private loadDraft(challengeId: number): void {
@@ -264,7 +306,6 @@ export class ArticleWorkbench implements AfterViewInit {
         this.draftHtml.set(draft.content);
         this.previousDraft.set(draft.content);
         this.loadingDraft.set(false);
-        console.log('Draft loaded:', draft);
         
         // Update editor if it exists
         if (this.editorArea) {
@@ -281,7 +322,6 @@ export class ArticleWorkbench implements AfterViewInit {
         if (error.status === 404) {
           // No draft exists yet for this challenge
           this.noDraft.set(true);
-          console.log('No draft exists for this challenge yet');
         } else {
           console.error('Error loading draft:', error);
           this.draftError.set('Failed to load draft');
@@ -435,7 +475,6 @@ export class ArticleWorkbench implements AfterViewInit {
           if (response.type === 'proposal') {
             // Non-creator: a proposal was created instead
             this.savingDraft.set(false);
-            console.log('Proposal submitted successfully');
             // Reload proposals to show the new one
             this.loadProposals(challengeId);
             // Revert editor to current draft content (proposal doesn't change active draft)
@@ -448,7 +487,6 @@ export class ArticleWorkbench implements AfterViewInit {
             this.backendDraft.set(updatedDraft);
             this.previousDraft.set(content);
             this.savingDraft.set(false);
-            console.log('Draft saved successfully');
             // Reload revisions to show the new one
             this.loadRevisions(challengeId);
           }
@@ -468,7 +506,6 @@ export class ArticleWorkbench implements AfterViewInit {
           this.previousDraft.set(content);
           this.noDraft.set(false);
           this.savingDraft.set(false);
-          console.log('Draft created successfully');
         },
         error: (error: any) => {
           console.error('Error creating draft:', error);
@@ -593,7 +630,6 @@ export class ArticleWorkbench implements AfterViewInit {
     const editedContent = edited !== proposal.content ? edited : undefined;
     this.apiService.resolveDraftProposal(challengeId, proposal.id, action, editedContent).subscribe({
       next: (resolved: ChallengeDraftProposal) => {
-        console.log(`Proposal ${action}ed successfully`);
         this.selectedProposal.set(null);
         // Reload draft if accepted (content changed)
         if (action === 'accept') {
@@ -659,6 +695,49 @@ export class ArticleWorkbench implements AfterViewInit {
     this.supportVotes.set(summary.support);
     this.opposeVotes.set(summary.oppose);
     this.userVote.set(summary.myVote);
+  }
+
+  private loadFollow(challengeId: number): void {
+    this.apiService.getChallengeFollow(challengeId).subscribe({
+      next: (state) => {
+        this.following.set(state.following);
+        this.followerCount.set(state.followers);
+      },
+      error: (error: any) => console.error('Error loading follow state:', error)
+    });
+  }
+
+  toggleFollow(): void {
+    const challengeId = this.challengeId();
+    if (challengeId == null || this.followBusy()) {
+      return;
+    }
+    if (!this.authGuard.requireAuth('follow this challenge')) {
+      return;
+    }
+
+    const wasFollowing = this.following();
+    const previousCount = this.followerCount();
+    this.following.set(!wasFollowing);
+    this.followerCount.set(Math.max(0, previousCount + (wasFollowing ? -1 : 1)));
+    this.followBusy.set(true);
+    this.followError.set(null);
+    const request = wasFollowing
+      ? this.apiService.unfollowChallenge(challengeId)
+      : this.apiService.followChallenge(challengeId);
+    request.subscribe({
+      next: (state) => {
+        this.following.set(state.following);
+        this.followerCount.set(state.followers);
+        this.followBusy.set(false);
+      },
+      error: (error: any) => {
+        this.following.set(wasFollowing);
+        this.followerCount.set(previousCount);
+        this.followError.set(error?.error?.error ?? 'Could not update follow status.');
+        this.followBusy.set(false);
+      }
+    });
   }
 
   submitComment(): void {

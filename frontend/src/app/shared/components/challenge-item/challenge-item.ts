@@ -52,12 +52,6 @@ export class ChallengeItem implements OnInit {
   }
 
   ngOnInit() {
-    console.log('ChallengeItem initialized with challenge:', this.challenge);
-    console.log('Challenge type:', typeof this.challenge);
-    console.log('Challenge id:', this.challenge?.id);
-    console.log('All ideas:', this.allIdeas);
-    console.log('All comments:', this.allComments);
-    
     // Load draft if exists
     // this.loadDraft();
   }

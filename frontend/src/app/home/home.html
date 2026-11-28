@@ -41,6 +41,27 @@
 
       <!-- <app-demo-card></app-demo-card> -->
       <div class="engagement-cards">
+        <!-- CHANGE: logged-in users get a shortcut to what changed in the challenges and people they follow -->
+        @if (authService.currentUser(); as user) {
+          <article class="engagement-card engagement-card-following">
+            <div class="engagement-card-accent" aria-hidden="true"></div>
+            <div class="engagement-card-content">
+              <div class="engagement-card-header">
+                <div class="engagement-card-icon" aria-hidden="true">🔔</div>
+                <span class="engagement-card-badge">Following</span>
+              </div>
+              <h3>See what changed since your last visit</h3>
+              <p>
+                New contributions from the people you follow, and the challenges you follow, in one place.
+              </p>
+            </div>
+            <a class="engagement-card-button" [routerLink]="['/profile', user.username, 'following']">
+              <span>Open my following</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        }
+
         <article class="engagement-card engagement-card-feedback">
           <div class="engagement-card-accent" aria-hidden="true"></div>
           <div class="engagement-card-content">
@@ -59,6 +80,7 @@
           </a>
         </article>
 
+        <!-- CHANGE: support card hidden for now (commented out, not removed)
         <article class="engagement-card engagement-card-support">
           <div class="engagement-card-accent" aria-hidden="true"></div>
           <div class="engagement-card-content">
@@ -76,6 +98,7 @@
             <span aria-hidden="true">❤️</span>
           </button>
         </article>
+        -->
       </div>
     </div>
   </section>
@@ -86,8 +109,8 @@
       <div class="how-teaser-inner">
         <div class="how-teaser-text">
           <span class="how-teaser-kicker">How it works</span>
-          <h2 id="how-teaser-title">From a problem to a blueprint, in six steps</h2>
-          <p>Share a challenge, draft solutions together, get expert review and refine them in the open &mdash; until a plan is ready to put in front of decision-makers.</p>
+          <h2 id="how-teaser-title">From a problem to a blueprint, in five steps</h2>
+          <p>Share a challenge, draft solutions together and refine them in the open &mdash; until a plan is ready to put in front of decision-makers. Expert review is planned.</p>
           <a class="btn primary lg" routerLink="/how-it-works">See how it works <span aria-hidden="true">&rarr;</span></a>
         </div>
         <img class="how-teaser-logo" src="/favicon.png" alt="" aria-hidden="true" />
@@ -261,7 +284,7 @@
         <li class="badge">🪟 Nothing hidden, nothing sold</li>
         <li class="badge">🌍 One planet, one conversation</li>
         <li class="badge">🌱 A shared future, built together</li>
-        <li class="badge">⚖️ One person, one vote</li>
+        <li class="badge">⚖️ One account, one vote</li>
         <li class="badge">🕊️ Every voice, equal standing</li>
       </ul>
       <p class="fineprint">Designed to elevate thoughtful contributions — not volume.</p>
@@ -272,7 +295,7 @@
   <section class="section cta" id="cta">
     <div class="container cta-inner">
       <h2>Ready to propose something better?</h2>
-      <p>Draft a challenge in minutes with guidance and real-time feedback.</p>
+      <p>Draft a challenge in minutes with simple guidance.</p>
       <div class="cta-actions">
         <a class="btn primary lg" routerLink="/add-challenge">Add challenge</a>
         <a class="btn secondary lg" routerLink="/how-it-works">How it works</a>

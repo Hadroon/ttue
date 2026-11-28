@@ -7,6 +7,7 @@ import { MatIconModule } from "@angular/material/icon";
 import { ContentActionsMenu } from '../content-actions-menu/content-actions-menu';
 import { Comments } from '../comments/comments';
 import { ShareButton } from '../share-button/share-button';
+import { challengePath } from '../../utils/challenge-url';
 
 @Component({
   selector: 'app-challenge-ideas',
@@ -17,6 +18,8 @@ import { ShareButton } from '../share-button/share-button';
 })
 export class ChallengeIdeas implements OnInit {
   @Input() challengeId!: string | number;
+  // Gives links to the challenge page their readable slug
+  @Input() challengeTitle?: string | null;
   @Input() allIdeas: Idea[] = [];
   @Input() compact: boolean = true;
   @Input() totalCount?: number;
@@ -34,6 +37,11 @@ export class ChallengeIdeas implements OnInit {
   readonly highlightedId = signal<string | null>(null);
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  // A string keeps the routerLink binding stable between change detection runs
+  get challengePath(): string {
+    return challengePath(this.challengeId, this.challengeTitle);
+  }
   // A shared link like #idea-12 to bring into view once the ideas have loaded
   private pendingFragment: string | null = (() => {
     const fragment = inject(ActivatedRoute).snapshot.fragment;

@@ -52,14 +52,14 @@
             </mat-form-field>
           </fieldset>
 
-          @if (errorMessage) {
-            <div class="error-message" role="alert">{{ errorMessage }}</div>
+          @if (errorMessage()) {
+            <div class="error-message" role="alert">{{ errorMessage() }}</div>
           }
 
           <div class="form-actions">
-            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting">Cancel</button>
-            <button type="submit" class="btn primary" [disabled]="isSubmitting">
-              {{ isSubmitting ? 'Submitting...' : 'Submit Idea' }}
+            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting()">Cancel</button>
+            <button type="submit" class="btn primary" [disabled]="isSubmitting()">
+              {{ isSubmitting() ? 'Submitting...' : 'Submit Idea' }}
             </button>
           </div>
         </form>
@@ -82,7 +82,7 @@
             <ol class="next-list">
               <li><span>1</span>Your idea is added to the challenge for everyone to see.</li>
               <li><span>2</span>The community comments, adds evidence and suggests improvements.</li>
-              <li><span>3</span>The strongest ideas move on to expert review.</li>
+              <li><span>3</span>The strongest ideas feed into the challenge's draft. Expert review is planned.</li>
             </ol>
           </section>
         </aside>

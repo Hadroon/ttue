@@ -61,8 +61,8 @@
               <app-share-button
                 [title]="idea.title"
                 [text]="idea.description"
-                path="/article-workbench"
-                [queryParams]="{ challengeId: challengeId, section: 'ideas' }"
+                [path]="challengePath"
+                [queryParams]="{ section: 'ideas' }"
                 [fragment]="'idea-' + idea.id"
                 ariaLabel="Share this idea">
               </app-share-button>
@@ -83,8 +83,8 @@
                 <span class="vote-count">{{ idea.votes }}</span>
               </button>
               <h3 class="idea-title">
-                <a class="idea-title-link" [routerLink]="['/article-workbench']"
-                  [queryParams]="{ challengeId: challengeId, section: 'ideas' }">{{ idea.title }}</a>
+                <a class="idea-title-link" [routerLink]="challengePath"
+                  [queryParams]="{ section: 'ideas' }">{{ idea.title }}</a>
               </h3>
             </div>
             <p class="idea-description-mini">{{ idea.description }}</p>
@@ -118,7 +118,7 @@
             </div>
             @if (openComments.has(idea.id)) {
               <app-comments [entityId]="idea.id" entityType="idea" [autoLoad]="true"
-                [parentIsMarked]="!!idea.isMarked" [shareChallengeId]="challengeId" shareSection="ideas"
+                [parentIsMarked]="!!idea.isMarked" [shareChallengeId]="challengeId" [shareChallengeTitle]="challengeTitle" shareSection="ideas"
                 [shareFragment]="'idea-' + idea.id"></app-comments>
             }
           }

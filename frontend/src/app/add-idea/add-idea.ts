@@ -11,6 +11,7 @@ import { SigninModalComponent } from '../shared/components/signin-modal/signin-m
 import { AuthService } from '../shared/services/auth.service';
 import { ApiService } from '../shared/services/api.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
+import { challengeLink } from '../shared/utils/challenge-url';
 
 @Component({
   selector: 'app-add-idea',
@@ -35,8 +36,8 @@ export class AddIdea implements OnInit {
 
   readonly isAuthenticated = signal(false);
   readonly submitted = signal(false);
-  isSubmitting = false;
-  errorMessage = '';
+  readonly isSubmitting = signal(false);
+  readonly errorMessage = signal('');
   challengeId: number | null = null;
 
   idea = {
@@ -84,12 +85,12 @@ export class AddIdea implements OnInit {
       return;
     }
     if (!this.idea.title.trim() || !this.idea.content.trim()) {
-      this.errorMessage = 'Please fill in all required fields';
+      this.errorMessage.set('Please fill in all required fields');
       return;
     }
 
-    this.isSubmitting = true;
-    this.errorMessage = '';
+    this.isSubmitting.set(true);
+    this.errorMessage.set('');
 
     const ideaData = {
       title: this.idea.title.trim(),
@@ -99,12 +100,12 @@ export class AddIdea implements OnInit {
 
     this.apiService.createIdea(ideaData).subscribe({
       next: () => {
-        this.isSubmitting = false;
+        this.isSubmitting.set(false);
         this.submitted.set(true);
       },
       error: (error: any) => {
-        this.isSubmitting = false;
-        this.errorMessage = error.error?.error || 'Failed to submit idea';
+        this.isSubmitting.set(false);
+        this.errorMessage.set(error.error?.error || 'Failed to submit idea');
       }
     });
   }
@@ -115,7 +116,7 @@ export class AddIdea implements OnInit {
 
   backToChallenges() {
     if (this.challengeId != null) {
-      this.router.navigate(['/article-workbench'], { queryParams: { challengeId: this.challengeId, section: 'challenge' } });
+      this.router.navigate(challengeLink(this.challengeId), { queryParams: { section: 'challenge' } });
     } else {
       this.router.navigate(['/challenges']);
     }
@@ -123,7 +124,7 @@ export class AddIdea implements OnInit {
 
   backToIdeas() {
     if (this.challengeId != null) {
-      this.router.navigate(['/article-workbench'], { queryParams: { challengeId: this.challengeId, section: 'ideas' } });
+      this.router.navigate(challengeLink(this.challengeId), { queryParams: { section: 'ideas' } });
     } else {
       this.router.navigate(['/challenges']);
     }
@@ -131,7 +132,7 @@ export class AddIdea implements OnInit {
 
   private navigateBack() {
     if (this.challengeId != null) {
-      this.router.navigate(['/article-workbench'], { queryParams: { challengeId: this.challengeId } });
+      this.router.navigate(challengeLink(this.challengeId));
     } else {
       this.router.navigate(['/challenges']);
     }

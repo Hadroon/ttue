@@ -117,6 +117,9 @@ export interface Challenge {
   votes: number;
   voted?: boolean;
   isMarked?: boolean;
+  countryCode?: string | null; // ISO 3166-1 alpha-2; null = worldwide
+  place?: string | null;
+  language?: string; // ISO 639-1
   createdAt: string;
   updatedAt: string;
 }
@@ -323,6 +326,8 @@ export interface FeaturedChallenge {
   comments: Comment[];
 }
 
+export type ChallengeSort = 'top' | 'new' | 'active';
+
 export interface ChallengeSearch {
   page: number;
   limit: number;
@@ -331,6 +336,13 @@ export interface ChallengeSearch {
   to?: Date | null;
   tags?: string[];
   type?: ChallengeType | null;
+  category?: string | null;
+  // Civic domain slug
+  domain?: string | null;
+  // ISO code, or 'global' for challenges without a country
+  country?: string | null;
+  language?: string | null;
+  sort?: ChallengeSort;
 }
 
 export interface IdeaRevision {
@@ -857,6 +869,11 @@ export class ApiService {
     if (filter.to) params['to'] = filter.to.toISOString();
     if (filter.tags?.length) params['tag'] = filter.tags;
     if (filter.type) params['type'] = filter.type;
+    if (filter.category) params['category'] = filter.category;
+    if (filter.domain) params['domain'] = filter.domain;
+    if (filter.country) params['country'] = filter.country;
+    if (filter.language) params['language'] = filter.language;
+    if (filter.sort && filter.sort !== 'top') params['sort'] = filter.sort;
 
     return this.http
       .get<FeaturedChallenge[]>(`${this.baseUrl}/challenges`, { params, observe: 'response' })
@@ -890,6 +907,9 @@ export class ApiService {
     rewardPool?: string;
     deadline?: string;
     tags?: string[];
+    countryCode?: string | null;
+    place?: string | null;
+    language?: string;
   }): Observable<Challenge> {
     return this.http.post<Challenge>(`${this.baseUrl}/challenges`, data);
   }
@@ -983,7 +1003,6 @@ export class ApiService {
    * Vote on an idea (toggle upvote)
    */
   voteIdea(ideaId: number) {
-    console.log("Voting on idea:", ideaId);
     return this.http.post<{ message: string; score: number; voted: boolean }>(
       `${this.baseUrl}/ideas/${ideaId}/vote`,
       { value: 1 }
@@ -1141,4 +1160,34 @@ export class ApiService {
   markAdminContent(flagId: number): Observable<{ id: number; status: string }> {
     return this.http.patch<{ id: number; status: string }>(`${this.baseUrl}/admin/flags/${flagId}/mark`, {});
   }
+
+  getChallengeFollow(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.get<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`);
+  }
+
+  followChallenge(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.post<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`, {});
+  }
+
+  unfollowChallenge(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.delete<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`);
+  }
+
+  updateNotificationSettings(emailNotifications: boolean): Observable<NotificationSettings> {
+    return this.http.put<NotificationSettings>(`${this.baseUrl}/users/me/notifications`, { emailNotifications });
+  }
+
+  // Works signed out: the emailed token identifies the account
+  unsubscribeFromEmails(token: string): Observable<NotificationSettings> {
+    return this.http.post<NotificationSettings>(`${this.baseUrl}/notifications/unsubscribe`, { token });
+  }
+}
+
+export interface ChallengeFollowState {
+  following: boolean;
+  followers: number;
+}
+
+export interface NotificationSettings {
+  emailNotifications: boolean;
 }

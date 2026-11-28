@@ -18,6 +18,8 @@ export interface CivicIdentity {
   websiteUrl: string | null;
   joinedAt: string;
   email?: string;
+  // Only present for the profile owner
+  emailNotifications?: boolean;
 }
 
 export interface CivicStatus {
@@ -63,9 +65,20 @@ export interface FollowingUpdate extends CivicActivity {
   authorDisplayName: string | null;
 }
 
+// CHANGE: a challenge the viewer follows, shown in the profile "Following" tab
+export interface FollowedChallenge {
+  id: number;
+  title: string;
+  type: 'challenge' | 'proposal';
+  votes: number;
+  domainName: string;
+  followedAt: string;
+}
+
 export interface FollowingUpdates {
   since: string;
   items: FollowingUpdate[];
+  challenges: FollowedChallenge[]; // CHANGE
 }
 
 export interface FollowState {

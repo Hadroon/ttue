@@ -105,6 +105,35 @@
   background: linear-gradient(to right, #2563eb, #f59e0b);
 }
 
+/* CHANGE: when logged out the feedback card is the only card, so it fills the full width */
+.engagement-card-feedback:only-child {
+  grid-column: 1 / -1;
+}
+
+/* CHANGE: "Following" shortcut card for logged-in users, sits beside the feedback card */
+.engagement-card-following .engagement-card-accent {
+  background: linear-gradient(to right, #2563eb, #14b8a6);
+}
+
+.engagement-card-following .engagement-card-icon,
+.engagement-card-following .engagement-card-badge {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+
+.engagement-card-following:hover h3 {
+  color: #2563eb;
+}
+
+.engagement-card-following .engagement-card-button {
+  background: var(--logo-blue-dark);
+}
+
+.engagement-card-following .engagement-card-button:hover {
+  background: var(--logo-blue-darker);
+}
+
 .engagement-card-content {
   display: flex;
   flex-direction: column;

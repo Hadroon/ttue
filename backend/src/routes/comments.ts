@@ -3,11 +3,15 @@ import { comments, users, ideas, challenges, challengeDrafts, commentVotes } fro
 import { eq, desc, asc, and, sql, isNull, inArray, type SQL } from "drizzle-orm";
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { TEXT_LIMITS, checkTextLimits, lengthError } from "../utils/text-limits";
+import { limitWrite } from "../utils/rate-limit";
+import { notifyCommentCreated } from "../services/notifications";
 
 // Create new comment
 export async function handleCreateComment(req: Request): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "comment");
+  if (limited) return limited;
 
   try {
     const { content, ideaId, challengeId, draftId, parentId } = await req.json();
@@ -116,6 +120,7 @@ export async function handleCreateComment(req: Request): Promise<Response> {
         parentId: parentId || null,
       })
       .returning();
+    notifyCommentCreated(newComment.id);
 
     // Fetch author info to return in response
     const [author] = await db
@@ -238,6 +243,8 @@ export async function handleGetThreadComments(req: Request, thread: CommentThrea
 export async function handleUpdateComment(req: Request, commentId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "edit");
+  if (limited) return limited;
 
   try {
     const { content } = await req.json();
@@ -350,6 +357,8 @@ export async function handleDeleteComment(req: Request, commentId: number): Prom
 export async function handleAcceptComment(req: Request, commentId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "vote");
+  if (limited) return limited;
 
   try {
     // Get comment and post

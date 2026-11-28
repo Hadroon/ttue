@@ -56,6 +56,36 @@ describe('ChallengeCard', () => {
     expect(compiled.querySelector('.challenge-proposer-link').getAttribute('href')).toBe('/profile/testuser');
   });
 
+  it('should show the topic chip for categorised challenges', () => {
+    expect(fixture.nativeElement.querySelector('.chip')?.textContent.trim()).toBe('Environment');
+  });
+
+  it('should hide the topic chip for "Other"', () => {
+    fixture.componentRef.setInput('challenge', { ...mockChallenge, category: 'Other' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.chip')).toBeNull();
+  });
+
+  it('should show no location or language chip for a worldwide English challenge', () => {
+    fixture.componentRef.setInput('challenge', { ...mockChallenge, countryCode: null, place: null, language: 'en' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.location-chip')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.language-chip')).toBeNull();
+  });
+
+  it('should show the location and the native language name of a non-English challenge', () => {
+    fixture.componentRef.setInput('challenge', { ...mockChallenge, countryCode: 'HU', place: 'Budapest', language: 'hu' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.location-chip').textContent.trim()).toBe('Budapest, Hungary');
+    const language = fixture.nativeElement.querySelector('.language-chip');
+    expect(language.textContent.trim()).toBe('Magyar');
+    expect(language.getAttribute('lang')).toBe('hu');
+
+    fixture.componentRef.setInput('challenge', { ...mockChallenge, countryCode: 'HU', place: null });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.location-chip').textContent.trim()).toBe('Hungary');
+  });
+
   it('should emit voteChallenge event when vote button is clicked', () => {
     spyOn(component.voteChallenge, 'emit');
     const voteButton = fixture.nativeElement.querySelector('.vote-btn-large');

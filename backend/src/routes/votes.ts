@@ -3,11 +3,14 @@ import { ideaVotes, commentVotes, ideas, comments } from "../db/schema";
 import { eq, and, sql } from "drizzle-orm";
 import { authenticate } from "../middleware/auth";
 import { applyReputationChange, getVoteDelta, resolveContentDomainId } from "../services/reputation";
+import { limitWrite } from "../utils/rate-limit";
 
 // Vote on an idea
 export async function handleVoteIdea(req: Request, ideaId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "vote");
+  if (limited) return limited;
 
   try {
     const { value } = await req.json();
@@ -107,6 +110,8 @@ export async function handleVoteIdea(req: Request, ideaId: number): Promise<Resp
 export async function handleVoteComment(req: Request, commentId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "vote");
+  if (limited) return limited;
 
   try {
     const { value } = await req.json();

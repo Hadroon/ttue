@@ -14,8 +14,8 @@ describe('ShareButton', () => {
 
     fixture = TestBed.createComponent(ShareButton);
     fixture.componentRef.setInput('title', 'Clean water & air');
-    fixture.componentRef.setInput('path', '/article-workbench');
-    fixture.componentRef.setInput('queryParams', { challengeId: 7, section: 'ideas', empty: null });
+    fixture.componentRef.setInput('path', '/c/7-clean-water');
+    fixture.componentRef.setInput('queryParams', { section: 'ideas', empty: null });
     fixture.componentRef.setInput('fragment', 'idea-3');
     fixture.detectChanges();
   });
@@ -33,7 +33,7 @@ describe('ShareButton', () => {
     trigger().click();
     fixture.detectChanges();
     expect(fixture.componentInstance.shareUrl()).toBe(
-      `${window.location.origin}/article-workbench?challengeId=7&section=ideas#idea-3`
+      `${window.location.origin}/c/7-clean-water?section=ideas#idea-3`
     );
   });
 

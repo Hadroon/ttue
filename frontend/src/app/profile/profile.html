@@ -101,7 +101,7 @@
             <!-- <a class="btn primary" routerLink="/article-workbench">Create proposal</a> -->
           </header>
 
-          @if (error()) {
+          @if (error() && !editing()) {
             <p class="inline-error" role="alert">{{ error() }}</p>
           }
 
@@ -110,7 +110,7 @@
             <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'contributions'" (click)="selectTab('contributions')">Contributions</button>
             <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'reputation'" (click)="selectTab('reputation')">Reputation ledger</button>
             @if (civicProfile.isOwner) {
-              <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'following'" (click)="selectTab('following')">Following@if (followingUpdates().length) { ({{ followingUpdates().length }})}</button>
+              <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'following'" (click)="selectTab('following')">Following@if (followingUpdates().length + followedChallenges().length) { ({{ followingUpdates().length + followedChallenges().length }})}</button>
             }
           </nav>
 
@@ -127,7 +127,7 @@
                           <div class="record-meta"><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'mediumDate' }}</time></div>
                           <h4>
                             @if (item.challengeId) {
-                              <a routerLink="/article-workbench" [queryParams]="{ challengeId: item.challengeId, section: item.section }">{{ item.title }}</a>
+                              <a [routerLink]="activityChallengePath(item)" [queryParams]="{ section: item.section }">{{ item.title }}</a>
                             } @else {
                               {{ item.title }}
                             }
@@ -189,6 +189,27 @@
             }
             @case ('following') {
               <section class="tab-panel" role="tabpanel">
+                <!-- CHANGE: challenges you follow are listed here too, separate from people you follow -->
+                <div class="ledger-heading">
+                  <h3>Challenges you follow</h3>
+                </div>
+                @if (followedChallenges().length) {
+                  <ol class="record-list">
+                    @for (challenge of followedChallenges(); track challenge.id) {
+                      <li>
+                        <div class="record-marker" aria-hidden="true"></div>
+                        <article>
+                          <div class="record-meta"><span>{{ challenge.type === 'proposal' ? 'Proposal' : 'Challenge' }}</span><span>{{ challenge.domainName }}</span><time>Followed {{ challenge.followedAt | date: 'mediumDate' }}</time></div>
+                          <h4><a [routerLink]="followedChallengePath(challenge)">{{ challenge.title }}</a></h4>
+                          <div class="record-footer"><strong>{{ challenge.votes }} votes</strong></div>
+                        </article>
+                      </li>
+                    }
+                  </ol>
+                } @else if (followingUpdatesLoaded()) {
+                  <p class="empty-state">You are not following any challenges yet.</p>
+                }
+
                 <div class="ledger-heading">
                   <h3>New from people you follow</h3>
                   @if (followingUpdatesSince(); as since) {
@@ -204,7 +225,7 @@
                           <div class="record-meta"><a [routerLink]="['/profile', item.authorUsername]">{{ item.authorDisplayName || item.authorUsername }}</a><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'medium' }}</time></div>
                           <h4>
                             @if (item.challengeId) {
-                              <a routerLink="/article-workbench" [queryParams]="{ challengeId: item.challengeId, section: item.section }">{{ item.title }}</a>
+                              <a [routerLink]="activityChallengePath(item)" [queryParams]="{ section: item.section }">{{ item.title }}</a>
                             } @else {
                               {{ item.title }}
                             }
@@ -238,6 +259,12 @@
               <label>Bio<textarea name="bio" maxlength="2000" rows="5" [(ngModel)]="editForm.bio"></textarea></label>
               <label>Region<input name="location" maxlength="100" [(ngModel)]="editForm.location" /></label>
               <label>Website<input name="websiteUrl" maxlength="500" type="url" placeholder="https://" [(ngModel)]="editForm.websiteUrl" /></label>
+              @if (civicProfile.identity.emailNotifications !== undefined) {
+                <label class="checkbox-label"><input name="emailNotifications" type="checkbox" [(ngModel)]="editEmailNotifications" />Email me about replies and challenges I follow</label>
+              }
+              @if (error()) {
+                <p class="inline-error dialog-error" role="alert">{{ error() }}</p>
+              }
               <div class="dialog-actions"><button class="btn secondary" type="button" (click)="cancelEditing()">Cancel</button><button class="btn primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save profile' }}</button></div>
             </form>
           </div>

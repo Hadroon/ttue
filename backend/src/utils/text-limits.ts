@@ -8,6 +8,7 @@ export const TEXT_LIMITS = {
   flagReason: 1000,
   category: 100,
   rewardPool: 100,
+  place: 100,
   tag: 50,
   maxTags: 10,
 } as const;

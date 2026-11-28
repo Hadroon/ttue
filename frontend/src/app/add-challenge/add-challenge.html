@@ -8,7 +8,7 @@
         <div class="kicker">New challenge</div>
         <h1>Name a problem. <span class="gradient-text">Let everyone solve it.</span></h1>
         <p class="lead">
-          Every blueprint starts with a clearly described problem. Tell the community what is going wrong, who it affects and why it matters &mdash; then open it up for <strong>ideas, evidence and expert review</strong>.
+          Every blueprint starts with a clearly described problem. Tell the community what is going wrong, who it affects and why it matters &mdash; then open it up for <strong>ideas, evidence and votes</strong>. Expert review is planned.
         </p>
       </div>
     </section>
@@ -36,27 +36,28 @@
               }
             </div>
 
-            <!-- Category and civic domain are hidden for now; defaults are sent from add-challenge.ts.
             <div class="field-row two">
               <mat-form-field appearance="outline">
-                <mat-label>Category</mat-label>
-                <mat-select [(ngModel)]="challenge.category" name="category" required>
+                <mat-label>Topic</mat-label>
+                <mat-select [ngModel]="challenge.category" (ngModelChange)="onCategoryChange($event)" name="category">
+                  <mat-option [value]="">None</mat-option>
                   @for (category of categories; track category) {
                     <mat-option [value]="category">{{ category }}</mat-option>
                   }
                 </mat-select>
               </mat-form-field>
 
-              <mat-form-field appearance="outline">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <mat-label>Civic domain</mat-label>
-                <mat-select [(ngModel)]="challenge.domainSlug" name="domainSlug" required [disabled]="domainsLoading()">
+                <mat-select [(ngModel)]="challenge.domainSlug" (selectionChange)="onDomainSelected()" name="domainSlug" [disabled]="domainsLoading()">
+                  <mat-option [value]="">None</mat-option>
                   @for (domain of domains(); track domain.slug) {
                     <mat-option [value]="domain.slug">{{ domain.name }}</mat-option>
                   }
                 </mat-select>
+                <mat-hint>Reputation for this challenge is earned in this domain.</mat-hint>
               </mat-form-field>
             </div>
-            -->
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Title</mat-label>
@@ -79,7 +80,42 @@
 
           <fieldset class="form-group">
             <legend class="group-title"><span class="group-icon alt" aria-hidden="true">⚙️</span>Details <span class="optional">optional</span></legend>
-            <p class="group-hint">Help contributors prioritise: by when do you need answers?</p>
+            <p class="group-hint">Where it applies, the language it is written in, and by when you need answers.</p>
+
+            <div class="field-row three location-row">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Country</mat-label>
+                <input matInput name="countryQuery" autocomplete="off" placeholder="Earth"
+                       [ngModel]="countryQuery()" (ngModelChange)="onCountryInput($event)" (blur)="onCountryBlur()"
+                       [matAutocomplete]="countryAuto">
+                <mat-autocomplete #countryAuto autoActiveFirstOption>
+                  @for (country of countryOptions(); track country.code) {
+                    <mat-option [value]="country.name">{{ country.name }}</mat-option>
+                  }
+                </mat-autocomplete>
+                @if (countryQuery().trim() && !challenge.countryCode && !isEarthSelected()) {
+                  <mat-hint class="hint-warning">Choose a country from the list</mat-hint>
+                } @else {
+                  <mat-hint>Earth (or empty) means a worldwide challenge</mat-hint>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Region or city</mat-label>
+                <input matInput [(ngModel)]="challenge.place" name="place" maxlength="100"
+                       [disabled]="!challenge.countryCode" placeholder="e.g. Budapest">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Language</mat-label>
+                <mat-select [(ngModel)]="challenge.language" name="language">
+                  @for (language of languages; track language.code) {
+                    <mat-option [value]="language.code" [attr.lang]="language.code">{{ language.name }}</mat-option>
+                  }
+                </mat-select>
+                <mat-hint>The language this challenge is written in</mat-hint>
+              </mat-form-field>
+            </div>
 
             <div class="field-row three">
               <!-- Urgency and reward pool are hidden for now; defaults are sent from add-challenge.ts.
@@ -128,14 +164,14 @@
             }
           </fieldset>
 
-          @if (errorMessage) {
-            <div class="error-message" role="alert">{{ errorMessage }}</div>
+          @if (errorMessage()) {
+            <div class="error-message" role="alert">{{ errorMessage() }}</div>
           }
 
           <div class="form-actions">
-            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting">Cancel</button>
-            <button type="submit" class="btn primary" [disabled]="isSubmitting">
-              {{ isSubmitting ? 'Creating...' : (challenge.type === 'proposal' ? 'Create Proposal' : 'Create Challenge') }}
+            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting()">Cancel</button>
+            <button type="submit" class="btn primary" [disabled]="isSubmitting()">
+              {{ isSubmitting() ? 'Creating...' : (challenge.type === 'proposal' ? 'Create Proposal' : 'Create Challenge') }}
             </button>
           </div>
         </form>
@@ -158,7 +194,7 @@
             <ol class="next-list">
               <li><span>1</span>Your challenge goes live and is open for community ideas.</li>
               <li><span>2</span>Contributors add facts, evidence and draft solutions.</li>
-              <li><span>3</span>Experts review the strongest proposals before they refine into a blueprint.</li>
+              <li><span>3</span>The strongest ideas are refined into a draft through change proposals and votes. Expert review is planned.</li>
             </ol>
           </section>
         </aside>
