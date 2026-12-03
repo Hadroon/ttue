@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./privacy/privacy').then(({ Privacy }) => Privacy)
   },
   {
+    path: 'support',
+    loadComponent: () => import('./support/support').then(({ Support }) => Support)
+  },
+  {
     path: 'reset-password',
     loadComponent: () => import('./reset-password/reset-password').then(({ ResetPassword }) => ResetPassword)
   },

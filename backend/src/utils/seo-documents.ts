@@ -2,7 +2,7 @@ import { challengePath } from "./challenge-url";
 import { escapeHtml } from "./html-text";
 
 export const SITEMAP_MAX_URLS = 50_000;
-export const STATIC_PAGES = ["/", "/challenges", "/how-it-works", "/terms", "/privacy"];
+export const STATIC_PAGES = ["/", "/challenges", "/how-it-works", "/support", "/terms", "/privacy"];
 
 // "/profile$" and "/profile?" block only the private own-profile page; public /profile/<username> pages stay crawlable
 const DISALLOWED_PATHS = ["/api/", "/admin", "/profile$", "/profile?", "/reset-password", "/complete-registration", "/add-challenge", "/add-idea", "/unsubscribe"];

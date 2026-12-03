@@ -1,0 +1,83 @@
+<app-header></app-header>
+
+<main id="main" role="main">
+  <section class="hero">
+    <div class="container narrow">
+      <div class="kicker">Support us</div>
+      <h1>Support our <span class="gradient-text">ongoing work</span></h1>
+      <p class="lead">
+        We remain 100% community-funded and free from corporate influence. Your support helps cover server costs
+        and open-source civic development.
+      </p>
+    </div>
+  </section>
+
+  <section class="support-section">
+    <div class="container narrow support-grid">
+      <article class="card donate-card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>Make a donation</h2>
+        <p class="muted">A one-time donation of any amount. Payments are handled securely by Stripe.</p>
+
+        <div class="amounts" role="group" aria-label="Donation amount">
+          @for (amount of presets; track amount) {
+            <button type="button" class="amount" [class.active]="selected() === amount"
+                    [attr.aria-pressed]="selected() === amount" (click)="select(amount)">
+              ${{ amount }}
+            </button>
+          }
+          <button type="button" class="amount" [class.active]="selected() === null"
+                  [attr.aria-pressed]="selected() === null" (click)="select(null)">
+            Other
+          </button>
+        </div>
+
+        <button type="button" class="btn primary donate-btn" (click)="donate()">
+          Donate{{ selected() ? ' $' + selected() : '' }} &#10084;&#65039;
+        </button>
+
+        @if (thanked()) {
+          <p class="thanks" role="status">Thank you for your support! It keeps this platform independent.</p>
+        }
+
+        <p class="fineprint-note">
+          Donations are final and not tax-deductible.
+          See <a routerLink="/terms" fragment="s9">section 9 of the Terms</a> for details.
+        </p>
+      </article>
+
+      <div class="side">
+        <article class="card info-card">
+          <div class="card-accent" aria-hidden="true"></div>
+          <h2>Where your support goes</h2>
+          <ul class="uses">
+            <li>
+              <span class="use-icon" aria-hidden="true">🖥️</span>
+              <div><strong>Servers &amp; hosting</strong><p>Keeping the platform fast, secure and online for everyone.</p></div>
+            </li>
+            <li>
+              <span class="use-icon" aria-hidden="true">🛠️</span>
+              <div><strong>Open-source development</strong><p>New features, accessibility and translations, built in the open.</p></div>
+            </li>
+            <li>
+              <span class="use-icon" aria-hidden="true">🌱</span>
+              <div><strong>Staying independent</strong><p>Funded by the community, not by sponsors deciding the agenda.</p></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card info-card">
+          <div class="card-accent" aria-hidden="true"></div>
+          <h2>Other ways to help</h2>
+          <ul class="other-ways">
+            <li><a routerLink="/add-challenge">Add a challenge</a> that matters to your community</li>
+            <li><a routerLink="/challenges">Join a challenge</a> with ideas, votes and comments</li>
+            <li><a href="#feedback" (click)="openFeedback(); $event.preventDefault()">Send us feedback</a> on what to improve</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer />
