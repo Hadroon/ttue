@@ -431,3 +431,16 @@ html, body { height: 100%; }
   align-items: center;
   gap: 0.15rem;
 }
+
+/* Sticky footer: a page that renders <app-footer> fills at least the viewport (below the fixed 64px header),
+   and its <main> takes up the spare space, so the footer sits at the bottom even when there is little content. */
+:where(app-root > *):has(> app-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+}
+
+:where(app-root > *):has(> app-footer) > main {
+  flex: 1 0 auto;
+}
