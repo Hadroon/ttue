@@ -289,3 +289,34 @@
   gap: 8px;
   margin: 0 0 12px;
 }
+
+.feedback-row td {
+  vertical-align: top;
+}
+
+.feedback-message {
+  white-space: pre-wrap;
+  max-width: 520px;
+}
+
+.feedback-message.collapsed {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.feedback-toggle {
+  background: none;
+  border: none;
+  padding: 0.25rem 0 0;
+  color: #2563eb;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feedback-toggle:hover {
+  text-decoration: underline;
+}

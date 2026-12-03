@@ -18,7 +18,8 @@ import { handleGetDraftVotes, handleVoteDraft } from "./routes/draft-votes";
 import { handleGetChallengeLinks, handleCreateChallengeLink, handleDeleteChallengeLink } from "./routes/challenge-links";
 import { handleGetChallengeActions, handleVoteChallengeAction, handleSetChallengeActionActivation } from "./routes/challenge-actions";
 import { handleGetActionItems, handleCreateActionItem, handleUpdateActionItem, handleDeleteActionItem } from "./routes/challenge-action-items";
-import { handleAdminStats, handleAdminGetUsers, handleAdminUpdateUser, handleAdminGetIdeas, handleAdminDeleteIdea, handleAdminGetComments, handleAdminDeleteComment, handleAdminGetChallenges, handleAdminDeleteChallenge, handleAdminGetFlags, handleAdminResolveFlag, handleAdminMarkContent, handleAdminGetDonations, handleAdminGetActionRecommendations, handleAdminGetApprovals, handleAdminSetApproval } from "./routes/admin";
+import { handleAdminStats, handleAdminGetUsers, handleAdminUpdateUser, handleAdminGetIdeas, handleAdminDeleteIdea, handleAdminGetComments, handleAdminDeleteComment, handleAdminGetChallenges, handleAdminDeleteChallenge, handleAdminGetFlags, handleAdminResolveFlag, handleAdminMarkContent, handleAdminGetDonations, handleAdminGetActionRecommendations, handleAdminGetApprovals, handleAdminSetApproval, handleAdminGetFeedback, handleAdminUpdateFeedback } from "./routes/admin";
+import { handleCreateFeedback } from "./routes/feedback";
 import { handleCreateFlag, handleDeleteFlag, handleCheckFlag } from "./routes/flags";
 import { handleFollowUser, handleGetCivicProfile, handleGetDomains, handleGetFollowingUpdates, handleGetUserActivity, handleGetUserReputation, handleUnfollowUser } from "./routes/profiles";
 import { handleGetPublicStats } from "./routes/stats";
@@ -388,6 +389,18 @@ serve({
       if (url.pathname.match(/^\/api\/admin\/flags\/\d+$/) && req.method === "PATCH") {
         const flagId = parseInt(url.pathname.split("/")[4]);
         return handleAdminResolveFlag(req, flagId);
+      }
+
+      if (url.pathname === "/api/admin/feedback" && req.method === "GET") {
+        return handleAdminGetFeedback(req);
+      }
+      if (url.pathname.match(/^\/api\/admin\/feedback\/\d+$/) && req.method === "PATCH") {
+        return handleAdminUpdateFeedback(req, parseInt(url.pathname.split("/")[4]));
+      }
+
+      // Feedback form
+      if (url.pathname === "/api/feedback" && req.method === "POST") {
+        return handleCreateFeedback(req);
       }
 
       // Flag routes

@@ -11,12 +11,13 @@ import {
   AdminDonation,
   AdminActionRecommendation,
   AdminApproval,
+  AdminFeedback,
   ChallengeActionKey,
   Flag
 } from '../shared/services/api.service';
 import { challengePath } from '../shared/utils/challenge-url';
 
-type AdminTab = 'dashboard' | 'users' | 'content' | 'flags' | 'actions' | 'cases' | 'donations';
+type AdminTab = 'dashboard' | 'users' | 'content' | 'flags' | 'actions' | 'cases' | 'donations' | 'feedback';
 type ContentTab = 'ideas' | 'comments' | 'challenges';
 
 const ACTION_LABELS: Record<ChallengeActionKey, string> = {
@@ -74,6 +75,16 @@ export class Admin implements OnInit {
     return [...totals].map(([currency, total]) => ({ currency: currency.toUpperCase(), total }));
   });
 
+  feedback = signal<AdminFeedback[]>([]);
+  feedbackFilter = signal<'new' | 'done' | 'all'>('new');
+  visibleFeedback = computed(() => {
+    const filter = this.feedbackFilter();
+    return this.feedback().filter(f => filter === 'all' || f.status === filter);
+  });
+  newFeedbackCount = computed(() => this.feedback().filter(f => f.status === 'new').length);
+  busyFeedback = signal<number | null>(null);
+  expandedFeedback = signal<Set<number>>(new Set());
+
   loading = signal(false);
   error = signal<string | null>(null);
 
@@ -91,6 +102,7 @@ export class Admin implements OnInit {
     else if (tab === 'actions') this.loadRecommendations();
     else if (tab === 'cases') this.loadApprovals();
     else if (tab === 'donations') this.loadDonations();
+    else if (tab === 'feedback') this.loadFeedback();
   }
 
   setContentTab(tab: ContentTab) {
@@ -249,6 +261,37 @@ export class Admin implements OnInit {
     this.apiService.getAdminDonations().subscribe({
       next: (data) => { this.donations.set(data); this.loading.set(false); },
       error: () => { this.error.set('Failed to load donations'); this.loading.set(false); }
+    });
+  }
+
+  loadFeedback() {
+    this.loading.set(true);
+    this.apiService.getAdminFeedback().subscribe({
+      next: (data) => { this.feedback.set(data); this.loading.set(false); },
+      error: () => { this.error.set('Failed to load feedback'); this.loading.set(false); }
+    });
+  }
+
+  isLongFeedback(f: AdminFeedback): boolean {
+    return f.message.length > 280 || f.message.split('\n').length > 4;
+  }
+
+  toggleFeedbackExpanded(id: number) {
+    this.expandedFeedback.update(set => {
+      const next = new Set(set);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }
+
+  toggleFeedbackStatus(f: AdminFeedback) {
+    this.busyFeedback.set(f.id);
+    this.apiService.setAdminFeedbackStatus(f.id, f.status === 'new' ? 'done' : 'new').subscribe({
+      next: ({ status }) => {
+        this.feedback.update(list => list.map(x => x.id === f.id ? { ...x, status } : x));
+        this.busyFeedback.set(null);
+      },
+      error: () => { this.error.set('Failed to update feedback'); this.busyFeedback.set(null); }
     });
   }
 

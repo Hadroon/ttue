@@ -319,6 +319,18 @@ export interface AdminDonation {
   paidAt: string;
 }
 
+export interface AdminFeedback {
+  id: number;
+  name: string | null;
+  email: string | null;
+  message: string;
+  pageUrl: string | null;
+  status: 'new' | 'done';
+  createdAt: string;
+  username: string | null;
+  userEmail: string | null;
+}
+
 export interface FeaturedChallenge {
   challenge: Challenge;
   topIdea: Idea | null;
@@ -1151,6 +1163,18 @@ export class ApiService {
 
   getAdminDonations(): Observable<AdminDonation[]> {
     return this.http.get<AdminDonation[]>(`${this.baseUrl}/admin/donations`);
+  }
+
+  sendFeedback(body: { message: string; name?: string; email?: string; pageUrl?: string }): Observable<{ id: number; createdAt: string }> {
+    return this.http.post<{ id: number; createdAt: string }>(`${this.baseUrl}/feedback`, body);
+  }
+
+  getAdminFeedback(): Observable<AdminFeedback[]> {
+    return this.http.get<AdminFeedback[]>(`${this.baseUrl}/admin/feedback`);
+  }
+
+  setAdminFeedbackStatus(id: number, status: 'new' | 'done'): Observable<{ id: number; status: 'new' | 'done' }> {
+    return this.http.patch<{ id: number; status: 'new' | 'done' }>(`${this.baseUrl}/admin/feedback/${id}`, { status });
   }
 
   resolveAdminFlag(flagId: number, status: 'reviewed' | 'dismissed'): Observable<{ id: number; status: string }> {

@@ -6,6 +6,7 @@ export const TEXT_LIMITS = {
   body: 5000,
   comment: 2000,
   flagReason: 1000,
+  feedback: 5000,
   category: 100,
   rewardPool: 100,
   place: 100,

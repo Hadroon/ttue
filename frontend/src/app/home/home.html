@@ -60,6 +60,25 @@
               <span aria-hidden="true">&rarr;</span>
             </a>
           </article>
+        } @else {
+          <!-- Logged-out visitors get an invitation in the same slot, so both cards always show -->
+          <article class="engagement-card engagement-card-following">
+            <div class="engagement-card-accent" aria-hidden="true"></div>
+            <div class="engagement-card-content">
+              <div class="engagement-card-header">
+                <div class="engagement-card-icon" aria-hidden="true">🔔</div>
+                <span class="engagement-card-badge">Join in</span>
+              </div>
+              <h3>Follow what matters to you</h3>
+              <p>
+                Sign in to follow challenges and people, and see what changed since your last visit in one place.
+              </p>
+            </div>
+            <button class="engagement-card-button" type="button" (click)="openSignIn()">
+              <span>Sign in to follow</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
         }
 
         <article class="engagement-card engagement-card-feedback">
@@ -74,10 +93,10 @@
               What features or design changes would make this platform better for you? Send your feedback directly to our core team to shape our next updates.
             </p>
           </div>
-          <a class="engagement-card-button" href="mailto:timetouniteearth@gmail.com?subject=Feedback%20for%20timetounite.earth">
+          <button class="engagement-card-button" type="button" (click)="openFeedbackModal()">
             <span>Send feedback</span>
             <span aria-hidden="true">&rarr;</span>
-          </a>
+          </button>
         </article>
 
         <!-- CHANGE: support card hidden for now (commented out, not removed)

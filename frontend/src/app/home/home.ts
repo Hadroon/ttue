@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { AddChallengeModalComponent } from '../shared/components/add-challenge-modal/add-challenge-modal';
 import { DonationModalComponent } from '../shared/components/donation-modal/donation-modal';
+import { FeedbackModalComponent } from '../shared/components/feedback-modal/feedback-modal';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { AuthService } from '../shared/services/auth.service';
 
@@ -243,6 +244,17 @@ export class Home implements OnInit {
 
   getCommentsForChallenge(challengeId: number): Comment[] {
     return this.featuredCommentsMap().get(challengeId) || [];
+  }
+
+  openSignIn() {
+    this.authGuard.requireAuth('follow challenges and see what changed');
+  }
+
+  openFeedbackModal() {
+    this.dialog.open(FeedbackModalComponent, {
+      width: '560px',
+      maxWidth: '90vw'
+    });
   }
 
   openDonationModal() {

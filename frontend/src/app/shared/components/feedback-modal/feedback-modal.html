@@ -1,0 +1,61 @@
+<div class="feedback-modal">
+  <h2 mat-dialog-title>Help us improve timetounite.earth</h2>
+
+  @if (sent()) {
+    <mat-dialog-content>
+      <div class="feedback-success">
+        <div class="feedback-success-icon" aria-hidden="true">💚</div>
+        <p><strong>Thank you!</strong> Your feedback went straight to our core team.</p>
+      </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button class="btn primary" type="button" (click)="close()">Close</button>
+    </mat-dialog-actions>
+  } @else {
+    <form (ngSubmit)="submit()">
+      <mat-dialog-content>
+        <p class="feedback-description">
+          What features or design changes would make this platform better for you?
+        </p>
+
+        @if (error()) {
+          <div class="feedback-error">{{ error() }}</div>
+        }
+
+        <label class="feedback-label" for="feedback-message">Your feedback</label>
+        <textarea
+          id="feedback-message"
+          name="message"
+          class="feedback-input feedback-textarea"
+          [(ngModel)]="message"
+          placeholder="Ideas, bugs, things that confused you…"
+          rows="6"
+          [maxlength]="maxLength"
+          [disabled]="submitting()"
+          required
+        ></textarea>
+        <span class="feedback-char-hint">{{ message.length }}/{{ maxLength }} characters</span>
+
+        <div class="feedback-row">
+          <div class="feedback-field">
+            <label class="feedback-label" for="feedback-name">Name <span class="optional">(optional)</span></label>
+            <input id="feedback-name" name="name" class="feedback-input" type="text"
+                   [(ngModel)]="name" maxlength="100" [disabled]="submitting()" autocomplete="name" />
+          </div>
+          <div class="feedback-field">
+            <label class="feedback-label" for="feedback-email">Email <span class="optional">(optional, if you'd like a reply)</span></label>
+            <input id="feedback-email" name="email" class="feedback-input" type="email"
+                   [(ngModel)]="email" maxlength="254" [disabled]="submitting()" autocomplete="email" />
+          </div>
+        </div>
+      </mat-dialog-content>
+
+      <mat-dialog-actions align="end">
+        <button class="btn ghost" type="button" (click)="close()" [disabled]="submitting()">Cancel</button>
+        <button class="btn primary" type="submit" [disabled]="submitting() || message.trim().length < 5">
+          {{ submitting() ? 'Sending…' : 'Send feedback' }}
+        </button>
+      </mat-dialog-actions>
+    </form>
+  }
+</div>

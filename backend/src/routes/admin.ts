@@ -1,5 +1,5 @@
 import { db } from "../db";
-import { users, ideas, comments, challenges, flags, donations, challengeActionVotes, challengeActions, challengeActionItems } from "../db/schema";
+import { users, ideas, comments, challenges, flags, donations, challengeActionVotes, challengeActions, challengeActionItems, feedback } from "../db/schema";
 import { eq, sql, or, desc, inArray } from "drizzle-orm";
 import { authenticate } from "../middleware/auth";
 import { KINDS, getKind } from "../services/action-items";
@@ -636,6 +636,82 @@ export async function handleAdminGetDonations(req: Request): Promise<Response> {
     console.error("Admin get donations error:", error);
     return new Response(
       JSON.stringify({ error: "Failed to load donations" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+}
+
+// GET /api/admin/feedback
+export async function handleAdminGetFeedback(req: Request): Promise<Response> {
+  const auth = await adminAuth(req);
+  if (auth instanceof Response) return auth;
+
+  try {
+    const rows = await db
+      .select({
+        id: feedback.id,
+        name: feedback.name,
+        email: feedback.email,
+        message: feedback.message,
+        pageUrl: feedback.pageUrl,
+        status: feedback.status,
+        createdAt: feedback.createdAt,
+        username: users.username,
+        userEmail: users.email,
+      })
+      .from(feedback)
+      .leftJoin(users, eq(feedback.userId, users.id))
+      .orderBy(desc(feedback.createdAt))
+      .limit(500);
+
+    return new Response(
+      JSON.stringify(rows),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  } catch (error) {
+    console.error("Admin get feedback error:", error);
+    return new Response(
+      JSON.stringify({ error: "Failed to load feedback" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+}
+
+// PATCH /api/admin/feedback/:id  { status: 'new' | 'done' }
+export async function handleAdminUpdateFeedback(req: Request, feedbackId: number): Promise<Response> {
+  const auth = await adminAuth(req);
+  if (auth instanceof Response) return auth;
+
+  try {
+    const { status } = await req.json();
+    if (status !== "new" && status !== "done") {
+      return new Response(
+        JSON.stringify({ error: "status must be 'new' or 'done'" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const [updated] = await db
+      .update(feedback)
+      .set({ status })
+      .where(eq(feedback.id, feedbackId))
+      .returning({ id: feedback.id, status: feedback.status });
+
+    if (!updated) {
+      return new Response(
+        JSON.stringify({ error: "Feedback not found" }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    return new Response(
+      JSON.stringify(updated),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  } catch (error) {
+    console.error("Admin update feedback error:", error);
+    return new Response(
+      JSON.stringify({ error: "Failed to update feedback" }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }

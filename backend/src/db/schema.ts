@@ -590,6 +590,21 @@ export const flags = pgTable("flags", {
   statusIdx: index("flag_status_idx").on(table.status),
 }));
 
+// Site feedback sent from the "Help us improve" form; read in the admin panel
+export const feedback = pgTable("feedback", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+  name: text("name"),
+  email: text("email"),
+  message: text("message").notNull(),
+  pageUrl: text("page_url"),
+  status: text("status").default("new").notNull(), // 'new' | 'done'
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  statusIdx: index("feedback_status_idx").on(table.status),
+  createdAtIdx: index("feedback_created_at_idx").on(table.createdAt),
+}));
+
 // Donations confirmed as paid by Stripe. Where it was given is snapshotted from the Checkout Session
 // metadata, because some targets (e.g. bounty-board tasks) only exist in the donor's browser.
 export const donations = pgTable("donations", {
