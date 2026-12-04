@@ -15,3 +15,20 @@ services:
   envs:
   - key: NODE_ENV
     value: production
+jobs:
+- name: migrate
+  kind: PRE_DEPLOY
+  source_dir: .
+  dockerfile_path: backend/Dockerfile
+  github:
+    repo: Hadroon/ttue
+    branch: develop
+    deploy_on_push: true
+  run_command: bun run db:migrate:run
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  envs:
+  # Set the value (ttue_migrator connection string) in the DO console; never commit it.
+  - key: MIGRATION_DATABASE_URL
+    scope: RUN_TIME
+    type: SECRET
