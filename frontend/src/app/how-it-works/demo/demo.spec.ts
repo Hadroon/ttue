@@ -1,13 +1,14 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
+import { translocoTesting } from '../../shared/i18n/transloco-testing';
 import { HowItWorksDemo } from './demo';
 
 describe('HowItWorksDemo', () => {
   let demo: HowItWorksDemo;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+    TestBed.configureTestingModule({ imports: [translocoTesting()], providers: [provideZonelessChangeDetection()] });
     const fixture = TestBed.createComponent(HowItWorksDemo);
     fixture.detectChanges();
     demo = fixture.componentInstance;

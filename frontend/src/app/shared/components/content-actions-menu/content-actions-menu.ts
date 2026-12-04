@@ -4,10 +4,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../../services/auth.service';
 import { FlagModalComponent, FlagModalData } from '../flag-modal/flag-modal';
 
+import { TranslocoDirective } from '@jsverse/transloco';
 @Component({
   selector: 'app-content-actions-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TranslocoDirective, CommonModule],
   templateUrl: './content-actions-menu.html',
   styleUrl: './content-actions-menu.css'
 })

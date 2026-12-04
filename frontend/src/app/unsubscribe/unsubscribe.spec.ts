@@ -5,6 +5,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { of } from 'rxjs';
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
+import { translocoTesting } from '../shared/i18n/transloco-testing';
 import { Unsubscribe } from './unsubscribe';
 
 describe('Unsubscribe', () => {
@@ -15,7 +16,7 @@ describe('Unsubscribe', () => {
     apiService.unsubscribeFromEmails.and.returnValue(of({ emailNotifications: false }));
 
     await TestBed.configureTestingModule({
-      imports: [Unsubscribe],
+      imports: [Unsubscribe, translocoTesting()],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),

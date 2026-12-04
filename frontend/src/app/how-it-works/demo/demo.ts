@@ -1,5 +1,6 @@
-import { Component, ElementRef, computed, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, signal, viewChild, inject } from '@angular/core';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 // Client-side simulation of the real flow. Rules mirror the backend:
 // - an idea upvote is a toggle; it moves the author's reputation by +1 / -1 (routes/votes.ts, api.service voteIdea)
 // - you cannot vote on your own content
@@ -10,9 +11,9 @@ import { Component, ElementRef, computed, signal, viewChild } from '@angular/cor
 type StageId = 'challenge' | 'ideas' | 'draft' | 'support' | 'actions';
 type Vote = 1 | -1 | 0;
 
-interface Stage { id: StageId; icon: string; title: string; hint: string; }
-interface Idea { id: number; author: string; title: string; description: string; base: number; mine: boolean; }
-interface Action { key: string; icon: string; title: string; base: number; includes: string[]; }
+interface Stage { id: StageId; icon: string; }
+interface Idea { id: number; author: string; base: number; mine: boolean; }
+interface Action { key: string; icon: string; base: number; }
 interface LogEntry { id: number; icon: string; text: string; }
 
 const RANKS = [
@@ -31,42 +32,40 @@ const MAX_TAG_LENGTH = 50;
 
 @Component({
   selector: 'app-how-it-works-demo',
+  imports: [TranslocoDirective],
   templateUrl: './demo.html',
   styleUrl: './demo.css'
 })
 export class HowItWorksDemo {
+  private readonly transloco = inject(TranslocoService);
   readonly stages: Stage[] = [
-    { id: 'challenge', icon: '💡', title: 'Raise a challenge', hint: 'Describe a real-world problem, tag it, and post it.' },
-    { id: 'ideas', icon: '🗳️', title: 'Vote on ideas', hint: 'Upvote what works. Every vote moves the author’s reputation.' },
-    { id: 'draft', icon: '📝', title: 'Draft together', hint: 'Review a proposed edit as a diff, then merge or reject it.' },
-    { id: 'support', icon: '🤝', title: 'Back the draft', hint: 'Support or oppose the drafted article.' },
-    { id: 'actions', icon: '📣', title: 'Take action', hint: 'Recommend how to push the change into the real world.' },
+    // Titles and hints: demo.stages.<id>.title / .hint
+    { id: 'challenge', icon: '💡' },
+    { id: 'ideas', icon: '🗳️' },
+    { id: 'draft', icon: '📝' },
+    { id: 'support', icon: '🤝' },
+    { id: 'actions', icon: '📣' },
   ];
 
   readonly ideas: Idea[] = [
-    { id: 1, author: 'maya', title: 'Plant riparian buffer strips along farm edges', base: 14, mine: false,
-      description: 'A 10 m strip of grass and trees between fields and the bank soaks up nitrates before they reach the water.' },
-    { id: 2, author: 'tomas', title: 'Fund free soil testing for local farms', base: 9, mine: false,
-      description: 'When farmers know what their soil actually needs, they spread less fertiliser and save money.' },
-    { id: 3, author: 'you', title: 'Publish weekly water-quality readings online', base: 4, mine: true,
-      description: 'Volunteers sample the river every week and post the results, so everyone can see whether things improve.' },
+    // Titles and descriptions: demo.ideas.i<id>.title / .description
+    { id: 1, author: 'maya', base: 14, mine: false },
+    { id: 2, author: 'tomas', base: 9, mine: false },
+    { id: 3, author: 'you', base: 4, mine: true },
   ];
 
   readonly actions: Action[] = [
-    { key: 'legal', icon: '⚖️', title: 'Legal action', base: 6, includes: ['Case files', 'Evidence vault', 'Retainer crowdfunding'] },
-    { key: 'economic', icon: '🛒', title: 'Economic pressure', base: 4, includes: ['Boycott targets', 'Ethical alternatives', 'Pledge tracker'] },
-    { key: 'direct', icon: '🛠️', title: 'Direct action', base: 7, includes: ['Civic bounty board', 'Skill matcher', 'Proof of completion'] },
-    { key: 'policy', icon: '📜', title: 'Policy & lobbying', base: 7, includes: ['Legislative studio', 'Representative outreach'] },
-    { key: 'info', icon: '📣', title: 'Info campaigns', base: 3, includes: ['Media library', 'Shareholder resolutions'] },
-    { key: 'protest', icon: '📢', title: 'Protests', base: 2, includes: ['Events & map', 'Organiser links'] },
+    // Titles and unlocked tools: demo.actions.<key>.title / .includes
+    { key: 'legal', icon: '⚖️', base: 6 },
+    { key: 'economic', icon: '🛒', base: 4 },
+    { key: 'direct', icon: '🛠️', base: 7 },
+    { key: 'policy', icon: '📜', base: 7 },
+    { key: 'info', icon: '📣', base: 3 },
+    { key: 'protest', icon: '📢', base: 2 },
   ];
 
-  readonly challengeTitle = 'Fertiliser runoff is polluting our river';
-  readonly challengeDescription = 'Every spring, rain washes fertiliser from nearby fields into the river. Algae blooms follow, fish die off, and the town has had to close the swimming spot two summers in a row.';
+  // Sample texts: demo.sample.challengeTitle, .challengeDescription, .draftKept, .draftRemoved, .draftAdded
   readonly maxTagLength = MAX_TAG_LENGTH;
-  readonly draftKept = 'Farms within 50 m of the river ';
-  readonly draftRemoved = 'should reduce fertiliser use.';
-  readonly draftAdded = 'must keep a 10 m planted buffer strip and report fertiliser use yearly.';
 
   readonly stageIndex = signal(0);
   readonly stage = computed(() => this.stages[this.stageIndex()]);
@@ -152,11 +151,11 @@ export class HowItWorksDemo {
     const tag = this.tagInput().trim().toLowerCase();
     if (!tag) return;
     if (this.tags().includes(tag)) {
-      this.tagError.set(`“${tag}” is already added`);
+      this.tagError.set(this.transloco.translate('demo.log.tagExists', { tag }));
       return;
     }
     if (this.tags().length >= MAX_TAGS) {
-      this.tagError.set(`You can add at most ${MAX_TAGS} tags`);
+      this.tagError.set(this.transloco.translate('demo.log.tagLimit', { max: MAX_TAGS }));
       return;
     }
     this.tags.update(t => [...t, tag.slice(0, MAX_TAG_LENGTH)]);
@@ -180,8 +179,10 @@ export class HowItWorksDemo {
     if (this.posted()) return;
     this.posted.set(true);
     const tags = this.tags();
-    this.addLog('🎯', `Challenge posted${tags.length ? ' · tagged ' + tags.map(t => '#' + t).join(' ') : ''}`);
-    if (tags.length) this.addLog('🔎', 'Tags help people find it when browsing and searching challenges');
+    this.addLog('🎯', tags.length
+      ? this.tr('demo.log.postedTagged', { tags: tags.map(t => '#' + t).join(' ') })
+      : this.tr('demo.log.posted'));
+    if (tags.length) this.addLog('🔎', this.tr('demo.log.tagsHelp'));
   }
 
   voteIdea(idea: Idea): void {
@@ -192,44 +193,41 @@ export class HowItWorksDemo {
     this.ownVoteBlocked.set(false);
     const voted = !this.ideaVotes()[idea.id];
     this.trackRankUp(() => this.ideaVotes.update(v => ({ ...v, [idea.id]: voted })));
-    this.addLog(voted ? '👍' : '↩️', voted
-      ? `Upvoted “${idea.title}” → +1 rep to @${idea.author}`
-      : `Upvote removed from “${idea.title}” → −1 rep to @${idea.author}`);
+    const title = this.tr(`demo.ideas.i${idea.id}.title`);
+    this.addLog(voted ? '👍' : '↩️', this.tr(voted ? 'demo.log.upvoted' : 'demo.log.upvoteRemoved', { title, author: idea.author }));
   }
 
   letCommunityVote(): void {
     if (this.communityVoted()) return;
-    this.addLog('👥', `The community voted: +${COMMUNITY_BOOST} on each of the other ideas, reputation flows to their authors`);
+    this.addLog('👥', this.tr('demo.log.communityVoted', { boost: COMMUNITY_BOOST }));
     this.trackRankUp(() => this.communityVoted.set(true));
   }
 
   resolveProposal(accept: boolean): void {
     this.proposal.set(accept ? 'accepted' : 'rejected');
-    this.addLog(accept ? '✅' : '✖️', accept
-      ? 'Proposal by @maya merged — a new draft revision was saved'
-      : 'Proposal by @maya rejected — the draft stays as it was');
+    this.addLog(accept ? '✅' : '✖️', this.tr(accept ? 'demo.log.merged' : 'demo.log.rejected'));
   }
 
   castDraftVote(value: 1 | -1): void {
     const next: Vote = this.draftVote() === value ? 0 : value;
     this.draftVote.set(next);
     this.addLog(next === 1 ? '✓' : next === -1 ? '✕' : '↩️',
-      next === 0 ? 'Your vote on the draft was withdrawn' : `You ${next === 1 ? 'support' : 'oppose'} the drafted article`);
+      this.tr(next === 0 ? 'demo.log.voteWithdrawn' : next === 1 ? 'demo.log.youSupport' : 'demo.log.youOppose'));
   }
 
   recommend(key: string): void {
     const on = !this.recommended()[key];
     this.recommended.update(r => ({ ...r, [key]: on }));
-    const title = this.actions.find(a => a.key === key)!.title;
-    this.addLog('⭐', on ? `You recommended ${title}` : `Recommendation for ${title} removed`);
+    const title = this.tr(`demo.actions.${key}.title`);
+    this.addLog('⭐', this.tr(on ? 'demo.log.recommended' : 'demo.log.recommendationRemoved', { title }));
   }
 
   approveLeader(): void {
     const key = this.leader();
     if (!key) return;
     this.activated.set(key);
-    const title = this.actions.find(a => a.key === key)!.title;
-    this.addLog('🛡️', `An admin approved ${title} — its tools are now live on the challenge`);
+    const title = this.tr(`demo.actions.${key}.title`);
+    this.addLog('🛡️', this.tr('demo.log.approved', { title }));
   }
 
   reset(): void {
@@ -263,8 +261,13 @@ export class HowItWorksDemo {
     const after = this.authorRank();
     if (after !== before) {
       const up = RANKS.findIndex(r => r.title === after) > RANKS.findIndex(r => r.title === before);
-      this.addLog(up ? '🏅' : '📉', `@maya ${up ? 'ranked up' : 'dropped'} to ${after}`);
+      this.addLog(up ? '🏅' : '📉', this.tr(up ? 'demo.log.rankedUp' : 'demo.log.dropped', { rank: this.tr(`ranks.${after}`) }));
     }
+  }
+
+  // Log lines are translated when they happen; switching language later leaves earlier lines as they were
+  private tr(key: string, params: Record<string, unknown> = {}): string {
+    return this.transloco.translate(key, params);
   }
 
   private addLog(icon: string, text: string): void {

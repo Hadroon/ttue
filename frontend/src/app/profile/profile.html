@@ -1,3 +1,4 @@
+<ng-container *transloco="let t; currentLang as lang">
 <app-header></app-header>
 
 <main class="profile-page" role="main">
@@ -5,14 +6,14 @@
     @if (loading()) {
       <section class="state-panel" aria-live="polite">
         <span class="loading-mark" aria-hidden="true"></span>
-        <h1>Loading civic passport</h1>
+        <h1>{{ t('profile.loading') }}</h1>
       </section>
     } @else if (error() && !profile()) {
       <section class="state-panel">
-        <p class="eyebrow">{{ notFound() ? 'Profile not found' : 'Connection error' }}</p>
+        <p class="eyebrow">{{ notFound() ? t('profile.notFound') : t('profile.connectionError') }}</p>
         <h1>{{ error() }}</h1>
         @if (!notFound()) {
-          <button class="btn primary" type="button" (click)="loadProfile()">Try again</button>
+          <button class="btn primary" type="button" (click)="loadProfile()">{{ t('profile.tryAgain') }}</button>
         }
       </section>
     } @else {
@@ -21,12 +22,12 @@
         <aside class="identity-rail" aria-labelledby="profile-title">
           <div class="identity-header">
             @if (civicProfile.identity.avatarUrl) {
-              <img class="avatar" [src]="civicProfile.identity.avatarUrl" [alt]="(civicProfile.identity.displayName || civicProfile.identity.username) + ' profile picture'" />
+              <img class="avatar" [src]="civicProfile.identity.avatarUrl" [alt]="t('profile.picture', { name: civicProfile.identity.displayName || civicProfile.identity.username })" />
             } @else {
               <div class="avatar avatar-fallback" aria-hidden="true">{{ initial() }}</div>
             }
             <div>
-              <span class="rank-badge">{{ civicProfile.civicStatus.rank }}</span>
+              <span class="rank-badge">{{ t('ranks.' + civicProfile.civicStatus.rank) }}</span>
               <h1 id="profile-title">{{ civicProfile.identity.displayName || civicProfile.identity.username }}</h1>
               <p class="username">&#64;{{ civicProfile.identity.username }}</p>
             </div>
@@ -37,49 +38,49 @@
           }
 
           <p class="follow-stats" aria-live="polite">
-            <strong>{{ followerCount() }}</strong> {{ followerCount() === 1 ? 'follower' : 'followers' }}
+            <strong>{{ followerCount() }}</strong> {{ followerCount() === 1 ? t('profile.follower') : t('profile.followers') }}
             <span aria-hidden="true">&middot;</span>
-            <strong>{{ followingCount() }}</strong> following
+            <strong>{{ followingCount() }}</strong> {{ t('profile.followingCount') }}
           </p>
 
           @if (isLoggedIn() && !civicProfile.isOwner) {
-            <button class="btn follow-button" [class.primary]="!isFollowing()" [class.secondary]="isFollowing()" type="button" [disabled]="followBusy()" [attr.aria-pressed]="isFollowing()" (click)="toggleFollow()">{{ isFollowing() ? 'Following' : 'Follow' }}</button>
+            <button class="btn follow-button" [class.primary]="!isFollowing()" [class.secondary]="isFollowing()" type="button" [disabled]="followBusy()" [attr.aria-pressed]="isFollowing()" (click)="toggleFollow()">{{ isFollowing() ? t('profile.followingBtn') : t('profile.follow') }}</button>
           }
 
           <app-share-button
-            [title]="(civicProfile.identity.displayName || civicProfile.identity.username) + ' on Time to unite Earth'"
+            [title]="t('profile.shareTitle', { name: civicProfile.identity.displayName || civicProfile.identity.username })"
             [path]="'/profile/' + civicProfile.identity.username"
-            label="Share profile"
-            ariaLabel="Share this profile">
+            [label]="t('profile.share')"
+            [ariaLabel]="t('profile.shareAria')">
           </app-share-button>
 
           <dl class="identity-meta">
             @if (civicProfile.identity.location) {
-              <div><dt>Region</dt><dd>{{ civicProfile.identity.location }}</dd></div>
+              <div><dt>{{ t('profile.region') }}</dt><dd>{{ civicProfile.identity.location }}</dd></div>
             }
-            <div><dt>Joined</dt><dd>{{ civicProfile.identity.joinedAt | date: 'MMMM y' }}</dd></div>
+            <div><dt>{{ t('profile.joined') }}</dt><dd>{{ civicProfile.identity.joinedAt | date: 'MMMM y' : undefined : lang }}</dd></div>
             @if (civicProfile.identity.websiteUrl) {
-              <div><dt>Website</dt><dd><a [href]="civicProfile.identity.websiteUrl" target="_blank" rel="noopener">Visit website</a></dd></div>
+              <div><dt>{{ t('profile.website') }}</dt><dd><a [href]="civicProfile.identity.websiteUrl" target="_blank" rel="noopener">{{ t('profile.visitWebsite') }}</a></dd></div>
             }
           </dl>
 
           <section class="reputation-summary" aria-labelledby="reputation-summary-title">
-            <p class="eyebrow" id="reputation-summary-title">Civic authority</p>
+            <p class="eyebrow" id="reputation-summary-title">{{ t('profile.civicAuthority') }}</p>
             <strong>{{ civicProfile.civicStatus.reputation }}</strong>
-            <span>Total reputation</span>
+            <span>{{ t('profile.totalReputation') }}</span>
             @if (civicProfile.civicStatus.nextRank; as nextRank) {
-              <div class="rank-progress" role="progressbar" [attr.aria-valuenow]="civicProfile.civicStatus.rankProgress * 100" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Progress to ' + nextRank.title">
+              <div class="rank-progress" role="progressbar" [attr.aria-valuenow]="civicProfile.civicStatus.rankProgress * 100" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="t('profile.progressTo', { rank: t('ranks.' + nextRank.title) })">
                 <span [style.width.%]="civicProfile.civicStatus.rankProgress * 100"></span>
               </div>
-              <small>{{ nextRank.minimumReputation - civicProfile.civicStatus.reputation }} points to {{ nextRank.title }}</small>
+              <small>{{ t('profile.pointsTo', { points: nextRank.minimumReputation - civicProfile.civicStatus.reputation, rank: t('ranks.' + nextRank.title) }) }}</small>
             } @else {
-              <small>Highest civic rank reached</small>
+              <small>{{ t('profile.highestRank') }}</small>
             }
           </section>
 
           <section class="domain-section" aria-labelledby="domain-title">
-            <p class="eyebrow">Competence map</p>
-            <h2 id="domain-title">Domain reputation</h2>
+            <p class="eyebrow">{{ t('profile.competenceMap') }}</p>
+            <h2 id="domain-title">{{ t('profile.domainReputation') }}</h2>
             <ul class="domain-list">
               @for (domain of civicProfile.reputationBreakdown; track domain.domainId) {
                 <li>
@@ -91,13 +92,13 @@
           </section>
 
           @if (civicProfile.isOwner) {
-            <button class="btn secondary edit-button" type="button" (click)="startEditing()">Edit profile</button>
+            <button class="btn secondary edit-button" type="button" (click)="startEditing()">{{ t('profile.edit') }}</button>
           }
         </aside>
 
         <section class="passport-content">
           <header class="content-header">
-            <div><p class="eyebrow">Public record</p><h2>Civic activity and accountability</h2></div>
+            <div><p class="eyebrow">{{ t('profile.publicRecord') }}</p><h2>{{ t('profile.activityTitle') }}</h2></div>
             <!-- <a class="btn primary" routerLink="/article-workbench">Create proposal</a> -->
           </header>
 
@@ -105,26 +106,26 @@
             <p class="inline-error" role="alert">{{ error() }}</p>
           }
 
-          <nav class="profile-tabs" aria-label="Profile sections" role="tablist">
-            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'activity'" (click)="selectTab('activity')">Activity</button>
-            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'contributions'" (click)="selectTab('contributions')">Contributions</button>
-            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'reputation'" (click)="selectTab('reputation')">Reputation ledger</button>
+          <nav class="profile-tabs" [attr.aria-label]="t('profile.sections')" role="tablist">
+            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'activity'" (click)="selectTab('activity')">{{ t('profile.tabActivity') }}</button>
+            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'contributions'" (click)="selectTab('contributions')">{{ t('profile.tabContributions') }}</button>
+            <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'reputation'" (click)="selectTab('reputation')">{{ t('profile.tabReputation') }}</button>
             @if (civicProfile.isOwner) {
-              <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'following'" (click)="selectTab('following')">Following@if (followingUpdates().length + followedChallenges().length) { ({{ followingUpdates().length + followedChallenges().length }})}</button>
+              <button type="button" role="tab" [attr.aria-selected]="activeTab() === 'following'" (click)="selectTab('following')">{{ t('profile.tabFollowing') }}@if (followingUpdates().length + followedChallenges().length) { ({{ followingUpdates().length + followedChallenges().length }})}</button>
             }
           </nav>
 
           @switch (activeTab()) {
             @case ('activity') {
               <section class="tab-panel" role="tabpanel">
-                <h3>Recent activity</h3>
+                <h3>{{ t('profile.recentActivity') }}</h3>
                 @if (activityItems().length) {
                   <ol class="record-list">
                     @for (item of activityItems(); track item.kind + '-' + item.contentId) {
                       <li>
                         <div class="record-marker" aria-hidden="true"></div>
                         <article>
-                          <div class="record-meta"><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'mediumDate' }}</time></div>
+                          <div class="record-meta"><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'mediumDate' : undefined : lang }}</time></div>
                           <h4>
                             @if (item.challengeId) {
                               <a [routerLink]="activityChallengePath(item)" [queryParams]="{ section: item.section }">{{ item.title }}</a>
@@ -133,28 +134,28 @@
                             }
                           </h4>
                           <div class="record-summary rich-text" [innerHTML]="item.summary"></div>
-                          <div class="record-footer"><span>{{ item.status }}</span><strong>{{ item.score }} votes</strong></div>
+                          <div class="record-footer"><span>{{ item.status }}</span><strong>{{ t('profile.votes', { count: item.score }) }}</strong></div>
                         </article>
                       </li>
                     }
                   </ol>
                   @if (activityHasMore()) {
-                    <button class="btn secondary load-more" type="button" [disabled]="loadingMore()" (click)="loadMoreActivity()">{{ loadingMore() ? 'Loading...' : 'Load more activity' }}</button>
+                    <button class="btn secondary load-more" type="button" [disabled]="loadingMore()" (click)="loadMoreActivity()">{{ loadingMore() ? t('common.loading') : t('profile.loadMoreActivity') }}</button>
                   }
                 } @else {
-                  <p class="empty-state">No public civic activity yet.</p>
+                  <p class="empty-state">{{ t('profile.noActivity') }}</p>
                 }
               </section>
             }
             @case ('contributions') {
               <section class="tab-panel" role="tabpanel">
-                <h3>Contribution portfolio</h3>
+                <h3>{{ t('profile.portfolio') }}</h3>
                 <dl class="contribution-stats">
-                  <div><dt>Challenges</dt><dd>{{ civicProfile.contributionCounts.challenges }}</dd></div>
-                  <div><dt>Ideas</dt><dd>{{ civicProfile.contributionCounts.ideas }}</dd></div>
-                  <div><dt>Comments</dt><dd>{{ civicProfile.contributionCounts.comments }}</dd></div>
-                  <div><dt>Drafts</dt><dd>{{ civicProfile.contributionCounts.drafts }}</dd></div>
-                  <div><dt>Merged work</dt><dd>{{ civicProfile.contributionCounts.acceptedProposals }}</dd></div>
+                  <div><dt>{{ t('profile.statChallenges') }}</dt><dd>{{ civicProfile.contributionCounts.challenges }}</dd></div>
+                  <div><dt>{{ t('profile.statIdeas') }}</dt><dd>{{ civicProfile.contributionCounts.ideas }}</dd></div>
+                  <div><dt>{{ t('profile.statComments') }}</dt><dd>{{ civicProfile.contributionCounts.comments }}</dd></div>
+                  <div><dt>{{ t('profile.statDrafts') }}</dt><dd>{{ civicProfile.contributionCounts.drafts }}</dd></div>
+                  <div><dt>{{ t('profile.statMerged') }}</dt><dd>{{ civicProfile.contributionCounts.acceptedProposals }}</dd></div>
                 </dl>
                 @if (activityItems().length) {
                   <div class="portfolio-list">
@@ -163,27 +164,27 @@
                     }
                   </div>
                 } @else {
-                  <p class="empty-state">Published work will appear here.</p>
+                  <p class="empty-state">{{ t('profile.noWork') }}</p>
                 }
               </section>
             }
             @case ('reputation') {
               <section class="tab-panel" role="tabpanel">
-                <div class="ledger-heading"><h3>Reputation audit ledger</h3><p>Every score change is tied to public content. Voter identity remains private.</p></div>
+                <div class="ledger-heading"><h3>{{ t('profile.ledgerTitle') }}</h3><p>{{ t('profile.ledgerText') }}</p></div>
                 @if (reputationEntries().length) {
                   <ol class="ledger-list">
                     @for (entry of reputationEntries(); track entry.id) {
                       <li>
                         <strong [class.positive]="entry.amount > 0" [class.negative-text]="entry.amount < 0">{{ entry.amount > 0 ? '+' : '' }}{{ entry.amount }}</strong>
-                        <div><h4>{{ reputationLabel(entry) }}</h4><p>{{ entry.domainName }} &middot; {{ entry.createdAt | date: 'medium' }}</p></div>
+                        <div><h4>{{ reputationLabel(entry) }}</h4><p>{{ entry.domainName }} &middot; {{ entry.createdAt | date: 'medium' : undefined : lang }}</p></div>
                       </li>
                     }
                   </ol>
                   @if (reputationHasMore()) {
-                    <button class="btn secondary load-more" type="button" [disabled]="loadingMore()" (click)="loadMoreReputation()">{{ loadingMore() ? 'Loading...' : 'Load more entries' }}</button>
+                    <button class="btn secondary load-more" type="button" [disabled]="loadingMore()" (click)="loadMoreReputation()">{{ loadingMore() ? t('common.loading') : t('profile.loadMoreEntries') }}</button>
                   }
                 } @else {
-                  <p class="empty-state">No reputation events have been recorded yet.</p>
+                  <p class="empty-state">{{ t('profile.noReputation') }}</p>
                 }
               </section>
             }
@@ -191,7 +192,7 @@
               <section class="tab-panel" role="tabpanel">
                 <!-- CHANGE: challenges you follow are listed here too, separate from people you follow -->
                 <div class="ledger-heading">
-                  <h3>Challenges you follow</h3>
+                  <h3>{{ t('profile.followedChallenges') }}</h3>
                 </div>
                 @if (followedChallenges().length) {
                   <ol class="record-list">
@@ -199,21 +200,21 @@
                       <li>
                         <div class="record-marker" aria-hidden="true"></div>
                         <article>
-                          <div class="record-meta"><span>{{ challenge.type === 'proposal' ? 'Proposal' : 'Challenge' }}</span><span>{{ challenge.domainName }}</span><time>Followed {{ challenge.followedAt | date: 'mediumDate' }}</time></div>
+                          <div class="record-meta"><span>{{ challenge.type === 'proposal' ? t('challengeCard.proposal') : t('challengeCard.challenge') }}</span><span>{{ challenge.domainName }}</span><time>{{ t('profile.followedOn', { date: (challenge.followedAt | date: 'mediumDate' : undefined : lang) }) }}</time></div>
                           <h4><a [routerLink]="followedChallengePath(challenge)">{{ challenge.title }}</a></h4>
-                          <div class="record-footer"><strong>{{ challenge.votes }} votes</strong></div>
+                          <div class="record-footer"><strong>{{ t('profile.votes', { count: challenge.votes }) }}</strong></div>
                         </article>
                       </li>
                     }
                   </ol>
                 } @else if (followingUpdatesLoaded()) {
-                  <p class="empty-state">You are not following any challenges yet.</p>
+                  <p class="empty-state">{{ t('profile.noFollowedChallenges') }}</p>
                 }
 
                 <div class="ledger-heading">
-                  <h3>New from people you follow</h3>
+                  <h3>{{ t('profile.newFromPeople') }}</h3>
                   @if (followingUpdatesSince(); as since) {
-                    <p>Contributions since your last login on {{ since | date: 'medium' }}.</p>
+                    <p>{{ t('profile.sinceLastLogin', { date: (since | date: 'medium' : undefined : lang) }) }}</p>
                   }
                 </div>
                 @if (followingUpdates().length) {
@@ -222,7 +223,7 @@
                       <li>
                         <div class="record-marker" aria-hidden="true"></div>
                         <article>
-                          <div class="record-meta"><a [routerLink]="['/profile', item.authorUsername]">{{ item.authorDisplayName || item.authorUsername }}</a><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'medium' }}</time></div>
+                          <div class="record-meta"><a [routerLink]="['/profile', item.authorUsername]">{{ item.authorDisplayName || item.authorUsername }}</a><span>{{ activityLabel(item.kind) }}</span><span>{{ item.domainName }}</span><time>{{ item.createdAt | date: 'medium' : undefined : lang }}</time></div>
                           <h4>
                             @if (item.challengeId) {
                               <a [routerLink]="activityChallengePath(item)" [queryParams]="{ section: item.section }">{{ item.title }}</a>
@@ -231,22 +232,22 @@
                             }
                           </h4>
                           <div class="record-summary rich-text" [innerHTML]="item.summary"></div>
-                          <div class="record-footer"><span>{{ item.status }}</span><strong>{{ item.score }} votes</strong></div>
+                          <div class="record-footer"><span>{{ item.status }}</span><strong>{{ t('profile.votes', { count: item.score }) }}</strong></div>
                         </article>
                       </li>
                     }
                   </ol>
                 } @else if (followingUpdatesLoaded()) {
-                  <p class="empty-state">Nothing new from the people you follow since your last login.</p>
+                  <p class="empty-state">{{ t('profile.nothingNew') }}</p>
                 } @else {
-                  <p class="empty-state">Loading updates...</p>
+                  <p class="empty-state">{{ t('profile.loadingUpdates') }}</p>
                 }
               </section>
             }
           }
 
           @if (civicProfile.isOwner && civicProfile.identity.email) {
-            <section class="private-account"><p class="eyebrow">Private account detail</p><h3>{{ civicProfile.identity.email }}</h3><p>Only you can see this email address.</p></section>
+            <section class="private-account"><p class="eyebrow">{{ t('profile.privateDetail') }}</p><h3>{{ civicProfile.identity.email }}</h3><p>{{ t('profile.onlyYou') }}</p></section>
           }
         </section>
       </div>
@@ -254,18 +255,18 @@
         @if (editing()) {
           <div class="dialog-backdrop" (click)="cancelEditing()">
             <form class="edit-dialog" (ngSubmit)="saveProfile()" (click)="$event.stopPropagation()" aria-labelledby="edit-title">
-              <div class="dialog-heading"><div><p class="eyebrow">Civic identity</p><h2 id="edit-title">Edit profile</h2></div><button type="button" class="close-button" aria-label="Close" (click)="cancelEditing()">&times;</button></div>
-              <label>Display name<input name="displayName" maxlength="100" [(ngModel)]="editForm.displayName" /></label>
-              <label>Bio<textarea name="bio" maxlength="2000" rows="5" [(ngModel)]="editForm.bio"></textarea></label>
-              <label>Region<input name="location" maxlength="100" [(ngModel)]="editForm.location" /></label>
-              <label>Website<input name="websiteUrl" maxlength="500" type="url" placeholder="https://" [(ngModel)]="editForm.websiteUrl" /></label>
+              <div class="dialog-heading"><div><p class="eyebrow">{{ t('profile.civicIdentity') }}</p><h2 id="edit-title">{{ t('profile.edit') }}</h2></div><button type="button" class="close-button" [attr.aria-label]="t('common.close')" (click)="cancelEditing()">&times;</button></div>
+              <label>{{ t('profile.displayName') }}<input name="displayName" maxlength="100" [(ngModel)]="editForm.displayName" /></label>
+              <label>{{ t('profile.bio') }}<textarea name="bio" maxlength="2000" rows="5" [(ngModel)]="editForm.bio"></textarea></label>
+              <label>{{ t('profile.region') }}<input name="location" maxlength="100" [(ngModel)]="editForm.location" /></label>
+              <label>{{ t('profile.website') }}<input name="websiteUrl" maxlength="500" type="url" placeholder="https://" [(ngModel)]="editForm.websiteUrl" /></label>
               @if (civicProfile.identity.emailNotifications !== undefined) {
-                <label class="checkbox-label"><input name="emailNotifications" type="checkbox" [(ngModel)]="editEmailNotifications" />Email me about replies and challenges I follow</label>
+                <label class="checkbox-label"><input name="emailNotifications" type="checkbox" [(ngModel)]="editEmailNotifications" />{{ t('profile.emailMe') }}</label>
               }
               @if (error()) {
                 <p class="inline-error dialog-error" role="alert">{{ error() }}</p>
               }
-              <div class="dialog-actions"><button class="btn secondary" type="button" (click)="cancelEditing()">Cancel</button><button class="btn primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save profile' }}</button></div>
+              <div class="dialog-actions"><button class="btn secondary" type="button" (click)="cancelEditing()">{{ t('common.cancel') }}</button><button class="btn primary" type="submit" [disabled]="saving()">{{ saving() ? t('common.saving') : t('profile.save') }}</button></div>
             </form>
           </div>
         }
@@ -273,3 +274,4 @@
     }
   </div>
 </main>
+</ng-container>

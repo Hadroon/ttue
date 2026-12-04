@@ -2,6 +2,7 @@ import { Component, ElementRef, HostListener, PLATFORM_ID, computed, inject, inp
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
+import { TranslocoDirective } from '@jsverse/transloco';
 export type ShareParams = Record<string, string | number | null | undefined>;
 
 interface ShareTarget {
@@ -13,6 +14,7 @@ interface ShareTarget {
 @Component({
   selector: 'app-share-button',
   standalone: true,
+  imports: [TranslocoDirective],
   templateUrl: './share-button.html',
   styleUrl: './share-button.css'
 })
@@ -26,7 +28,7 @@ export class ShareButton {
   readonly fragment = input<string | null>(null);
   /** Shown next to the icon; leave empty for an icon-only button */
   readonly label = input<string>('');
-  readonly ariaLabel = input<string>('Share');
+  readonly ariaLabel = input<string>('');
   /** Share the page the user is on, including its query string and fragment */
   readonly currentPage = input<boolean>(false);
   /** Read just before the menu opens, for content that only the rendered page knows */
@@ -75,7 +77,7 @@ export class ShareButton {
         href: `https://www.reddit.com/submit?type=TEXT&selftext=true&title=${t}&text=${encodeURIComponent(summary ? `${summary}\n\n${url}` : url)}`
       },
       { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${u}&text=${encodeURIComponent(summary ? `${title}\n\n${summary}` : title)}` },
-      { id: 'email', label: 'Email', href: `mailto:?subject=${t}&body=${encodeURIComponent(summary ? `${summary}\n\n${url}` : url)}` },
+      { id: 'email', label: 'share.email', href: `mailto:?subject=${t}&body=${encodeURIComponent(summary ? `${summary}\n\n${url}` : url)}` },
     ];
   });
 

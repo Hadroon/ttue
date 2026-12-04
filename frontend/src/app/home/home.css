@@ -853,6 +853,14 @@
   line-height: 1.02;
 }
 
+/* Long words in some languages (e.g. Italian "direttamente.") don't fit a phone at 3.5rem */
+@media (max-width: 640px) {
+  .title {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+    overflow-wrap: break-word;
+  }
+}
+
 .lead {
   font-size: 17px;
   line-height: 1.65;

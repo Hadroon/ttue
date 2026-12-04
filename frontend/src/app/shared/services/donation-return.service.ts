@@ -6,12 +6,14 @@ import { filter, take } from 'rxjs';
 import { ApiService } from './api.service';
 import { ActionsStore } from '../../article-workbench/actions/actions.store';
 
+import { TranslocoService } from '@jsverse/transloco';
 /**
  * Card payments finish inside the donation dialog. Redirect-based payment methods instead send the donor
  * back to the Checkout Session's return_url (?donation=success&session_id=...); this finishes those.
  */
 @Injectable({ providedIn: 'root' })
 export class DonationReturnService {
+  private readonly transloco = inject(TranslocoService);
   private readonly router = inject(Router);
   private readonly api = inject(ApiService);
   private readonly store = inject(ActionsStore);
@@ -40,13 +42,13 @@ export class DonationReturnService {
         if (res.paid && res.actionKey && Number.isFinite(taskId)) {
           void this.store.reload(res.challengeId);
         }
-        this.snackBar.open(
-          res.paid ? 'Thank you for your support! ❤️' : 'Thank you! Your payment is being processed.',
-          'Close',
-          { duration: 8000 }
-        );
+        this.notify(res.paid ? 'notices.donationThanks' : 'notices.donationProcessing');
       },
-      error: () => this.snackBar.open('We could not check your payment yet. It will be recorded once Stripe confirms it.', 'Close', { duration: 8000 })
+      error: () => this.notify('notices.donationCheckFailed')
     });
+  }
+
+  private notify(key: string): void {
+    this.snackBar.open(this.transloco.translate(key), this.transloco.translate('common.close'), { duration: 8000 });
   }
 }

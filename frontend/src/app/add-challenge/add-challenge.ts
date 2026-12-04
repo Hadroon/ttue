@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
+import { DateAdapter, MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { SigninModalComponent } from '../shared/components/signin-modal/signin-modal';
@@ -17,11 +17,13 @@ import { ApiService, ChallengeType } from '../shared/services/api.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { CivicDomain } from '../shared/models/civic-profile';
 import { CHALLENGE_CATEGORIES, GENERAL_CIVIC_DOMAIN_SLUG, categoryToDomainSlug } from '../shared/constants/challenge-categories';
-import { filterCountries, findCountry } from '../shared/constants/countries';
+import { countryOptions, filterCountries, findCountry } from '../shared/constants/countries';
+import { CategoryLabelPipe } from '../shared/i18n/display-pipes';
+import { UiLanguageService } from '../shared/i18n/ui-language.service';
 
-const EARTH_LABEL = 'Earth';
 import { LANGUAGES, preferredLanguage } from '../shared/constants/languages';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 function browserLanguages(): readonly string[] {
   if (typeof navigator === 'undefined') return [];
   return navigator.languages?.length ? navigator.languages : [navigator.language].filter(Boolean);
@@ -29,7 +31,7 @@ function browserLanguages(): readonly string[] {
 
 @Component({
   selector: 'app-add-challenge',
-  imports: [
+  imports: [TranslocoDirective, CategoryLabelPipe, 
     CommonModule,
     FormsModule,
     Header,
@@ -46,6 +48,13 @@ function browserLanguages(): readonly string[] {
   styleUrl: './add-challenge.css'
 })
 export class AddChallenge implements OnInit {
+  private readonly transloco = inject(TranslocoService);
+  private readonly uiLanguage = inject(UiLanguageService);
+  private readonly dateAdapter = inject(DateAdapter);
+  // The deadline picker follows the interface language
+  private readonly dateLocale = effect(() => this.dateAdapter.setLocale(this.uiLanguage.current()));
+  private readonly earthLabel = computed(() => this.transloco.translate('addChallenge.earth', {}, this.uiLanguage.current()));
+  private readonly localCountries = computed(() => countryOptions(this.uiLanguage.current()));
   dialog = inject(MatDialog);
   authService = inject(AuthService);
   apiService = inject(ApiService);
@@ -73,8 +82,8 @@ export class AddChallenge implements OnInit {
   };
 
   readonly typeOptions: { value: ChallengeType; label: string; icon: string; description: string }[] = [
-    { value: 'challenge', label: 'Challenge', icon: '🎯', description: 'Describe a problem for the community to solve.' },
-    { value: 'proposal', label: 'Proposal', icon: '💡', description: 'Put forward a concrete change or solution.' }
+    { value: 'challenge', label: 'challengeCard.challenge', icon: '🎯', description: 'addChallenge.typeChallengeDesc' },
+    { value: 'proposal', label: 'challengeCard.proposal', icon: '💡', description: 'addChallenge.typeProposalDesc' }
   ];
 
   readonly categories = CHALLENGE_CATEGORIES;
@@ -85,10 +94,11 @@ export class AddChallenge implements OnInit {
   // "Earth" (first in the list) means worldwide: it is stored as no country
   readonly countryOptions = computed(() => {
     const term = this.countryQuery().trim().toLowerCase();
-    const earth = !term || EARTH_LABEL.toLowerCase().includes(term) ? [{ code: '', name: EARTH_LABEL }] : [];
-    return [...earth, ...filterCountries(this.countryQuery())];
+    const earthLabel = this.earthLabel();
+    const earth = !term || earthLabel.toLowerCase().includes(term) ? [{ code: '', name: earthLabel }] : [];
+    return [...earth, ...filterCountries(this.countryQuery(), this.localCountries())];
   });
-  readonly isEarthSelected = computed(() => this.countryQuery().trim().toLowerCase() === EARTH_LABEL.toLowerCase());
+  readonly isEarthSelected = computed(() => this.countryQuery().trim().toLowerCase() === this.earthLabel().toLowerCase());
 
   urgencyLevels = ['Low', 'Medium', 'High', 'Critical'];
   readonly domains = signal<CivicDomain[]>([]);
@@ -140,7 +150,7 @@ export class AddChallenge implements OnInit {
   // Typing selects a country only on an exact name match; clearing the field also clears the place
   onCountryInput(text: string) {
     this.countryQuery.set(text);
-    this.challenge.countryCode = findCountry(text)?.code ?? null;
+    this.challenge.countryCode = findCountry(text, this.localCountries())?.code ?? null;
     if (!text.trim()) {
       this.challenge.place = '';
     }
@@ -148,10 +158,10 @@ export class AddChallenge implements OnInit {
 
   onCountryBlur() {
     if (this.isEarthSelected()) {
-      this.countryQuery.set(EARTH_LABEL);
+      this.countryQuery.set(this.earthLabel());
       return;
     }
-    const match = findCountry(this.countryQuery());
+    const match = findCountry(this.countryQuery(), this.localCountries());
     if (match) {
       this.countryQuery.set(match.name);
     }
@@ -187,7 +197,7 @@ export class AddChallenge implements OnInit {
     const tag = this.tagInput.trim();
     if (tag && !this.challenge.tags.includes(tag)) {
       if (this.challenge.tags.length >= 10) {
-        this.errorMessage.set('You can add at most 10 tags');
+        this.errorMessage.set(this.transloco.translate('addChallenge.tagLimit', { max: 10 }));
         return;
       }
       this.challenge.tags.push(tag);
@@ -200,24 +210,24 @@ export class AddChallenge implements OnInit {
   }
 
   onSubmit() {
-    if (!this.authGuard.requireAuth('submit a challenge')) {
+    if (!this.authGuard.requireAuth('authRequired.submitAChallenge')) {
       return;
     }
     if (!this.challenge.title || !this.challenge.description) {
-      this.errorMessage.set('Please fill in all required fields');
+      this.errorMessage.set(this.transloco.translate('addChallenge.requiredFields'));
       return;
     }
     if (this.challenge.deadline && this.challenge.deadline < this.minDeadline) {
-      this.errorMessage.set('Deadline cannot be in the past');
+      this.errorMessage.set(this.transloco.translate('addChallenge.deadlinePast'));
       return;
     }
     // The description is stored as HTML, so the limit includes formatting markup.
     if (this.challenge.description.length > 5000) {
-      this.errorMessage.set('Description is too long (max 5000 characters including formatting)');
+      this.errorMessage.set(this.transloco.translate('addChallenge.descriptionTooLong'));
       return;
     }
     if (this.countryQuery().trim() && !this.challenge.countryCode && !this.isEarthSelected()) {
-      this.errorMessage.set('Please choose a country from the list, or leave it empty for a worldwide challenge');
+      this.errorMessage.set(this.transloco.translate('addChallenge.chooseCountry'));
       return;
     }
 
@@ -245,7 +255,7 @@ export class AddChallenge implements OnInit {
       },
       error: (error) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set(error.error?.error || error.error?.message || 'Failed to create challenge');
+        this.errorMessage.set(error.error?.error || error.error?.message || this.transloco.translate('addChallenge.createFailed'));
       }
     });
   }

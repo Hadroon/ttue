@@ -8,15 +8,20 @@ import { challengeLink, challengePath } from '../../utils/challenge-url';
 import { isOtherCategory } from '../../constants/challenge-categories';
 import { formatLocation } from '../../constants/countries';
 import { DEFAULT_LANGUAGE, languageName } from '../../constants/languages';
+import { translateCategory } from '../../i18n/display-pipes';
+import { UiLanguageService } from '../../i18n/ui-language.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-challenge-card',
   standalone: true,
-  imports: [CommonModule, RouterLink, ContentActionsMenu, ShareButton],
+  imports: [TranslocoDirective, CommonModule, RouterLink, ContentActionsMenu, ShareButton],
   templateUrl: './challenge-card.html',
   styleUrl: './challenge-card.css'
 })
 export class ChallengeCard {
+  private readonly transloco = inject(TranslocoService);
+  private readonly uiLanguage = inject(UiLanguageService);
   challenge = input.required<Challenge>();
   @Input() ideasCount: number = 0;
   @Output() voteChallenge = new EventEmitter<number>();
@@ -29,9 +34,13 @@ export class ChallengeCard {
     const category = this.challenge().category;
     return isOtherCategory(category) ? null : category.trim();
   });
+  readonly topicLabel = computed(() => {
+    const topic = this.topic();
+    return topic ? translateCategory(this.transloco, topic, this.uiLanguage.current()) : null;
+  });
 
   // Worldwide challenges show no location chip
-  readonly location = computed(() => formatLocation(this.challenge().countryCode, this.challenge().place));
+  readonly location = computed(() => formatLocation(this.challenge().countryCode, this.challenge().place, this.uiLanguage.current()));
 
   // Only non-English challenges show their language
   readonly languageLabel = computed(() => {

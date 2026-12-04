@@ -1,16 +1,18 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Header, Footer } from '../shared/components';
 import { ApiService } from '../shared/services/api.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-unsubscribe',
-  imports: [RouterLink, Header, Footer],
+  imports: [TranslocoDirective, RouterLink, Header, Footer],
   templateUrl: './unsubscribe.html',
   styleUrl: './unsubscribe.css'
 })
 export class Unsubscribe implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   readonly token = signal<string | null>(null);
   readonly busy = signal(false);
   readonly done = signal(false);
@@ -39,7 +41,7 @@ export class Unsubscribe implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
-        this.error.set(err.error?.error || 'Could not update your email settings. Please try again later.');
+        this.error.set(err.error?.error || this.transloco.translate('unsubscribe.failed'));
       }
     });
   }

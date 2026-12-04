@@ -4,14 +4,16 @@ import { MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-feedback-modal',
   standalone: true,
-  imports: [FormsModule, MatDialogModule],
+  imports: [TranslocoDirective, FormsModule, MatDialogModule],
   templateUrl: './feedback-modal.html',
   styleUrl: './feedback-modal.css'
 })
 export class FeedbackModalComponent {
+  private readonly transloco = inject(TranslocoService);
   private dialogRef = inject(MatDialogRef<FeedbackModalComponent>);
   private apiService = inject(ApiService);
   private authService = inject(AuthService);
@@ -29,7 +31,7 @@ export class FeedbackModalComponent {
 
   submit() {
     if (this.message.trim().length < 5) {
-      this.error.set('Please write a message (at least 5 characters).');
+      this.error.set(this.transloco.translate('feedback.tooShort'));
       return;
     }
 
@@ -48,7 +50,7 @@ export class FeedbackModalComponent {
       },
       error: (err) => {
         this.submitting.set(false);
-        this.error.set(err?.error?.error || 'Failed to send feedback. Please try again.');
+        this.error.set(err?.error?.error || this.transloco.translate('feedback.failed'));
       }
     });
   }

@@ -161,6 +161,29 @@ describe("buildNotificationEmail", () => {
     expect(buildNotificationEmail(comment, { user: user(3), reason: "follower" }, urls).text).toContain("because you follow this challenge");
   });
 
+  test("is written in the recipient's language, falling back to English", () => {
+    const hungarian = user(2, { displayName: "Bori", language: "hu" });
+    const reply = buildNotificationEmail(context({ type: "comment", target: "challenge", isReply: true, commentId: 1 }), { user: hungarian, reason: "reply" }, urls);
+    expect(reply.subject).toBe("Ada válaszolt a hozzászólásodra itt: „Clean water”");
+    expect(reply.text).toStartWith("Szia Bori!\n\n");
+    expect(reply.text).toContain("Azért kapod ezt az e-mailt, mert valaki válaszolt a hozzászólásodra.");
+    expect(reply.html).toContain(">Iratkozz le</a> az értesítő e-mailekről.");
+
+    const accepted = context({ type: "proposal_resolved", accepted: true, proposerName: "Bob" });
+    expect(buildNotificationEmail(accepted, { user: hungarian, reason: "follower" }, urls).text)
+      .toContain("Ada elfogadta Bob módosítását a törvénytervezetben itt: „Clean water”. A szöveg most így kezdődik:");
+
+    const german = buildNotificationEmail(accepted, { user: user(4, { displayName: "Jonas", language: "de" }), reason: "follower" }, urls);
+    expect(german.subject).toBe("Der Gesetzentwurf zu „Clean water“ wurde aktualisiert");
+    expect(german.text).toStartWith("Hallo Jonas,\n\n");
+    expect(german.text).toContain("Du bekommst diese E-Mail, weil du dieser Herausforderung folgst.");
+
+    for (const language of [null, "xx"]) {
+      const email = buildNotificationEmail(accepted, { user: user(3, { language }), reason: "follower" }, urls);
+      expect(email.subject).toBe(`The draft bill for "Clean water" was updated`);
+    }
+  });
+
   test("never includes email addresses", () => {
     const email = buildNotificationEmail(
       context({ type: "comment", target: "challenge", isReply: true, commentId: 1 }),

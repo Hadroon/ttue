@@ -13,13 +13,15 @@ import { FeedbackModalComponent } from '../shared/components/feedback-modal/feed
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { AuthService } from '../shared/services/auth.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Header, Footer, ChallengeItem, MatIconModule, DemoCard],
+  imports: [TranslocoDirective, RouterLink, Header, Footer, ChallengeItem, MatIconModule, DemoCard],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
 export class Home implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   environment = environment;
   apiService = inject(ApiService);
   dialog = inject(MatDialog);
@@ -70,7 +72,7 @@ export class Home implements OnInit {
               id: featured.topIdea.id.toString(),
               title: featured.topIdea.title,
               description: featured.topIdea.content,
-              author: featured.topIdea.authorDisplayName || featured.topIdea.authorUsername || 'Unknown',
+              author: featured.topIdea.authorDisplayName || featured.topIdea.authorUsername || this.transloco.translate('common.unknown'),
               authorUsername: featured.topIdea.authorUsername,
               votes: featured.topIdea.score,
               category: featured.challenge.category,
@@ -87,7 +89,7 @@ export class Home implements OnInit {
           // Convert API Comments to component Comment model
           const comments: Comment[] = featured.comments.map((c: ApiComment) => ({
             id: c.id.toString(),
-            author: c.authorDisplayName || c.authorUsername || 'Unknown',
+            author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.unknown'),
             authorUsername: c.authorUsername,
             content: c.content,
             createdAt: new Date(c.createdAt || Date.now()),
@@ -123,7 +125,7 @@ export class Home implements OnInit {
   // }
 
   onVoteChallenge(challengeId: number) {
-    if (!this.authGuard.requireAuth('vote on this challenge')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisChallenge')) {
       return;
     }
     this.apiService.voteChallenge(challengeId).subscribe({
@@ -181,7 +183,7 @@ export class Home implements OnInit {
   }
 
   onVoteIdea(ideaId: string) {
-    if (!this.authGuard.requireAuth('vote on this idea')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisIdea')) {
       return;
     }
     const postId = parseInt(ideaId);
@@ -208,7 +210,7 @@ export class Home implements OnInit {
   }
 
   onVoteComment(commentId: string) {
-    if (!this.authGuard.requireAuth('vote on this comment')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisComment')) {
       return;
     }
     const commentIdNum = parseInt(commentId);
@@ -247,7 +249,7 @@ export class Home implements OnInit {
   }
 
   openSignIn() {
-    this.authGuard.requireAuth('follow challenges and see what changed');
+    this.authGuard.requireAuth('authRequired.followChallengesAndSeeWhatChanged');
   }
 
   openFeedbackModal() {

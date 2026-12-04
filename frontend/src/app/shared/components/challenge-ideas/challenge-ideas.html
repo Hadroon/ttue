@@ -1,39 +1,40 @@
+<ng-container *transloco="let t; currentLang as lang">
 <div class="challenge-ideas-container" [class.expanded]="isExpanded" [class.full]="!compact">
   @if (filteredIdeas.length === 0) {
     <div class="empty-state">
       <mat-icon class="material-symbols-outlined">emoji_objects</mat-icon>
-      <p class="empty-message">No ideas submitted yet</p>
-      <p class="empty-submessage">Be the first to propose a solution for this challenge!</p>
-      <a class="btn primary sm" routerLink="/add-idea" [queryParams]="{ challengeId: challengeId }">Add Idea</a>
+      <p class="empty-message">{{ t('ideas.emptyTitle') }}</p>
+      <p class="empty-submessage">{{ t('ideas.emptyText') }}</p>
+      <a class="btn primary sm" routerLink="/add-idea" [queryParams]="{ challengeId: challengeId }">{{ t('ideas.addIdea') }}</a>
     </div>
   } @else {
     <div class="ideas-header">
       <div class="ideas-count">
         <!-- <mat-icon class="material-symbols-outlined">emoji_objects</mat-icon> -->
         <span class="count-text">
-          Ideas emerging from this challenge · {{ totalCount ?? filteredIdeas.length }}
+          {{ t('ideas.heading', { count: totalCount ?? filteredIdeas.length }) }}
         </span>
       </div>
       
       @if (!compact) {
         <div class="ideas-controls">
           <div class="control-group">
-            <label for="filter-status-{{ challengeId }}">Status:</label>
+            <label for="filter-status-{{ challengeId }}">{{ t('ideas.status') }}</label>
             <select id="filter-status-{{ challengeId }}" (change)="onFilterChange($event)" [(ngModel)]="filterStatus">
-              <option value="all">All</option>
-              <option value="New">New</option>
-              <option value="Under Review">Under Review</option>
-              <option value="In Development">In Development</option>
-              <option value="Implemented">Implemented</option>
+              <option value="all">{{ t('ideas.statusAll') }}</option>
+              <option value="New">{{ t('ideas.statusNew') }}</option>
+              <option value="Under Review">{{ t('ideas.statusUnderReview') }}</option>
+              <option value="In Development">{{ t('ideas.statusInDevelopment') }}</option>
+              <option value="Implemented">{{ t('ideas.statusImplemented') }}</option>
             </select>
           </div>
           <div class="control-group">
-            <label for="sort-ideas-{{ challengeId }}">Sort:</label>
+            <label for="sort-ideas-{{ challengeId }}">{{ t('ideas.sort') }}</label>
             <select id="sort-ideas-{{ challengeId }}" (change)="onSortChange($event)" [(ngModel)]="sortBy">
-              <option value="votes">Most voted</option>
-              <option value="recent">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="title">Alphabetical</option>
+              <option value="votes">{{ t('ideas.sortVotes') }}</option>
+              <option value="recent">{{ t('ideas.sortRecent') }}</option>
+              <option value="oldest">{{ t('ideas.sortOldest') }}</option>
+              <option value="title">{{ t('ideas.sortTitle') }}</option>
             </select>
           </div>
         </div>
@@ -41,7 +42,7 @@
       
       @if (compact && filteredIdeas.length > 3) {
         <button class="toggle-btn" (click)="toggleExpand()" [attr.aria-expanded]="isExpanded">
-          {{ isExpanded ? 'Show less' : 'Show all ' + filteredIdeas.length }}
+          {{ isExpanded ? t('common.showLess') : t('common.showAll', { count: filteredIdeas.length }) }}
           <span class="toggle-icon">{{ isExpanded ? '▲' : '▼' }}</span>
         </button>
       }
@@ -51,11 +52,11 @@
       @for (idea of displayedIdeas; track idea.id) {
         <article class="idea-card-mini" [id]="'idea-' + idea.id" [class.is-marked]="idea.isMarked" [class.fragment-target]="highlightedId() === 'idea-' + idea.id">
           @if (idea.isMarked) {
-            <div class="marked-banner">⚠ Reviewed by moderator</div>
+            <div class="marked-banner">⚠ {{ t('challengeCard.reviewed') }}</div>
           }
           <div class="idea-card-header">
             @if (showStepBadge) {
-              <span class="step-badge-solution">2. Leading Solution</span>
+              <span class="step-badge-solution">2. {{ t('ideas.leadingSolution') }}</span>
             }
             <span class="share-tools">
               <app-share-button
@@ -64,7 +65,7 @@
                 [path]="challengePath"
                 [queryParams]="{ section: 'ideas' }"
                 [fragment]="'idea-' + idea.id"
-                ariaLabel="Share this idea">
+                [ariaLabel]="t('ideas.share')">
               </app-share-button>
               <app-content-actions-menu
                 contentType="idea"
@@ -78,7 +79,7 @@
             <div class="idea-vote-row">
               <button class="vote-btn-mini" [class.voted]="idea.voted" (click)="onVoteIdea(idea.id)"
                 [disabled]="idea.isMarked"
-                [attr.aria-label]="'Vote for ' + idea.title">
+                [attr.aria-label]="t('challengeCard.voteFor', { title: idea.title })">
                 <span class="vote-icon">▲</span>
                 <span class="vote-count">{{ idea.votes }}</span>
               </button>
@@ -90,7 +91,7 @@
             <p class="idea-description-mini">{{ idea.description }}</p>
 
             <div class="idea-footer">
-              <span class="idea-author-mini">by
+              <span class="idea-author-mini">{{ t('common.by') }}
                 @if (idea.authorUsername; as username) {
                   <a class="idea-author-link" [routerLink]="['/profile', username]">{{ idea.author }}</a>
                 } @else {
@@ -98,14 +99,14 @@
                 }
               </span>
               <time class="idea-date" [dateTime]="idea.createdAt.toISOString()">
-                {{ idea.createdAt.toLocaleDateString() }}
+                {{ idea.createdAt | localDate: lang }}
               </time>
             </div>
           </div>
 
           @if (isExpanded) {
             <div class="idea-card-actions">
-              <a class="btn-link" [href]="'#idea-' + idea.id">View details →</a>
+              <a class="btn-link" [href]="'#idea-' + idea.id">{{ t('ideas.viewDetails') }} →</a>
             </div>
           }
 
@@ -113,7 +114,7 @@
             <div class="idea-card-actions">
               <button type="button" class="btn-link" (click)="toggleComments(idea.id)"
                 [attr.aria-expanded]="openComments.has(idea.id)">
-                {{ openComments.has(idea.id) ? 'Hide comments' : 'Comments' }}
+                {{ openComments.has(idea.id) ? t('ideas.hideComments') : t('ideas.comments') }}
               </button>
             </div>
             @if (openComments.has(idea.id)) {
@@ -127,20 +128,20 @@
     </div>
 
     @if (!compact || isExpanded) {
-      <div class="ideas-pagination" role="navigation" aria-label="Ideas pagination">
-        <button class="page-btn nav-btn" (click)="prevPage()" [disabled]="currentPage === 1" aria-label="Previous page">
+      <div class="ideas-pagination" role="navigation" [attr.aria-label]="t('ideas.pagination')">
+        <button class="page-btn nav-btn" (click)="prevPage()" [disabled]="currentPage === 1" [attr.aria-label]="t('common.previousPage')">
           &#8592;
         </button>
         @for (page of visiblePageNumbers; track page) {
           @if (page < 0) {
             <span class="page-ellipsis">&hellip;</span>
           } @else {
-            <button class="page-btn" [class.active]="page === currentPage" (click)="goToPage(page)" [attr.aria-label]="'Page ' + page" [attr.aria-current]="page === currentPage ? 'page' : null">
+            <button class="page-btn" [class.active]="page === currentPage" (click)="goToPage(page)" [attr.aria-label]="t('common.page', { page })" [attr.aria-current]="page === currentPage ? 'page' : null">
               {{ page }}
             </button>
           }
         }
-        <button class="page-btn nav-btn" (click)="nextPage()" [disabled]="currentPage === totalPages" aria-label="Next page">
+        <button class="page-btn nav-btn" (click)="nextPage()" [disabled]="currentPage === totalPages" [attr.aria-label]="t('common.nextPage')">
           &#8594;
         </button>
         <span class="page-info">{{ currentPage }} / {{ totalPages }}</span>
@@ -148,3 +149,4 @@
     }
   }
 </div>
+</ng-container>

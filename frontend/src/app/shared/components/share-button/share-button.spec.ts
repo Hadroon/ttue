@@ -2,13 +2,14 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { ShareButton } from './share-button';
+import { translocoTesting } from '../../i18n/transloco-testing';
 
 describe('ShareButton', () => {
   let fixture: ComponentFixture<ShareButton>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShareButton],
+      imports: [ShareButton, translocoTesting()],
       providers: [provideZonelessChangeDetection(), provideRouter([])]
     }).compileComponents();
 

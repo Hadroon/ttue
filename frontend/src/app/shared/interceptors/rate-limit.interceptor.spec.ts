@@ -5,6 +5,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Subject } from 'rxjs';
 import { rateLimitInterceptor } from './rate-limit.interceptor';
+import { translocoTesting } from '../i18n/transloco-testing';
 
 describe('rateLimitInterceptor', () => {
   let http: HttpClient;
@@ -18,6 +19,7 @@ describe('rateLimitInterceptor', () => {
     snackBar.open.and.returnValue({ afterDismissed: () => dismissed } as any);
 
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [
         provideZonelessChangeDetection(),
         provideHttpClient(withInterceptors([rateLimitInterceptor])),

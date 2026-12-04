@@ -33,21 +33,38 @@ export interface CountryOption {
   name: string;
 }
 
-const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const regionNamesByLocale = new Map<string, Intl.DisplayNames>();
 
-/** English display name of a country code, falling back to the code itself. */
-export function countryName(code: string): string {
+/** Display name of a country code in the given interface language, falling back to the code itself. */
+export function countryName(code: string, locale = 'en'): string {
   try {
-    return regionNames.of(code) ?? code;
+    let names = regionNamesByLocale.get(locale);
+    if (!names) {
+      names = new Intl.DisplayNames([locale], { type: 'region' });
+      regionNamesByLocale.set(locale, names);
+    }
+    return names.of(code) ?? code;
   } catch {
     return code;
   }
 }
 
-// Sorted by English display name for pickers
-export const COUNTRY_OPTIONS: readonly CountryOption[] = COUNTRY_CODES
-  .map(code => ({ code, name: countryName(code) }))
-  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const optionsByLocale = new Map<string, readonly CountryOption[]>();
+
+/** Every country, named and sorted in the given interface language, for pickers. */
+export function countryOptions(locale = 'en'): readonly CountryOption[] {
+  let options = optionsByLocale.get(locale);
+  if (!options) {
+    options = COUNTRY_CODES
+      .map(code => ({ code, name: countryName(code, locale) }))
+      .sort((a, b) => a.name.localeCompare(b.name, locale));
+    optionsByLocale.set(locale, options);
+  }
+  return options;
+}
+
+// Sorted by English display name
+export const COUNTRY_OPTIONS: readonly CountryOption[] = countryOptions('en');
 
 /** Case-insensitive substring match on the display name, or an exact match on the code. */
 export function filterCountries(query: string, options: readonly CountryOption[] = COUNTRY_OPTIONS): CountryOption[] {
@@ -57,13 +74,13 @@ export function filterCountries(query: string, options: readonly CountryOption[]
 }
 
 /** The option whose display name equals the text (case-insensitive), if any. */
-export function findCountry(text: string): CountryOption | undefined {
+export function findCountry(text: string, options: readonly CountryOption[] = COUNTRY_OPTIONS): CountryOption | undefined {
   const term = text.trim().toLowerCase();
-  return COUNTRY_OPTIONS.find(option => option.name.toLowerCase() === term);
+  return options.find(option => option.name.toLowerCase() === term);
 }
 
 /** "Budapest, Hungary", "Hungary", or null for a worldwide challenge. */
-export function formatLocation(countryCode: string | null | undefined, place?: string | null): string | null {
+export function formatLocation(countryCode: string | null | undefined, place?: string | null, locale = 'en'): string | null {
   if (!countryCode) return null;
-  return [place?.trim(), countryName(countryCode)].filter(Boolean).join(', ');
+  return [place?.trim(), countryName(countryCode, locale)].filter(Boolean).join(', ');
 }

@@ -17,16 +17,18 @@ import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 import { challengePath } from '../shared/utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 type ProfileTab = 'activity' | 'contributions' | 'reputation' | 'following';
 const PROFILE_TABS: ProfileTab[] = ['activity', 'contributions', 'reputation', 'following']; // CHANGE: valid :tab URL values
 
 @Component({
   selector: 'app-profile',
-  imports: [DatePipe, FormsModule, Header, RouterLink, ShareButton],
+  imports: [TranslocoDirective, DatePipe, FormsModule, Header, RouterLink, ShareButton],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
 export class Profile {
+  private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router); // CHANGE
   private readonly apiService = inject(ApiService);
@@ -81,7 +83,7 @@ export class Profile {
         const username = params.get('username') || this.authService.currentUser()?.username;
         if (!username) {
           this.loading.set(false);
-          this.error.set('Sign in to view your profile.');
+          this.error.set(this.transloco.translate('profile.signInToView'));
           return;
         }
 
@@ -123,7 +125,7 @@ export class Profile {
       },
       error: response => {
         this.notFound.set(response.status === 404);
-        this.error.set(response.status === 404 ? 'This civic profile does not exist.' : 'The civic profile could not be loaded.');
+        this.error.set(this.transloco.translate(response.status === 404 ? 'profile.notExist' : 'profile.loadFailed'));
         this.loading.set(false);
       }
     });
@@ -148,7 +150,7 @@ export class Profile {
         this.followingUpdatesLoaded.set(true);
       },
       error: () => {
-        this.error.set('Updates from people you follow could not be loaded.');
+        this.error.set(this.transloco.translate('profile.updatesFailed'));
         this.followingUpdatesLoaded.set(true);
       }
     });
@@ -169,7 +171,7 @@ export class Profile {
         this.followBusy.set(false);
       },
       error: response => {
-        this.error.set(response.error?.error || 'Follow status could not be updated.');
+        this.error.set(response.error?.error || this.transloco.translate('profile.followFailed'));
         this.followBusy.set(false);
       }
     });
@@ -180,12 +182,7 @@ export class Profile {
   }
 
   activityLabel(kind: CivicActivity['kind']): string {
-    return {
-      challenge: 'Challenge',
-      idea: 'Idea',
-      comment: 'Comment',
-      proposal: 'Merged contribution'
-    }[kind];
+    return this.transloco.translate(`profile.activity.${kind}`);
   }
 
   // Only a challenge item carries the challenge's own title; the others link by id and the page adds the slug
@@ -199,7 +196,8 @@ export class Profile {
   }
 
   reputationLabel(entry: ReputationEntry): string {
-    return `${entry.amount > 0 ? 'Support received on' : 'Vote adjustment on'} ${entry.contentType} #${entry.contentId}`;
+    const type = this.transloco.translate(`profile.contentType.${entry.contentType}`);
+    return this.transloco.translate(entry.amount > 0 ? 'profile.supportReceived' : 'profile.voteAdjustment', { type, id: entry.contentId });
   }
 
   loadMoreActivity(): void {
@@ -214,7 +212,7 @@ export class Profile {
         this.loadingMore.set(false);
       },
       error: () => {
-        this.error.set('More activity could not be loaded.');
+        this.error.set(this.transloco.translate('profile.moreActivityFailed'));
         this.loadingMore.set(false);
       }
     });
@@ -232,7 +230,7 @@ export class Profile {
         this.loadingMore.set(false);
       },
       error: () => {
-        this.error.set('More reputation history could not be loaded.');
+        this.error.set(this.transloco.translate('profile.moreReputationFailed'));
         this.loadingMore.set(false);
       }
     });
@@ -263,7 +261,7 @@ export class Profile {
     const emailNotifications = this.editEmailNotifications;
     const notificationsChanged = profile.identity.emailNotifications !== undefined
       && emailNotifications !== profile.identity.emailNotifications;
-    let failedStep = 'Profile changes could not be saved.';
+    let failedStep = this.transloco.translate('profile.saveFailed');
 
     this.saving.set(true);
     this.error.set(null);
@@ -274,7 +272,7 @@ export class Profile {
       } : current)),
       switchMap(() => {
         if (!notificationsChanged) return of(null);
-        failedStep = 'Your email notification setting could not be saved.';
+        failedStep = this.transloco.translate('profile.notificationSaveFailed');
         return this.apiService.updateNotificationSettings(emailNotifications).pipe(
           tap(settings => this.profile.update(current => current ? {
             ...current,

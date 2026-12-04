@@ -6,10 +6,20 @@ import { DonationModalComponent, DonationModalData, DonationModalResult } from '
 import { ActionsStore, CivicTask, TaskStatus, VOICE_CREDITS } from './actions.store';
 import { DonationOption, donationOptions } from './donation-options';
 
+import { TranslocoDirective } from '@jsverse/transloco';
 const QUICK_AMOUNTS = [10, 50, 100];
 
 const SKILLS = ['Electrician', 'Software Engineer', 'Heavy Equipment Operator', 'Legal Advisor', 'Builder', 'Environmental Scientist', 'Organiser'];
 const COLUMNS: TaskStatus[] = ['Open', 'Funded', 'In Progress', 'Verification', 'Completed'];
+
+/** Skills and statuses are stored in English; these map them to keys under actions.direct */
+const SKILL_KEYS: Record<string, string> = {
+  'Electrician': 'electrician', 'Software Engineer': 'softwareEngineer', 'Heavy Equipment Operator': 'heavyEquipment',
+  'Legal Advisor': 'legalAdvisor', 'Builder': 'builder', 'Environmental Scientist': 'environmentalScientist', 'Organiser': 'organiser'
+};
+const STATUS_KEYS: Record<TaskStatus, string> = {
+  'Open': 'open', 'Funded': 'funded', 'In Progress': 'inProgress', 'Verification': 'verification', 'Completed': 'completed'
+};
 
 function safeUrl(value: string): string | null {
   try {
@@ -22,7 +32,7 @@ function safeUrl(value: string): string | null {
 
 @Component({
   selector: 'app-direct-action',
-  imports: [DecimalPipe],
+  imports: [TranslocoDirective, DecimalPipe],
   styleUrl: './actions-shared.css',
   styles: [`
     .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
@@ -38,99 +48,101 @@ function safeUrl(value: string): string | null {
     .alloc output { min-width: 2ch; text-align: center; font-weight: 700; }
   `],
   template: `
+    <ng-container *transloco="let t; currentLang as lang">
     <section class="feature" aria-labelledby="da-propose">
       <header>
-        <h4 id="da-propose">Propose a task</h4>
-        <p class="muted">Break a local fix into a task people can fund and pick up, for example a mesh network, a water filter or a pocket park.</p>
+        <h4 id="da-propose">{{ t('actions.direct.proposeTitle') }}</h4>
+        <p class="muted">{{ t('actions.direct.proposeLead') }}</p>
       </header>
       <form class="form-grid" (submit)="addTask($event)">
-        <label class="field wide">Task title <input name="title" required maxlength="200"></label>
+        <label class="field wide">{{ t('actions.direct.taskTitle') }} <input name="title" required maxlength="200"></label>
         <fieldset class="wide" style="border:none;padding:0;margin:0">
-          <legend class="muted" style="margin-bottom:6px;font-weight:600">Skills required</legend>
+          <legend class="muted" style="margin-bottom:6px;font-weight:600">{{ t('actions.direct.skillsRequired') }}</legend>
           <div class="tags">
-            @for (s of skills; track s) { <label class="check"><input type="checkbox" name="skills" [value]="s"> {{ s }}</label> }
+            @for (s of skills; track s) { <label class="check"><input type="checkbox" name="skills" [value]="s"> {{ t('actions.direct.skills.' + skillKeys[s]) }}</label> }
           </div>
         </fieldset>
-        <label class="field">Estimated materials cost <input name="cost" type="number" min="0" step="1" required></label>
-        <label class="field">Location <input name="location" maxlength="200" placeholder="Place or coordinates"></label>
-        <label class="field wide">Milestones (one per line) <textarea name="milestones" rows="3" required></textarea></label>
-        <div class="btn-row wide"><button class="abtn primary" type="submit">Add task</button></div>
+        <label class="field">{{ t('actions.direct.cost') }} <input name="cost" type="number" min="0" step="1" required></label>
+        <label class="field">{{ t('actions.direct.location') }} <input name="location" maxlength="200" [placeholder]="t('actions.direct.locationPlaceholder')"></label>
+        <label class="field wide">{{ t('actions.direct.milestones') }} <textarea name="milestones" rows="3" required></textarea></label>
+        <div class="btn-row wide"><button class="abtn primary" type="submit">{{ t('actions.direct.addTask') }}</button></div>
       </form>
     </section>
 
     <section class="feature" aria-labelledby="da-board">
       <header>
-        <h4 id="da-board">Civic bounty board</h4>
-        <p class="muted">Funding a task is a real donation through Stripe, earmarked for that task. A new task is reviewed by an admin first, and funding opens once it is approved. Paying it out to the people doing the work, and the auditor review that releases it, are not automated yet.</p>
+        <h4 id="da-board">{{ t('actions.direct.boardTitle') }}</h4>
+        <p class="muted">{{ t('actions.direct.boardLead') }}</p>
       </header>
-      <div class="tags" role="group" aria-label="Filter by skill">
-        <span class="muted" style="align-self:center">Skill matcher:</span>
+      <div class="tags" role="group" [attr.aria-label]="t('actions.direct.filterBySkill')">
+        <span class="muted" style="align-self:center">{{ t('actions.direct.skillMatcher') }}</span>
         @for (s of skills; track s) {
-          <button type="button" class="abtn sm" [class.primary]="filter().has(s)" [attr.aria-pressed]="filter().has(s)" (click)="toggleFilter(s)">{{ s }}</button>
+          <button type="button" class="abtn sm" [class.primary]="filter().has(s)" [attr.aria-pressed]="filter().has(s)" (click)="toggleFilter(s)">{{ t('actions.direct.skills.' + skillKeys[s]) }}</button>
         }
-        @if (filter().size > 0) { <button type="button" class="abtn sm quiet" (click)="filter.set(emptySet())">Clear</button> }
+        @if (filter().size > 0) { <button type="button" class="abtn sm quiet" (click)="filter.set(emptySet())">{{ t('actions.direct.clear') }}</button> }
       </div>
       @if (tasks().length === 0) {
-        <div class="empty">No tasks yet. Propose the first one above.</div>
+        <div class="empty">{{ t('actions.direct.noTasks') }}</div>
       } @else {
         <div class="board">
           @for (col of columns; track col) {
-            <div class="column" role="group" [attr.aria-label]="col">
-              <h5>{{ col }} ({{ inColumn(col).length }})</h5>
-              @for (t of inColumn(col); track t.id) {
+            @let colLabel = t('actions.direct.status.' + statusKeys[col]);
+            <div class="column" role="group" [attr.aria-label]="colLabel">
+              <h5>{{ colLabel }} ({{ inColumn(col).length }})</h5>
+              @for (task of inColumn(col); track task.id) {
                 <div class="item">
-                  <span class="item-title">{{ t.title }}</span>
-                  @if (t.approval === 'Pending') { <span class="tag warn">Under approval</span> }
-                  @if (t.location) { <span class="muted">📍 {{ t.location }}</span> }
-                  <div class="tags">@for (s of t.skills; track s) { <span class="tag">{{ s }}</span> }</div>
-                  <div class="progress" role="progressbar" [attr.aria-valuenow]="pct(t)" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="pct(t)"></span></div>
-                  <span class="muted">{{ t.funded | number }} of {{ t.cost | number }} funded</span>
+                  <span class="item-title">{{ task.title }}</span>
+                  @if (task.approval === 'Pending') { <span class="tag warn">{{ t('actions.common.underApproval') }}</span> }
+                  @if (task.location) { <span class="muted">📍 {{ task.location }}</span> }
+                  <div class="tags">@for (s of task.skills; track s) { <span class="tag">{{ skillKeys[s] ? t('actions.direct.skills.' + skillKeys[s]) : s }}</span> }</div>
+                  <div class="progress" role="progressbar" [attr.aria-valuenow]="pct(task)" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="pct(task)"></span></div>
+                  <span class="muted">{{ t('actions.direct.fundedOf', { funded: (task.funded | number:'1.0-0':lang), cost: (task.cost | number:'1.0-0':lang) }) }}</span>
 
-                  @if (t.status === 'Open' || t.status === 'Funded') {
+                  @if (task.status === 'Open' || task.status === 'Funded') {
                     <div class="btn-row">
-                      @for (option of options(t); track option.amount) {
-                        <button class="abtn sm" type="button" [disabled]="t.approval !== 'Approved'"
-                                [attr.title]="t.approval === 'Approved' ? null : 'Funding opens once an admin approves this task'"
-                                (click)="fund(t, option.amount)">{{ option.rest ? 'Fund the rest: ' + option.amount : '+ ' + option.amount }}</button>
+                      @for (option of options(task); track option.amount) {
+                        <button class="abtn sm" type="button" [disabled]="task.approval !== 'Approved'"
+                                [attr.title]="task.approval === 'Approved' ? null : t('actions.direct.fundingOpensTitle')"
+                                (click)="fund(task, option.amount)">{{ option.rest ? t('actions.common.fundRest', { amount: option.amount }) : '+ ' + option.amount }}</button>
                       } @empty {
-                        <span class="muted">Fully funded.</span>
+                        <span class="muted">{{ t('actions.common.fullyFunded') }}</span>
                       }
                     </div>
-                    @if (t.approval === 'Pending') {
-                      <span class="muted">Funding is disabled until an admin approves this task.</span>
+                    @if (task.approval === 'Pending') {
+                      <span class="muted">{{ t('actions.direct.fundingDisabled') }}</span>
                     }
                   }
-                  @if (t.status === 'Funded' || (t.status === 'In Progress' && !t.applied)) {
+                  @if (task.status === 'Funded' || (task.status === 'In Progress' && !task.applied)) {
                     <details>
-                      <summary>Apply / start work ({{ t.applicationCount }} {{ t.applicationCount === 1 ? 'application' : 'applications' }})</summary>
-                      <form class="form-grid" style="margin-top:8px" (submit)="apply($event, t)">
-                        <label class="field wide">Cover note <textarea name="note" rows="2" required maxlength="1000"></textarea></label>
-                        <label class="field">Availability <input name="availability" required maxlength="200" placeholder="e.g. weekends from May"></label>
-                        <label class="field">Tools and hardware I have <input name="tools" maxlength="200"></label>
-                        <div class="btn-row wide"><button class="abtn primary sm" type="submit">Apply and start</button></div>
+                      <summary>{{ t(task.applicationCount === 1 ? 'actions.direct.applySummaryOne' : 'actions.direct.applySummaryOther', { count: task.applicationCount }) }}</summary>
+                      <form class="form-grid" style="margin-top:8px" (submit)="apply($event, task)">
+                        <label class="field wide">{{ t('actions.direct.coverNote') }} <textarea name="note" rows="2" required maxlength="1000"></textarea></label>
+                        <label class="field">{{ t('actions.direct.availability') }} <input name="availability" required maxlength="200" [placeholder]="t('actions.direct.availabilityPlaceholder')"></label>
+                        <label class="field">{{ t('actions.direct.tools') }} <input name="tools" maxlength="200"></label>
+                        <div class="btn-row wide"><button class="abtn primary sm" type="submit">{{ t('actions.direct.applyAndStart') }}</button></div>
                       </form>
                     </details>
                   }
-                  @if (t.status === 'In Progress' && (t.applied || canRemove(t.ownerId))) {
+                  @if (task.status === 'In Progress' && (task.applied || canRemove(task.ownerId))) {
                     <details>
-                      <summary>Submit completion</summary>
-                      <form class="form-grid" style="margin-top:8px" (submit)="complete($event, t)">
-                        <label class="field wide">"Before" image link <input name="before" type="url" required maxlength="500"></label>
-                        <label class="field wide">"After" image link <input name="after" type="url" required maxlength="500"></label>
-                        <label class="field wide">What was done <textarea name="note" rows="2" required maxlength="1000"></textarea></label>
+                      <summary>{{ t('actions.direct.submitCompletion') }}</summary>
+                      <form class="form-grid" style="margin-top:8px" (submit)="complete($event, task)">
+                        <label class="field wide">{{ t('actions.direct.beforeLink') }} <input name="before" type="url" required maxlength="500"></label>
+                        <label class="field wide">{{ t('actions.direct.afterLink') }} <input name="after" type="url" required maxlength="500"></label>
+                        <label class="field wide">{{ t('actions.direct.whatWasDone') }} <textarea name="note" rows="2" required maxlength="1000"></textarea></label>
                         <fieldset class="wide" style="border:none;padding:0;margin:0">
-                          <legend class="muted" style="font-weight:600">Milestones completed</legend>
-                          @for (m of t.milestones; track m) { <label class="check"><input type="checkbox" name="milestone"> {{ m }}</label> }
+                          <legend class="muted" style="font-weight:600">{{ t('actions.direct.milestonesCompleted') }}</legend>
+                          @for (m of task.milestones; track m) { <label class="check"><input type="checkbox" name="milestone"> {{ m }}</label> }
                         </fieldset>
-                        <label class="field wide">Expenditure receipts <input name="receipts" type="file" multiple></label>
-                        <div class="btn-row wide"><button class="abtn primary sm" type="submit">Send for verification</button></div>
+                        <label class="field wide">{{ t('actions.direct.receipts') }} <input name="receipts" type="file" multiple></label>
+                        <div class="btn-row wide"><button class="abtn primary sm" type="submit">{{ t('actions.direct.sendForVerification') }}</button></div>
                       </form>
                     </details>
                   }
-                  @if (t.status === 'Verification') {
-                    <span class="notice">Waiting for independent auditors. This step is not available until the backend can pick auditors and release funds.</span>
+                  @if (task.status === 'Verification') {
+                    <span class="notice">{{ t('actions.direct.waitingAuditors') }}</span>
                   }
-                  @if (canRemove(t.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeTask(t)">Remove</button> }
+                  @if (canRemove(task.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeTask(task)">{{ t('actions.common.remove') }}</button> }
                 </div>
               }
             </div>
@@ -141,22 +153,22 @@ function safeUrl(value: string): string | null {
 
     <section class="feature" aria-labelledby="da-gallery">
       <header>
-        <h4 id="da-gallery">Proof of completion</h4>
-        <p class="muted">Before and after evidence from finished work, for the community to check.</p>
+        <h4 id="da-gallery">{{ t('actions.direct.galleryTitle') }}</h4>
+        <p class="muted">{{ t('actions.direct.galleryLead') }}</p>
       </header>
       @if (proofs().length === 0) {
-        <div class="empty">Nothing submitted yet.</div>
+        <div class="empty">{{ t('actions.direct.nothingSubmitted') }}</div>
       } @else {
         <div class="gallery">
-          @for (t of proofs(); track t.id) {
+          @for (task of proofs(); track task.id) {
             <article class="item">
-              <span class="item-title">{{ t.title }}</span>
+              <span class="item-title">{{ task.title }}</span>
               <div class="ba">
-                @if (safe(t.proof!.beforeUrl); as before) { <figure><img [src]="before" alt="Before: {{ t.title }}" referrerpolicy="no-referrer" loading="lazy"><figcaption>Before</figcaption></figure> }
-                @if (safe(t.proof!.afterUrl); as after) { <figure><img [src]="after" alt="After: {{ t.title }}" referrerpolicy="no-referrer" loading="lazy"><figcaption>After</figcaption></figure> }
+                @if (safe(task.proof!.beforeUrl); as before) { <figure><img [src]="before" [alt]="t('actions.direct.beforeAlt', { title: task.title })" referrerpolicy="no-referrer" loading="lazy"><figcaption>{{ t('actions.direct.before') }}</figcaption></figure> }
+                @if (safe(task.proof!.afterUrl); as after) { <figure><img [src]="after" [alt]="t('actions.direct.afterAlt', { title: task.title })" referrerpolicy="no-referrer" loading="lazy"><figcaption>{{ t('actions.direct.after') }}</figcaption></figure> }
               </div>
-              <span class="muted">{{ t.proof!.note }}</span>
-              <span class="muted">{{ t.proof!.milestonesDone }} of {{ t.milestones.length }} milestones · {{ t.proof!.receipts }} receipts attached · <strong>{{ t.status }}</strong></span>
+              <span class="muted">{{ task.proof!.note }}</span>
+              <span class="muted">{{ t('actions.direct.proofInfo', { done: task.proof!.milestonesDone, total: task.milestones.length, receipts: task.proof!.receipts }) }} · <strong>{{ t('actions.direct.status.' + statusKeys[task.status]) }}</strong></span>
             </article>
           }
         </div>
@@ -165,33 +177,34 @@ function safeUrl(value: string): string | null {
 
     <section class="feature" aria-labelledby="da-budget">
       <header>
-        <h4 id="da-budget">Participatory budgeting</h4>
-        <p class="muted">You have {{ credits }} voice credits. Each extra vote on the same project costs more (votes squared), so spreading support is cheaper than piling it on one project. Your allocation is saved to your account; it isn't counted towards any decision yet.</p>
+        <h4 id="da-budget">{{ t('actions.direct.budgetTitle') }}</h4>
+        <p class="muted">{{ t('actions.direct.budgetLead', { credits: credits }) }}</p>
       </header>
       <div class="stats">
-        <div class="stat-box"><strong>{{ creditsLeft() }}</strong><span>credits left</span></div>
-        <div class="stat-box"><strong>{{ creditsUsed() }}</strong><span>credits used</span></div>
+        <div class="stat-box"><strong>{{ creditsLeft() }}</strong><span>{{ t('actions.direct.creditsLeft') }}</span></div>
+        <div class="stat-box"><strong>{{ creditsUsed() }}</strong><span>{{ t('actions.direct.creditsUsed') }}</span></div>
       </div>
       @if (votable().length === 0) {
-        <div class="empty">Open or funded tasks will appear here.</div>
+        <div class="empty">{{ t('actions.direct.noVotable') }}</div>
       } @else {
         <ul class="list">
-          @for (t of votable(); track t.id) {
+          @for (task of votable(); track task.id) {
             <li class="item">
               <div class="item-head">
-                <span class="item-title">{{ t.title }}</span>
+                <span class="item-title">{{ task.title }}</span>
                 <div class="alloc">
-                  <button class="abtn sm" type="button" [attr.aria-label]="'Remove a vote from ' + t.title" [disabled]="votes(t) === 0" (click)="vote(t, -1)">−</button>
-                  <output [attr.aria-label]="'Votes for ' + t.title">{{ votes(t) }}</output>
-                  <button class="abtn sm" type="button" [attr.aria-label]="'Add a vote to ' + t.title" [disabled]="!canAdd(t)" (click)="vote(t, 1)">+</button>
+                  <button class="abtn sm" type="button" [attr.aria-label]="t('actions.direct.removeVote', { title: task.title })" [disabled]="votes(task) === 0" (click)="vote(task, -1)">−</button>
+                  <output [attr.aria-label]="t('actions.direct.votesFor', { title: task.title })">{{ votes(task) }}</output>
+                  <button class="abtn sm" type="button" [attr.aria-label]="t('actions.direct.addVote', { title: task.title })" [disabled]="!canAdd(task)" (click)="vote(task, 1)">+</button>
                 </div>
               </div>
-              <span class="muted">Costs {{ votes(t) * votes(t) }} credits. The next vote costs {{ 2 * votes(t) + 1 }}.</span>
+              <span class="muted">{{ t('actions.direct.voteCost', { cost: votes(task) * votes(task), next: 2 * votes(task) + 1 }) }}</span>
             </li>
           }
         </ul>
       }
     </section>
+    </ng-container>
   `
 })
 export class DirectAction {
@@ -204,6 +217,8 @@ export class DirectAction {
   readonly skills = SKILLS;
   readonly columns = COLUMNS;
   readonly credits = VOICE_CREDITS;
+  readonly skillKeys = SKILL_KEYS;
+  readonly statusKeys = STATUS_KEYS;
   readonly filter = signal<Set<string>>(new Set());
 
   readonly tasks = computed(() => this.store.data().tasks);
@@ -248,7 +263,7 @@ export class DirectAction {
 
   async vote(t: CivicTask, delta: 1 | -1): Promise<void> {
     if (delta === 1 && !this.canAdd(t)) return;
-    if (!this.guard.requireAuth('allocate your budget votes')) return;
+    if (!this.guard.requireAuth('authRequired.allocateYourBudgetVotes')) return;
     const current = this.store.data().allocation;
     // Only send votes for tasks that still exist
     const votes: Record<string, number> = {};
@@ -269,7 +284,7 @@ export class DirectAction {
 
   async addTask(event: Event): Promise<void> {
     const { form, data } = this.fields(event);
-    if (!this.guard.requireAuth('propose a task')) return;
+    if (!this.guard.requireAuth('authRequired.proposeATask')) return;
     const ok = await this.store.create('task', {
       title: String(data.get('title')).trim(),
       skills: data.getAll('skills').map(String),
@@ -286,7 +301,7 @@ export class DirectAction {
 
   fund(t: CivicTask, amount: number): void {
     if (t.approval !== 'Approved') return;
-    if (!this.guard.requireAuth('fund this task')) return;
+    if (!this.guard.requireAuth('authRequired.fundThisTask')) return;
     const challengeId = this.challengeId();
     const data: DonationModalData = {
       amount,
@@ -309,7 +324,7 @@ export class DirectAction {
 
   async apply(event: Event, t: CivicTask): Promise<void> {
     const { data } = this.fields(event);
-    if (!this.guard.requireAuth('apply for this task')) return;
+    if (!this.guard.requireAuth('authRequired.applyForThisTask')) return;
     await this.store.create('application', {
       note: String(data.get('note')).trim(),
       availability: String(data.get('availability')).trim(),
@@ -322,7 +337,7 @@ export class DirectAction {
     const before = safeUrl(String(data.get('before')));
     const after = safeUrl(String(data.get('after')));
     if (!before || !after) return;
-    if (!this.guard.requireAuth('submit completion proof')) return;
+    if (!this.guard.requireAuth('authRequired.submitCompletionProof')) return;
     const receipts = data.getAll('receipts').filter(f => f instanceof File && f.size > 0).length;
     await this.store.create('proof', {
       beforeUrl: before,

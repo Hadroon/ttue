@@ -6,9 +6,10 @@ import { ApiService, ChallengeLink } from '../../shared/services/api.service';
 import { AuthGuardService } from '../../shared/services/auth-guard.service';
 import { AuthService } from '../../shared/services/auth.service';
 
+import { TranslocoService, TranslocoDirective } from '@jsverse/transloco';
 @Component({
   selector: 'app-challenge-links',
-  imports: [FormsModule, DatePipe],
+  imports: [TranslocoDirective, FormsModule, DatePipe],
   styles: [`
     :host { display: grid; gap: 20px; }
     h2 { margin: 0; }
@@ -35,33 +36,34 @@ import { AuthService } from '../../shared/services/auth.service';
     .state.error { color: #ef4444; border-color: #ef4444; }
   `],
   template: `
+    <ng-container *transloco="let t; currentLang as lang">
     <header class="head">
       <div>
-        <h2>Links</h2>
-        <p class="lead">Sources, articles and other resources that are relevant to this challenge.</p>
+        <h2>{{ t('links.title') }}</h2>
+        <p class="lead">{{ t('links.lead') }}</p>
       </div>
       @if (!formOpen()) {
-        <button type="button" class="btn primary" (click)="openForm()">Add link</button>
+        <button type="button" class="btn primary" (click)="openForm()">{{ t('links.addLink') }}</button>
       }
     </header>
 
     @if (formOpen()) {
-      <form (ngSubmit)="submit()" aria-label="Add a link">
+      <form (ngSubmit)="submit()" [attr.aria-label]="t('links.formLabel')">
         <label>
-          Link
+          {{ t('links.link') }}
           <input type="text" inputmode="url" autocapitalize="off" spellcheck="false" name="url" required maxlength="200" placeholder="example.org/article" [(ngModel)]="url" />
         </label>
         <label>
-          Title (optional)
-          <input type="text" name="title" maxlength="200" placeholder="What is this link about?" [(ngModel)]="title" />
+          {{ t('links.titleOptional') }}
+          <input type="text" name="title" maxlength="200" [placeholder]="t('links.titlePlaceholder')" [(ngModel)]="title" />
         </label>
         <label>
-          Description (optional)
+          {{ t('links.descriptionOptional') }}
           <textarea name="description" maxlength="500" [(ngModel)]="description"></textarea>
         </label>
         <div class="row">
-          <button type="submit" class="btn primary" [disabled]="saving() || !url.trim()">{{ saving() ? 'Adding…' : 'Add link' }}</button>
-          <button type="button" class="btn" (click)="closeForm()" [disabled]="saving()">Cancel</button>
+          <button type="submit" class="btn primary" [disabled]="saving() || !url.trim()">{{ saving() ? t('links.adding') : t('links.addLink') }}</button>
+          <button type="button" class="btn" (click)="closeForm()" [disabled]="saving()">{{ t('common.cancel') }}</button>
         </div>
       </form>
     }
@@ -71,32 +73,34 @@ import { AuthService } from '../../shared/services/auth.service';
     }
 
     @if (loading()) {
-      <div class="state" role="status">Loading links…</div>
+      <div class="state" role="status">{{ t('links.loading') }}</div>
     } @else if (loadError()) {
       <div class="state error" role="alert">{{ loadError() }}</div>
     } @else if (links().length === 0) {
-      <div class="state">No links yet. Be the first to add one.</div>
+      <div class="state">{{ t('links.empty') }}</div>
     } @else {
-      <ul class="list" aria-label="Links">
+      <ul class="list" [attr.aria-label]="t('links.title')">
         @for (link of links(); track link.id) {
           <li class="item">
             <div class="body">
               <a class="title" [href]="link.url" target="_blank" rel="noopener noreferrer nofollow ugc">{{ link.title }}</a>
               <span class="host">{{ hostOf(link.url) }}</span>
               @if (link.description) { <p class="desc">{{ link.description }}</p> }
-              <span class="meta">Added by {{ link.authorDisplayName || link.authorUsername }} · {{ link.createdAt | date: 'mediumDate' }}</span>
+              <span class="meta">{{ t('links.addedBy', { name: link.authorDisplayName || link.authorUsername }) }} · {{ link.createdAt | date:'mediumDate':undefined:lang }}</span>
             </div>
             @if (canRemove(link)) {
               <button type="button" class="btn quiet" [disabled]="removingId() === link.id" (click)="remove(link)"
-                      [attr.aria-label]="'Remove link ' + link.title">Remove</button>
+                      [attr.aria-label]="t('links.removeLabel', { title: link.title })">{{ t('actions.common.remove') }}</button>
             }
           </li>
         }
       </ul>
     }
+    </ng-container>
   `
 })
 export class ChallengeLinks {
+  private readonly transloco = inject(TranslocoService);
   readonly challengeId = input<number | null>(null);
   readonly links = model<ChallengeLink[]>([]);
   readonly loading = input(false);
@@ -116,7 +120,7 @@ export class ChallengeLinks {
   description = '';
 
   openForm(): void {
-    if (!this.guard.requireAuth('add a link')) return;
+    if (!this.guard.requireAuth('authRequired.addALink')) return;
     this.formOpen.set(true);
   }
 
@@ -141,7 +145,7 @@ export class ChallengeLinks {
 
   submit(): void {
     const id = this.challengeId();
-    if (id === null || this.saving() || !this.guard.requireAuth('add a link')) return;
+    if (id === null || this.saving() || !this.guard.requireAuth('authRequired.addALink')) return;
 
     this.saving.set(true);
     this.error.set(null);
@@ -156,7 +160,7 @@ export class ChallengeLinks {
         this.closeForm();
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(err.error?.error ?? 'Could not add the link.');
+        this.error.set(err.error?.error ?? this.transloco.translate('links.addError'));
         this.saving.set(false);
       }
     });
@@ -174,7 +178,7 @@ export class ChallengeLinks {
         this.removingId.set(null);
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(err.error?.error ?? 'Could not remove the link.');
+        this.error.set(err.error?.error ?? this.transloco.translate('links.removeError'));
         this.removingId.set(null);
       }
     });

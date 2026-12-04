@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, Output, EventEmitter, inject, PLATFORM_ID
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { ApiService } from '../../services/api.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 declare global {
   interface Window {
     google?: {
@@ -31,6 +32,7 @@ interface GoogleButtonConfig {
   shape?: 'rectangular' | 'pill' | 'circle' | 'square';
   logo_alignment?: 'left' | 'center';
   width?: number;
+  locale?: string;
 }
 
 interface GoogleCredentialResponse {
@@ -41,11 +43,12 @@ interface GoogleCredentialResponse {
 @Component({
   selector: 'app-google-signin-button',
   standalone: true,
-  imports: [CommonModule],
+  imports: [TranslocoDirective, CommonModule],
   templateUrl: './google-signin-button.html',
   styleUrl: './google-signin-button.css'
 })
 export class GoogleSigninButtonComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly transloco = inject(TranslocoService);
   @ViewChild('googleButton', { static: false }) googleButton!: ElementRef;
   
   private readonly apiService = inject(ApiService);
@@ -91,7 +94,7 @@ export class GoogleSigninButtonComponent implements OnInit, AfterViewInit, OnDes
       },
       error: (err) => {
         console.error('Failed to load Google config:', err);
-        this.errorMessage.set('Google Sign-In is not available');
+        this.errorMessage.set(this.transloco.translate('googleSignin.unavailable'));
       }
     });
   }
@@ -113,7 +116,7 @@ export class GoogleSigninButtonComponent implements OnInit, AfterViewInit, OnDes
       this.renderGoogleButton();
     };
     script.onerror = () => {
-      this.errorMessage.set('Failed to load Google Sign-In');
+      this.errorMessage.set(this.transloco.translate('googleSignin.loadFailed'));
       this.isEnabled.set(false);
     };
     document.head.appendChild(script);
@@ -151,11 +154,12 @@ export class GoogleSigninButtonComponent implements OnInit, AfterViewInit, OnDes
         text: 'signin_with',
         shape: 'rectangular',
         logo_alignment: 'left',
-        width: 280
+        width: 280,
+        locale: this.transloco.getActiveLang()
       });
     } catch (error) {
       console.error('Error rendering Google button:', error);
-      this.errorMessage.set('Failed to render Google Sign-In button');
+      this.errorMessage.set(this.transloco.translate('googleSignin.renderFailed'));
     }
   }
 
@@ -178,14 +182,14 @@ export class GoogleSigninButtonComponent implements OnInit, AfterViewInit, OnDes
           });
         } else {
           console.warn('Invalid login response:', result);
-          this.errorMessage.set('Invalid login response from server');
-          this.loginError.emit('Invalid login response');
+          this.errorMessage.set(this.transloco.translate('googleSignin.invalidResponse'));
+          this.loginError.emit(this.transloco.translate('googleSignin.invalidResponse'));
         }
       },
       error: (err) => {
         console.error('HTTP error from google login:', err);
         this.isLoading.set(false);
-        const message = err.error?.error || 'Google sign-in failed';
+        const message = err.error?.error || this.transloco.translate('googleSignin.failed');
         this.errorMessage.set(message);
         this.loginError.emit(message);
       }

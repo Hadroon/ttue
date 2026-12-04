@@ -1,3 +1,4 @@
+<ng-container *transloco="let t">
 <div class="google-signin-container">
   @if (isEnabled()) {
     <div #googleButton></div>
@@ -5,7 +6,7 @@
     @if (isLoading()) {
       <div class="loading-overlay">
         <span class="loading-spinner"></span>
-        <span>Signing in...</span>
+        <span>{{ t('signin.signingIn') }}</span>
       </div>
     }
   }
@@ -14,3 +15,4 @@
     <div class="error-message">{{ errorMessage() }}</div>
   }
 </div>
+</ng-container>

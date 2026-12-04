@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -6,13 +6,15 @@ import { Header, Footer } from '../shared/components';
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-reset-password',
-  imports: [FormsModule, RouterLink, Header, Footer],
+  imports: [TranslocoDirective, FormsModule, RouterLink, Header, Footer],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css'
 })
 export class ResetPassword implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   readonly token = signal<string | null>(null);
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
@@ -44,7 +46,7 @@ export class ResetPassword implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
-        this.error.set(err.error?.error || 'Could not reset your password');
+        this.error.set(err.error?.error || this.transloco.translate('resetPassword.failed'));
       }
     });
   }

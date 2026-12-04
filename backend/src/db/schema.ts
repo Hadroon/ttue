@@ -21,6 +21,7 @@ export const users = pgTable("users", {
   lastLoginAt: timestamp("last_login_at"),
   previousLoginAt: timestamp("previous_login_at"), // Login before the current one; baseline for "since last login"
   emailNotifications: boolean("email_notifications").default(true).notNull(), // Replies and followed-challenge emails
+  language: text("language"), // Interface language (en, hu, ...) for the site and emails; null until known
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => ({

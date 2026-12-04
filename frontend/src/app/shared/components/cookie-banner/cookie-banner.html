@@ -1,13 +1,9 @@
 @if (consent.bannerVisible()) {
-  <div class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
-    <p>
-      We use strictly necessary browser storage to keep you signed in and remember your
-      preferences. With your permission we would also use optional analytics to improve the
-      site. You can change your choice at any time.
-    </p>
+  <div class="cookie-banner" role="dialog" aria-live="polite" *transloco="let t" [attr.aria-label]="t('cookieBanner.label')">
+    <p>{{ t('cookieBanner.text') }}</p>
     <div class="actions">
-      <button type="button" class="reject" (click)="consent.rejectOptional()">Necessary only</button>
-      <button type="button" class="accept" (click)="consent.acceptAll()">Accept all</button>
+      <button type="button" class="reject" (click)="consent.rejectOptional()">{{ t('cookieBanner.necessaryOnly') }}</button>
+      <button type="button" class="accept" (click)="consent.acceptAll()">{{ t('cookieBanner.acceptAll') }}</button>
     </div>
   </div>
 }

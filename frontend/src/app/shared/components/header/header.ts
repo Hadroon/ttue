@@ -5,10 +5,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { SigninModalComponent } from '../signin-modal/signin-modal';
 import { AuthService } from '../../services/auth.service';
 import { ShareButton } from '../share-button/share-button';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, CommonModule, ShareButton],
+  imports: [RouterLink, CommonModule, ShareButton, TranslocoDirective],
   templateUrl: './header.html',
   styleUrl: './header.css'
 })
@@ -17,6 +18,7 @@ export class Header {
   private elementRef = inject(ElementRef);
   private dialog = inject(MatDialog);
   private router = inject(Router);
+  private transloco = inject(TranslocoService);
   readonly authService = inject(AuthService);
   // toggleNav
   toggleNav() {
@@ -48,8 +50,8 @@ export class Header {
       width: '400px',
       panelClass: 'signin-modal',
       data: {
-        title: 'Sign In',
-        message: 'Sign in to participate in discussions and create proposals'
+        title: this.transloco.translate('header.signInModalTitle'),
+        message: this.transloco.translate('header.signInModalMessage')
       }
     });
   }

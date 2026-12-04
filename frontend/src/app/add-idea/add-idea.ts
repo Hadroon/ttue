@@ -13,9 +13,10 @@ import { ApiService } from '../shared/services/api.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { challengeLink } from '../shared/utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-add-idea',
-  imports: [
+  imports: [TranslocoDirective, 
     CommonModule,
     FormsModule,
     Header,
@@ -27,6 +28,7 @@ import { challengeLink } from '../shared/utils/challenge-url';
   styleUrl: './add-idea.css'
 })
 export class AddIdea implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   dialog = inject(MatDialog);
   authService = inject(AuthService);
   apiService = inject(ApiService);
@@ -81,11 +83,11 @@ export class AddIdea implements OnInit {
   }
 
   onSubmit() {
-    if (!this.authGuard.requireAuth('submit an idea')) {
+    if (!this.authGuard.requireAuth('authRequired.submitAnIdea')) {
       return;
     }
     if (!this.idea.title.trim() || !this.idea.content.trim()) {
-      this.errorMessage.set('Please fill in all required fields');
+      this.errorMessage.set(this.transloco.translate('addChallenge.requiredFields'));
       return;
     }
 
@@ -105,7 +107,7 @@ export class AddIdea implements OnInit {
       },
       error: (error: any) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set(error.error?.error || 'Failed to submit idea');
+        this.errorMessage.set(error.error?.error || this.transloco.translate('addIdea.submitFailed'));
       }
     });
   }

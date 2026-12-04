@@ -27,6 +27,8 @@ export interface User {
   websiteUrl?: string;
   reputation: number;
   isAdmin?: boolean;
+  /** Interface language saved with the account (used for emails too); null until first saved */
+  language?: string | null;
   createdAt?: string;
   updatedAt?: string;
   created_at?: string;
@@ -570,6 +572,11 @@ export class ApiService {
 
   updateCivicProfile(profile: UpdateCivicProfile): Observable<{ user: CivicIdentity }> {
     return this.http.put<{ user: CivicIdentity }>(`${this.baseUrl}/auth/profile`, profile);
+  }
+
+  /** Saves the interface language with the signed-in account, so emails come in it too. */
+  updateLanguage(language: string): Observable<{ user: User }> {
+    return this.http.put<{ user: User }>(`${this.baseUrl}/auth/profile`, { language });
   }
 
   followUser(username: string): Observable<FollowState> {

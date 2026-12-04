@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ActionItem, ActionItemAggregate, ApiService } from '../../shared/services/api.service';
 import { AuthService } from '../../shared/services/auth.service';
 
+import { TranslocoService } from '@jsverse/transloco';
 /**
  * Everything on the Actions tab lives on the server (/api/challenges/:id/action-items).
  * The store loads a challenge's entries and turns them into the view models the components render.
@@ -314,13 +315,14 @@ function build(items: ActionItem[], aggregates: ActionItemAggregate[]): ActionsD
 
   return {
     cases, evidence,
-    lawyerRequest: lawyer ? { id: lawyer.id, name: text(lawyer.data['name']), jurisdiction: text(lawyer.data['jurisdiction']), submittedAt: new Date(lawyer.createdAt).toLocaleDateString() } : null,
+    lawyerRequest: lawyer ? { id: lawyer.id, name: text(lawyer.data['name']), jurisdiction: text(lawyer.data['jurisdiction']), submittedAt: lawyer.createdAt } : null,
     targets, pledges, tasks, allocation, bill, reps, outreach, media, resolutions, protests
   };
 }
 
 @Injectable({ providedIn: 'root' })
 export class ActionsStore {
+  private readonly transloco = inject(TranslocoService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly api = inject(ApiService);
   private readonly auth = inject(AuthService);
@@ -362,7 +364,7 @@ export class ActionsStore {
         this.error.set(null);
       }
     } catch (error) {
-      if (request === this.request) this.error.set(this.message(error, 'Could not load the action data.'));
+      if (request === this.request) this.error.set(this.message(error, 'actions.common.loadError'));
     }
   }
 
@@ -396,12 +398,13 @@ export class ActionsStore {
       await this.refresh();
       return result;
     } catch (error) {
-      this.error.set(this.message(error, 'Could not save your changes.'));
+      this.error.set(this.message(error, 'actions.common.saveError'));
       return null;
     }
   }
 
-  private message(error: unknown, fallback: string): string {
-    return error instanceof HttpErrorResponse && typeof error.error?.error === 'string' ? error.error.error : fallback;
+  /** The server's message if it sent one, otherwise the translated fallback key */
+  private message(error: unknown, fallbackKey: string): string {
+    return error instanceof HttpErrorResponse && typeof error.error?.error === 'string' ? error.error.error : this.transloco.translate(fallbackKey);
   }
 }

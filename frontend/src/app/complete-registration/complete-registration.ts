@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,13 +8,15 @@ import { SigninModalComponent } from '../shared/components/signin-modal/signin-m
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 @Component({
   selector: 'app-complete-registration',
-  imports: [FormsModule, Header, Footer],
+  imports: [TranslocoDirective, FormsModule, Header, Footer],
   templateUrl: './complete-registration.html',
   styleUrl: './complete-registration.css'
 })
 export class CompleteRegistration implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   readonly state = signal<'checking' | 'ready' | 'invalid'>('checking');
   readonly email = signal('');
   readonly busy = signal(false);
@@ -67,7 +69,7 @@ export class CompleteRegistration implements OnInit {
       next: ({ available, error }) => {
         if (username !== this.username.trim()) return;
         this.usernameOk.set(available);
-        this.usernameError.set(available ? null : error || 'Username not available');
+        this.usernameError.set(available ? null : error || this.transloco.translate('register.usernameTaken'));
       },
       error: () => this.lastCheckedUsername = ''
     });
@@ -86,7 +88,7 @@ export class CompleteRegistration implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
-        const message = err.error?.error || 'Could not create your account';
+        const message = err.error?.error || this.transloco.translate('register.createFailed');
         if (err.error?.field === 'username') {
           this.usernameOk.set(false);
           this.usernameError.set(message);
@@ -103,7 +105,7 @@ export class CompleteRegistration implements OnInit {
     this.dialog.open(SigninModalComponent, {
       width: '400px',
       panelClass: 'signin-modal',
-      data: { title: 'Sign In' }
+      data: { title: this.transloco.translate('signin.signInTitle') }
     });
   }
 }

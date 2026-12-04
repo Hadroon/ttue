@@ -26,6 +26,7 @@ const contactColumns = {
   displayName: users.displayName,
   authProvider: users.authProvider,
   emailNotifications: users.emailNotifications,
+  language: users.language,
 };
 
 let sendQueue: Promise<void> = Promise.resolve();

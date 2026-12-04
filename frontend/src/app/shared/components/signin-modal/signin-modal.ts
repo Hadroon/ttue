@@ -7,6 +7,7 @@ import { GoogleSigninButtonComponent } from '../google-signin-button/google-sign
 import { AuthService } from '../../services/auth.service';
 import { ApiService, User } from '../../services/api.service';
 import { environment } from '../../environments/environment';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 export interface SignInModalData {
   title?: string;
@@ -18,7 +19,7 @@ export type SignInMode = 'signin' | 'register' | 'forgot';
 @Component({
   selector: 'app-signin-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatDialogModule, GoogleSigninButtonComponent],
+  imports: [CommonModule, FormsModule, MatDialogModule, GoogleSigninButtonComponent, TranslocoDirective],
   templateUrl: './signin-modal.html',
   styleUrl: './signin-modal.css'
 })
@@ -35,11 +36,11 @@ export class SigninModalComponent implements OnInit {
   readonly formError = signal<string | null>(null);
   readonly forgotSent = signal(false);
   readonly registerSent = signal(false);
-  readonly title = computed(() => {
+  readonly titleKey = computed(() => {
     switch (this.mode()) {
-      case 'register': return 'Create account';
-      case 'forgot': return 'Reset password';
-      default: return this.data?.title || 'Sign In';
+      case 'register': return 'signin.createAccountTitle';
+      case 'forgot': return 'signin.resetPasswordTitle';
+      default: return 'signin.signInTitle';
     }
   });
 
@@ -51,7 +52,8 @@ export class SigninModalComponent implements OnInit {
     public dialogRef: MatDialogRef<SigninModalComponent>,
     @Inject(MAT_DIALOG_DATA) public data: SignInModalData | null,
     private authService: AuthService,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private transloco: TranslocoService
   ) {}
 
   ngOnInit() {
@@ -94,20 +96,20 @@ export class SigninModalComponent implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
-        this.formError.set(err.error?.error || 'Sign in failed');
+        this.formError.set(err.error?.error || this.transloco.translate('signin.signInFailed'));
       }
     });
   }
 
   onRegister() {
-    this.sendEmailLink(this.apiService.startRegistration(this.email.trim()), this.registerSent, 'Could not send the confirmation email');
+    this.sendEmailLink(this.apiService.startRegistration(this.email.trim()), this.registerSent, 'signin.confirmationEmailFailed');
   }
 
   onForgotPassword() {
-    this.sendEmailLink(this.apiService.forgotPassword(this.email.trim()), this.forgotSent, 'Could not send the reset email');
+    this.sendEmailLink(this.apiService.forgotPassword(this.email.trim()), this.forgotSent, 'signin.resetEmailFailed');
   }
 
-  private sendEmailLink(request: ReturnType<ApiService['forgotPassword']>, sent: typeof this.forgotSent, fallbackError: string) {
+  private sendEmailLink(request: ReturnType<ApiService['forgotPassword']>, sent: typeof this.forgotSent, fallbackErrorKey: string) {
     if (this.busy()) return;
     this.busy.set(true);
     this.formError.set(null);
@@ -118,7 +120,7 @@ export class SigninModalComponent implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.busy.set(false);
-        this.formError.set(err.error?.error || fallbackError);
+        this.formError.set(err.error?.error || this.transloco.translate(fallbackErrorKey));
       }
     });
   }

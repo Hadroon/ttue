@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { CivicProfile } from '../shared/models/civic-profile';
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
+import { translocoTesting } from '../shared/i18n/transloco-testing';
 import { Profile } from './profile';
 
 const publicProfile: CivicProfile = {
@@ -100,7 +101,7 @@ describe('Profile', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [Profile],
+      imports: [Profile, translocoTesting()],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),

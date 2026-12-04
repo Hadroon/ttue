@@ -5,6 +5,7 @@ import { hashPassword, comparePassword, generateToken } from "../utils/auth";
 import { authenticate } from "../middleware/auth";
 import { config } from "../config/app.config";
 import { clientIp, rateLimit, resetRateLimit, tooManyRequests } from "../utils/rate-limit";
+import { isLanguage } from "../i18n/language";
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -126,6 +127,7 @@ export async function handleGetProfile(req: Request): Promise<Response> {
         websiteUrl: users.websiteUrl,
         reputation: users.reputation,
         isAdmin: users.isAdmin,
+        language: users.language,
         joinedAt: users.createdAt,
         updatedAt: users.updatedAt,
       })
@@ -159,7 +161,7 @@ export async function handleUpdateProfile(req: Request): Promise<Response> {
   if (authResult instanceof Response) return authResult;
 
   try {
-    const { displayName, bio, location, websiteUrl } = await req.json();
+    const { displayName, bio, location, websiteUrl, language } = await req.json();
 
     const fields = { displayName, bio, location, websiteUrl };
     if (Object.values(fields).some((value) => value !== undefined && value !== null && typeof value !== "string")) {
@@ -172,6 +174,13 @@ export async function handleUpdateProfile(req: Request): Promise<Response> {
     if (displayName?.trim().length > 100 || location?.trim().length > 100 || websiteUrl?.trim().length > 500 || bio?.trim().length > 2000) {
       return new Response(
         JSON.stringify({ error: "One or more profile fields exceed the allowed length" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (language !== undefined && language !== null && !isLanguage(language)) {
+      return new Response(
+        JSON.stringify({ error: "This language is not supported" }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
@@ -198,7 +207,9 @@ export async function handleUpdateProfile(req: Request): Promise<Response> {
         bio: bio === undefined ? undefined : bio?.trim() || null,
         location: location === undefined ? undefined : location?.trim() || null,
         websiteUrl: websiteUrl === undefined ? undefined : normalizedWebsiteUrl,
-        updatedAt: new Date(),
+        language: language === undefined ? undefined : language,
+        // Switching the interface language alone is not a profile edit
+        updatedAt: Object.values(fields).some((value) => value !== undefined) ? new Date() : undefined,
       })
       .where(eq(users.id, authResult.user.userId))
       .returning({
@@ -212,6 +223,7 @@ export async function handleUpdateProfile(req: Request): Promise<Response> {
         websiteUrl: users.websiteUrl,
         reputation: users.reputation,
         isAdmin: users.isAdmin,
+        language: users.language,
         createdAt: users.createdAt,
         updatedAt: users.updatedAt,
       });

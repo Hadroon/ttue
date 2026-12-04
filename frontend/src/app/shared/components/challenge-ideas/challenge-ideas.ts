@@ -9,14 +9,17 @@ import { Comments } from '../comments/comments';
 import { ShareButton } from '../share-button/share-button';
 import { challengePath } from '../../utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { LocalDatePipe } from '../../i18n/display-pipes';
 @Component({
   selector: 'app-challenge-ideas',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, Comments, ShareButton],
+  imports: [TranslocoDirective, LocalDatePipe, CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, Comments, ShareButton],
   templateUrl: './challenge-ideas.html',
   styleUrl: './challenge-ideas.css'
 })
 export class ChallengeIdeas implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   @Input() challengeId!: string | number;
   // Gives links to the challenge page their readable slug
   @Input() challengeTitle?: string | null;
@@ -135,7 +138,7 @@ export class ChallengeIdeas implements OnInit {
         this.filteredIdeas.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
         break;
       case 'title':
-        this.filteredIdeas.sort((a, b) => a.title.localeCompare(b.title));
+        this.filteredIdeas.sort((a, b) => a.title.localeCompare(b.title, this.transloco.getActiveLang()));
         break;
     }
   }

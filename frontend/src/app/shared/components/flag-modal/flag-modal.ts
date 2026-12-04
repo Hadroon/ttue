@@ -1,9 +1,10 @@
-import { Component, Inject, signal } from '@angular/core';
+import { Component, Inject, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { ApiService } from '../../services/api.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 export interface FlagModalData {
   contentType: 'idea' | 'comment' | 'challenge';
   contentId: string | number;
@@ -13,11 +14,12 @@ export interface FlagModalData {
 @Component({
   selector: 'app-flag-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatDialogModule],
+  imports: [TranslocoDirective, CommonModule, FormsModule, MatDialogModule],
   templateUrl: './flag-modal.html',
   styleUrl: './flag-modal.css'
 })
 export class FlagModalComponent {
+  private readonly transloco = inject(TranslocoService);
   reason = '';
   submitting = signal(false);
   error = signal<string | null>(null);
@@ -30,7 +32,7 @@ export class FlagModalComponent {
 
   submit() {
     if (this.reason.trim().length < 5) {
-      this.error.set('Please provide a reason (at least 5 characters).');
+      this.error.set(this.transloco.translate('flag.tooShort'));
       return;
     }
 
@@ -44,11 +46,11 @@ export class FlagModalComponent {
       },
       error: (err) => {
         this.submitting.set(false);
-        const msg = err?.error?.error;
-        if (msg === 'You have already reported this content') {
-          this.error.set('You have already reported this content.');
+        // The API sends a stable code next to its (translated) message
+        if (err?.error?.code === 'youHaveAlreadyReportedThisContent') {
+          this.error.set(this.transloco.translate('flag.alreadyReported'));
         } else {
-          this.error.set('Failed to submit report. Please try again.');
+          this.error.set(this.transloco.translate('flag.failed'));
         }
       }
     });

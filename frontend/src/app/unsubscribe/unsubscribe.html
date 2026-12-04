@@ -1,25 +1,26 @@
+<ng-container *transloco="let t">
 <app-header></app-header>
 
 <main id="main" role="main">
   <section class="unsubscribe-section">
     <div class="card">
       <div class="card-accent"></div>
-      <h1>Notification emails</h1>
+      <h1>{{ t('unsubscribe.title') }}</h1>
 
       @if (!token()) {
-        <p class="error" role="alert">This unsubscribe link is invalid or incomplete. Please open the link from your email again, or switch notification emails off in your profile.</p>
-        <a routerLink="/" class="btn secondary">Back to home</a>
+        <p class="error" role="alert">{{ t('unsubscribe.invalid') }}</p>
+        <a routerLink="/" class="btn secondary">{{ t('common.backToHome') }}</a>
       } @else if (done()) {
-        <p class="success" role="status">You will no longer receive notification emails about replies and challenges you follow.</p>
-        <p class="note">Changed your mind? You can switch them back on at any time under "Edit profile" in your profile.</p>
-        <a routerLink="/" class="btn secondary">Back to home</a>
+        <p class="success" role="status">{{ t('unsubscribe.done') }}</p>
+        <p class="note">{{ t('unsubscribe.changedMind') }}</p>
+        <a routerLink="/" class="btn secondary">{{ t('common.backToHome') }}</a>
       } @else {
-        <p class="intro">Stop receiving emails about replies to your contributions and new activity on challenges you follow. Account emails such as password resets are not affected.</p>
+        <p class="intro">{{ t('unsubscribe.intro') }}</p>
         @if (error()) {
           <p class="error" role="alert">{{ error() }}</p>
         }
         <button type="button" class="btn primary" [disabled]="busy()" (click)="confirm()">
-          {{ busy() ? 'Saving...' : 'Stop notification emails' }}
+          {{ busy() ? t('common.saving') : t('unsubscribe.stop') }}
         </button>
       }
     </div>
@@ -27,3 +28,4 @@
 </main>
 
 <app-footer />
+</ng-container>

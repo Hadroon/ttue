@@ -58,6 +58,15 @@ export class AuthService {
     this._loginSuccess$.next(user);
   }
 
+  /** Merges changes into the signed-in user and the stored copy. */
+  patchCurrentUser(changes: Partial<User>) {
+    const user = this._currentUser();
+    if (!user) return;
+    const updated = { ...user, ...changes };
+    this._currentUser.set(updated);
+    localStorage.setItem('current_user', JSON.stringify(updated));
+  }
+
   /**
    * Handle logout
    */

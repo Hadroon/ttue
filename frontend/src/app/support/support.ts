@@ -5,9 +5,10 @@ import { Header, Footer } from '../shared/components';
 import { DonationModalComponent, DonationModalResult } from '../shared/components/donation-modal/donation-modal';
 import { FeedbackModalComponent } from '../shared/components/feedback-modal/feedback-modal';
 
+import { TranslocoDirective } from '@jsverse/transloco';
 @Component({
   selector: 'app-support',
-  imports: [RouterLink, Header, Footer],
+  imports: [TranslocoDirective, RouterLink, Header, Footer],
   templateUrl: './support.html',
   styleUrl: './support.css'
 })

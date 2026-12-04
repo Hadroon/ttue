@@ -5,6 +5,8 @@ import { challengePath } from "../utils/challenge-url";
 import { escapeHtml } from "../utils/email";
 import { toPlainText } from "../utils/html-text";
 import { rateLimit } from "../utils/rate-limit";
+import { DEFAULT_LANGUAGE, format, isLanguage, type Language } from "../i18n/language";
+import { EMAIL_MESSAGES } from "../i18n/email-messages";
 
 const MINUTE = 60_000;
 export const PER_CHALLENGE_WINDOW_MS = 10 * MINUTE;
@@ -25,6 +27,8 @@ export interface NotificationUser {
   displayName: string | null;
   authProvider: string;
   emailNotifications: boolean;
+  /** Interface language; null (not known yet) means English */
+  language?: string | null;
 }
 
 export interface NotificationCandidate {
@@ -112,70 +116,45 @@ interface Wording {
   why: string;
 }
 
-function wording(context: NotificationContext, reason: NotificationReason): Wording {
-  const { event, actorName } = context;
-  const title = `"${oneLine(context.challenge.title, SUBJECT_TITLE_LENGTH)}"`;
-  const following = "you follow this challenge";
+function wording(context: NotificationContext, reason: NotificationReason, lang: Language): Wording {
+  const texts = EMAIL_MESSAGES[lang];
+  const t = texts.notification;
+  const { event, actorName: actor } = context;
+  const title = texts.quote(oneLine(context.challenge.title, SUBJECT_TITLE_LENGTH));
+  const fill = (template: string, extra: Record<string, string> = {}) => format(template, { actor, title, ...extra });
 
   switch (event.type) {
     case "comment": {
       if (event.isReply) {
-        return {
-          subject: `${actorName} replied to your comment on ${title}`,
-          lead: `${actorName} replied to your comment on ${title}:`,
-          linkLabel: "View the reply",
-          why: "someone replied to your comment",
-        };
+        const w = t.reply;
+        return { subject: fill(w.subject), lead: fill(w.lead), linkLabel: w.linkLabel, why: w.why };
       }
-      const ideaTitle = `"${oneLine(event.ideaTitle ?? "", SUBJECT_TITLE_LENGTH)}"`;
+      const idea = texts.quote(oneLine(event.ideaTitle ?? "", SUBJECT_TITLE_LENGTH));
       if (reason === "idea_author") {
-        return {
-          subject: `New comment on your idea in ${title}`,
-          lead: `${actorName} commented on your idea ${ideaTitle} in ${title}:`,
-          linkLabel: "View the comment",
-          why: "you posted this idea",
-        };
+        const w = t.ideaAuthor;
+        return { subject: fill(w.subject), lead: fill(w.lead, { idea }), linkLabel: w.linkLabel, why: w.why };
       }
-      const where = event.target === "idea" ? `the idea ${ideaTitle} in ${title}`
-        : event.target === "draft" ? `the draft bill for ${title}`
-        : title;
-      return {
-        subject: `New comment on ${title}`,
-        lead: `${actorName} commented on ${where}:`,
-        linkLabel: "View the comment",
-        why: following,
-      };
+      const w = t.comment;
+      const lead = event.target === "idea" ? w.leadIdea : event.target === "draft" ? w.leadDraft : w.leadChallenge;
+      return { subject: fill(w.subject), lead: fill(lead, { idea }), linkLabel: w.linkLabel, why: t.following };
     }
-    case "idea":
-      return {
-        subject: `New idea on ${title}`,
-        lead: `${actorName} shared a new idea on ${title}: "${oneLine(event.ideaTitle, SUBJECT_TITLE_LENGTH)}"`,
-        linkLabel: "Read the idea",
-        why: following,
-      };
-    case "proposal_submitted":
-      return {
-        subject: `New change proposal for your draft bill on ${title}`,
-        lead: `${actorName} proposed a change to your draft bill for ${title}:`,
-        linkLabel: "Review the proposal",
-        why: "you created this draft bill",
-      };
+    case "idea": {
+      const w = t.idea;
+      const idea = texts.quote(oneLine(event.ideaTitle, SUBJECT_TITLE_LENGTH));
+      return { subject: fill(w.subject), lead: fill(w.lead, { idea }), linkLabel: w.linkLabel, why: t.following };
+    }
+    case "proposal_submitted": {
+      const w = t.proposalSubmitted;
+      return { subject: fill(w.subject), lead: fill(w.lead), linkLabel: w.linkLabel, why: w.why };
+    }
     case "proposal_resolved": {
-      const outcome = event.accepted ? "accepted" : "rejected";
       if (reason === "proposer") {
-        return {
-          subject: `Your change proposal on ${title} was ${outcome}`,
-          lead: `${actorName} ${outcome} your proposed change to the draft bill for ${title}. ${event.accepted ? "It now begins:" : "You proposed:"}`,
-          linkLabel: "View the draft bill",
-          why: "you proposed this change",
-        };
+        const w = event.accepted ? t.proposalAccepted : t.proposalRejected;
+        return { subject: fill(w.subject), lead: fill(w.lead), linkLabel: t.proposalResolved.linkLabel, why: t.proposalResolved.why };
       }
-      return {
-        subject: `The draft bill for ${title} was updated`,
-        lead: `${actorName} accepted a change by ${oneLine(event.proposerName, 60)} to the draft bill for ${title}. It now begins:`,
-        linkLabel: "Read the draft bill",
-        why: following,
-      };
+      const w = t.draftUpdated;
+      const proposer = oneLine(event.proposerName, 60);
+      return { subject: fill(w.subject), lead: fill(w.lead, { proposer }), linkLabel: w.linkLabel, why: t.following };
     }
   }
 }
@@ -186,26 +165,31 @@ export function buildNotificationEmail(
   urls: { appUrl: string; unsubscribeUrl: string },
 ): NotificationEmail {
   const ctx = { ...context, actorName: oneLine(context.actorName, 60) };
-  const { subject, lead, linkLabel, why } = wording(ctx, recipient.reason);
+  const lang: Language = isLanguage(recipient.user.language) ? recipient.user.language : DEFAULT_LANGUAGE;
+  const texts = EMAIL_MESSAGES[lang];
+  const { subject, lead, linkLabel, why } = wording(ctx, recipient.reason, lang);
   const name = oneLine(displayName(recipient.user), 60);
   const excerpt = toPlainText(context.content, EXCERPT_LENGTH);
   const link = notificationUrl(urls.appUrl, context);
-  const footer = `You are receiving this because ${why}.`;
+  const greeting = format(texts.greeting, { name });
+  const footer = format(texts.notification.footer, { why });
+  const unsubscribe = format(texts.notification.unsubscribeText, { url: urls.unsubscribeUrl });
 
   const text =
-    `Hi ${name},\n\n` +
+    `${greeting}\n\n` +
     `${lead}\n\n` +
     (excerpt ? `${excerpt}\n\n` : "") +
     `${linkLabel}: ${link}\n\n` +
-    `--\n${footer}\nTo stop these emails, unsubscribe here: ${urls.unsubscribeUrl}\n`;
+    `--\n${footer}\n${unsubscribe}\n`;
 
   const html =
-    `<p>Hi ${escapeHtml(name)},</p>` +
+    `<p>${escapeHtml(greeting)}</p>` +
     `<p>${escapeHtml(lead)}</p>` +
     (excerpt ? `<blockquote style="margin:0 0 1em;padding-left:12px;border-left:3px solid #d1d5db;color:#374151">${escapeHtml(excerpt)}</blockquote>` : "") +
     `<p><a href="${escapeHtml(link)}">${escapeHtml(linkLabel)}</a></p>` +
     `<p style="color:#6b7280;font-size:12px">${escapeHtml(footer)} ` +
-    `<a href="${escapeHtml(urls.unsubscribeUrl)}">Unsubscribe</a> from notification emails.</p>`;
+    `<a href="${escapeHtml(urls.unsubscribeUrl)}">${escapeHtml(texts.notification.unsubscribeLink)}</a>` +
+    `${escapeHtml(texts.notification.unsubscribeAfter)}</p>`;
 
   return { subject: oneLine(subject, 200), text, html };
 }

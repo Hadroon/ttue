@@ -16,6 +16,8 @@ import { escapeHtml, sendEmail } from "../utils/email";
 import { clientIp, rateLimit, tooManyRequests } from "../utils/rate-limit";
 import { TEXT_LIMITS } from "../utils/text-limits";
 import { recordLogin } from "./auth";
+import { format, requestLanguage, type Language } from "../i18n/language";
+import { EMAIL_MESSAGES } from "../i18n/email-messages";
 
 const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 // Minimum gap between emails to the same address
@@ -62,35 +64,39 @@ async function findPendingEmail(token: unknown): Promise<string | null> {
   return row?.email ?? null;
 }
 
-export function buildVerificationEmail(link: string) {
+export function buildVerificationEmail(link: string, lang: Language = "en") {
+  const t = EMAIL_MESSAGES[lang].verification;
   const safeLink = escapeHtml(link);
   return {
-    subject: "Confirm your email for Time to unite Earth",
-    text:
-      `Welcome to Time to unite Earth!\n\n` +
-      `Open this link within 24 hours to confirm your email and choose your username and password:\n\n${link}\n\n` +
-      `If you didn't try to sign up, you can ignore this email.`,
+    subject: t.subject,
+    text: `${t.welcome}
+
+${t.openWithin}
+
+${link}
+
+${t.ignore}`,
     html:
-      `<p>Welcome to Time to unite Earth!</p>` +
-      `<p><a href="${safeLink}">Confirm your email and finish signing up</a> (the link is valid for 24 hours).</p>` +
-      `<p>If you didn't try to sign up, you can ignore this email.</p>`,
+      `<p>${escapeHtml(t.welcome)}</p>` +
+      `<p><a href="${safeLink}">${escapeHtml(t.linkText)}</a> ${escapeHtml(t.linkNote)}</p>` +
+      `<p>${escapeHtml(t.ignore)}</p>`,
   };
 }
 
-export function buildAlreadyRegisteredEmail(signInUrl: string) {
+export function buildAlreadyRegisteredEmail(signInUrl: string, lang: Language = "en") {
+  const t = EMAIL_MESSAGES[lang].alreadyRegistered;
   const safeUrl = escapeHtml(signInUrl);
   return {
-    subject: "You already have a Time to unite Earth account",
-    text:
-      `Someone (hopefully you) tried to sign up for Time to unite Earth with this email address, ` +
-      `but it already has an account.\n\nSign in at ${signInUrl}. If you've forgotten your password, ` +
-      `use "Forgot password?" in the sign-in window. If the account was created with Google, you can also sign in with Google.\n\n` +
-      `If this wasn't you, you can ignore this email.`,
+    subject: t.subject,
+    text: `${t.intro}
+
+${format(t.signInAt, { url: signInUrl })} ${t.forgot}
+
+${t.ignore}`,
     html:
-      `<p>Someone (hopefully you) tried to sign up for Time to unite Earth with this email address, but it already has an account.</p>` +
-      `<p><a href="${safeUrl}">Sign in</a>. If you've forgotten your password, use "Forgot password?" in the sign-in window. ` +
-      `If the account was created with Google, you can also sign in with Google.</p>` +
-      `<p>If this wasn't you, you can ignore this email.</p>`,
+      `<p>${escapeHtml(t.intro)}</p>` +
+      `<p><a href="${safeUrl}">${escapeHtml(t.signInLink)}</a>. ${escapeHtml(t.forgot)}</p>` +
+      `<p>${escapeHtml(t.ignore)}</p>`,
   };
 }
 
@@ -110,7 +116,7 @@ export async function handleStartRegistration(req: Request): Promise<Response> {
     const email = normalizeEmail(rawEmail);
 
     // Not awaited, so response timing doesn't reveal whether the account exists
-    void sendSignUpEmail(email).catch((error) => console.error("Sign-up email error:", error));
+    void sendSignUpEmail(email, requestLanguage(req)).catch((error) => console.error("Sign-up email error:", error));
 
     return json({ message: "Check your inbox for a link to finish signing up." });
   } catch (error) {
@@ -119,7 +125,7 @@ export async function handleStartRegistration(req: Request): Promise<Response> {
   }
 }
 
-async function sendSignUpEmail(email: string) {
+async function sendSignUpEmail(email: string, lang: Language) {
   const [recent] = await db
     .select({ id: emailVerificationTokens.id })
     .from(emailVerificationTokens)
@@ -139,7 +145,7 @@ async function sendSignUpEmail(email: string) {
       expiresAt: new Date(),
       createdAt: new Date(),
     });
-    await sendEmail({ to: email, ...buildAlreadyRegisteredEmail(config.appUrl) });
+    await sendEmail({ to: email, ...buildAlreadyRegisteredEmail(config.appUrl, lang) });
     return;
   }
 
@@ -154,7 +160,7 @@ async function sendSignUpEmail(email: string) {
   });
 
   const link = `${config.appUrl}/complete-registration?token=${encodeURIComponent(token)}`;
-  if (!(await sendEmail({ to: email, ...buildVerificationEmail(link) }))) {
+  if (!(await sendEmail({ to: email, ...buildVerificationEmail(link, lang) }))) {
     console.error("Sign-up confirmation email could not be sent");
   }
 }
@@ -233,6 +239,7 @@ export async function handleCompleteRegistration(req: Request): Promise<Response
           displayName: username,
           emailVerified: true,
           isAdmin: config.adminEmails.includes(email),
+          language: requestLanguage(req),
         })
         .returning();
       await tx.delete(emailVerificationTokens).where(eq(emailVerificationTokens.email, email));

@@ -6,6 +6,8 @@ import { checkPasswordPolicy, generateToken, hashOneTimeToken, hashPassword, isV
 import { escapeHtml, sendEmail } from "../utils/email";
 import { clientIp, rateLimit, tooManyRequests } from "../utils/rate-limit";
 import { recordLogin } from "./auth";
+import { format, requestLanguage, type Language } from "../i18n/language";
+import { EMAIL_MESSAGES } from "../i18n/email-messages";
 
 const TOKEN_TTL_MS = 60 * 60 * 1000;
 // Minimum gap between reset emails for the same account
@@ -16,21 +18,26 @@ function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
 
-export function buildResetEmail(name: string, resetUrl: string) {
-  const safeName = escapeHtml(name);
+export function buildResetEmail(name: string, resetUrl: string, lang: Language = "en") {
+  const texts = EMAIL_MESSAGES[lang];
+  const t = texts.reset;
+  const greeting = format(texts.greeting, { name });
   const safeUrl = escapeHtml(resetUrl);
   return {
-    subject: "Reset your Time to unite Earth password",
-    text:
-      `Hi ${name},\n\n` +
-      `Someone (hopefully you) asked to reset the password for your Time to unite Earth account.\n` +
-      `Open this link within 1 hour to choose a new password:\n\n${resetUrl}\n\n` +
-      `If you didn't ask for this, you can ignore this email; your password won't change.`,
+    subject: t.subject,
+    text: `${greeting}
+
+${t.intro}
+${t.openWithin}
+
+${resetUrl}
+
+${t.ignore}`,
     html:
-      `<p>Hi ${safeName},</p>` +
-      `<p>Someone (hopefully you) asked to reset the password for your Time to unite Earth account.</p>` +
-      `<p><a href="${safeUrl}">Choose a new password</a> (the link is valid for 1 hour).</p>` +
-      `<p>If you didn't ask for this, you can ignore this email; your password won't change.</p>`,
+      `<p>${escapeHtml(greeting)}</p>` +
+      `<p>${escapeHtml(t.intro)}</p>` +
+      `<p><a href="${safeUrl}">${escapeHtml(t.linkText)}</a> ${escapeHtml(t.linkNote)}</p>` +
+      `<p>${escapeHtml(t.ignore)}</p>`,
   };
 }
 
@@ -59,7 +66,7 @@ export async function handleForgotPassword(req: Request): Promise<Response> {
       .limit(1);
     if (user && user.authProvider !== "dev") {
       // Not awaited, so response timing doesn't reveal whether the account exists
-      void issueResetLink(user).catch((error) => console.error("Password reset email error:", error));
+      void issueResetLink(user, requestLanguage(req)).catch((error) => console.error("Password reset email error:", error));
     }
 
     return response;
@@ -69,7 +76,7 @@ export async function handleForgotPassword(req: Request): Promise<Response> {
   }
 }
 
-async function issueResetLink(user: { id: number; username: string; displayName: string | null; email: string }) {
+async function issueResetLink(user: { id: number; username: string; displayName: string | null; email: string }, lang: Language) {
   const [recent] = await db
     .select({ id: passwordResetTokens.id })
     .from(passwordResetTokens)
@@ -91,7 +98,7 @@ async function issueResetLink(user: { id: number; username: string; displayName:
   });
 
   const resetUrl = `${config.appUrl}/reset-password?token=${encodeURIComponent(token)}`;
-  const message = buildResetEmail(user.displayName || user.username, resetUrl);
+  const message = buildResetEmail(user.displayName || user.username, resetUrl, lang);
   if (!(await sendEmail({ to: user.email, ...message }))) {
     console.error(`Password reset email to user ${user.id} could not be sent`);
   }

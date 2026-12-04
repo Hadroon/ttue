@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SigninModalComponent } from '../components/signin-modal/signin-modal';
 import { AuthService } from './auth.service';
 
+import { TranslocoService } from '@jsverse/transloco';
 /**
  * Utility function to check auth and show modal if not logged in
  * Returns true if user is authenticated, false if modal was shown
@@ -11,16 +12,17 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class AuthGuardService {
+  private readonly transloco = inject(TranslocoService);
   private dialog = inject(MatDialog);
   private authService = inject(AuthService);
 
   /**
    * Check if user is authenticated before performing an action
    * If not authenticated, opens sign-in modal
-   * @param actionName - Name of the action for the modal message
+   * @param messageKey - Translation key of the modal message, e.g. 'authRequired.voteOnThisIdea'
    * @returns true if user is authenticated, false if modal was shown
    */
-  requireAuth(actionName: string = 'This action'): boolean {
+  requireAuth(messageKey: string = 'authRequired.default'): boolean {
     if (this.authService.isAuthenticated()) {
       return true;
     }
@@ -30,8 +32,8 @@ export class AuthGuardService {
       width: '400px',
       panelClass: 'signin-modal',
       data: {
-        title: 'Sign In Required',
-        message: `Sign in to ${actionName.toLowerCase()}`
+        title: this.transloco.translate('authRequired.title'),
+        message: this.transloco.translate(messageKey)
       }
     });
 

@@ -5,6 +5,7 @@ import { eq, or } from "drizzle-orm";
 import { generateToken } from "../utils/auth";
 import { config } from "../config/app.config";
 import { recordLogin } from "./auth";
+import { requestLanguage } from "../i18n/language";
 
 // Initialize OAuth2Client - only needs clientId for token verification
 const client = new OAuth2Client(config.google.clientId);
@@ -202,6 +203,7 @@ export async function handleGoogleAuth(req: Request): Promise<Response> {
           authProvider: "google",
           emailVerified: true,
           passwordHash: null, // No password for Google users
+          language: requestLanguage(req),
         })
         .returning();
       

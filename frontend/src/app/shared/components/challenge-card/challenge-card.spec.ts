@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { provideRouter } from '@angular/router';
 import { ChallengeCard } from './challenge-card';
+import { translocoTesting } from '../../i18n/transloco-testing';
 import { Challenge } from '../../models/baseModels';
 import { AuthService } from '../../services/auth.service';
 
@@ -28,7 +29,7 @@ describe('ChallengeCard', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ChallengeCard],
+      imports: [ChallengeCard, translocoTesting()],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),

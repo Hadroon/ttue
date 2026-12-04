@@ -13,16 +13,19 @@ import { ShareButton } from '../share-button/share-button';
 import { AutofocusDirective } from '../../directives/autofocus.directive';
 import { challengePath } from '../../utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { TimeAgoPipe } from '../../i18n/display-pipes';
 export type CommentSort = 'recent' | 'votes' | 'oldest' | 'replies';
 
 @Component({
   selector: 'app-comments',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, ShareButton, AutofocusDirective],
+  imports: [TranslocoDirective, TimeAgoPipe, CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, ShareButton, AutofocusDirective],
   templateUrl: './comments.html',
   styleUrl: './comments.css'
 })
 export class Comments implements OnInit, OnChanges {
+  private readonly transloco = inject(TranslocoService);
   @Input() entityId!: string | number;
   @Input() entityType: 'challenge' | 'idea' | 'draft' = 'challenge';
   @Input() allComments: Comment[] = [];
@@ -156,7 +159,7 @@ export class Comments implements OnInit, OnChanges {
   private toViewComment(c: ApiComment): Comment {
     return {
       id: String(c.id),
-      author: c.authorDisplayName || c.authorUsername || 'Anonymous',
+      author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
       authorUsername: c.authorUsername,
       content: c.content,
       createdAt: new Date(c.createdAt || c.created_at || Date.now()),
@@ -261,7 +264,7 @@ export class Comments implements OnInit, OnChanges {
   toggleCommentBox() {
     if (!this.showCommentBox()) {
       // Opening comment box - check auth
-      if (!this.authGuard.requireAuth('comment on this')) {
+      if (!this.authGuard.requireAuth('authRequired.commentOnThis')) {
         return; // Auth modal shown, don't open comment box
       }
     }
@@ -273,7 +276,7 @@ export class Comments implements OnInit, OnChanges {
 
   submitComment() {
     // Double-check auth before submitting
-    if (!this.authGuard.requireAuth('comment on this')) {
+    if (!this.authGuard.requireAuth('authRequired.commentOnThis')) {
       return;
     }
 
@@ -285,7 +288,7 @@ export class Comments implements OnInit, OnChanges {
           const c = res.comment;
           const newComment: Comment = {
             id: String(c.id),
-            author: c.authorDisplayName || c.authorUsername || 'Anonymous',
+            author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
             authorUsername: c.authorUsername,
             content: c.content,
             createdAt: new Date(c.createdAt || Date.now()),
@@ -307,7 +310,7 @@ export class Comments implements OnInit, OnChanges {
 
   startReply(commentId: string) {
     // Check auth before allowing reply
-    if (!this.authGuard.requireAuth('reply to this comment')) {
+    if (!this.authGuard.requireAuth('authRequired.replyToThisComment')) {
       return;
     }
     this.replyToId.set(commentId);
@@ -331,7 +334,7 @@ export class Comments implements OnInit, OnChanges {
 
   submitReply(parentId: string) {
     // Double-check auth before submitting
-    if (!this.authGuard.requireAuth('reply to this comment')) {
+    if (!this.authGuard.requireAuth('authRequired.replyToThisComment')) {
       return;
     }
 
@@ -343,7 +346,7 @@ export class Comments implements OnInit, OnChanges {
           const c = res.comment;
           const newReply: Comment = {
             id: String(c.id),
-            author: c.authorDisplayName || c.authorUsername || 'Anonymous',
+            author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
             authorUsername: c.authorUsername,
             content: c.content,
             createdAt: new Date(c.createdAt || Date.now()),
@@ -366,7 +369,7 @@ export class Comments implements OnInit, OnChanges {
 
   onVoteComment(commentId: string) {
     // Check auth before voting
-    if (!this.authGuard.requireAuth('vote on comments')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnComments')) {
       return;
     }
 
