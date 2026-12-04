@@ -107,9 +107,50 @@
   }
 }
 
+.nav-mobile-actions {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  /* Keep the share button; the rest of the actions live in the menu */
-  .header-cta > :not(app-share-button) {
+  .header-inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .header-cta {
+    justify-content: flex-end;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  /* Keep share, sign in and the user name; the rest lives in the menu */
+  .header-cta > :not(app-share-button):not(.signin-btn):not(.user-greeting) {
     display: none;
+  }
+
+  .header-cta .btn.ghost.signin-btn {
+    font-size: 14px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .user-greeting {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+
+  :host(.nav-open) .main-nav {
+    flex-direction: column;
+  }
+
+  .nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
   }
 }
