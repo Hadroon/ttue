@@ -1,8 +1,10 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthGuardService } from '../../shared/services/auth-guard.service';
 import { AuthService } from '../../shared/services/auth.service';
 import { ActionsStore, BillAmendment, BillDraft, Representative } from './actions.store';
 
+import { TranslocoService, TranslocoDirective } from '@jsverse/transloco';
 interface DiffPart { kind: 'same' | 'added' | 'removed'; text: string; }
 
 /** Word-level diff via longest common subsequence. Fine for clause-sized text. */
@@ -40,30 +42,32 @@ function wordDiff(before: string, after: string): DiffPart[] {
     ins { background: color-mix(in srgb, #22c55e 25%, transparent); text-decoration: none; border-radius: 3px; padding: 0 2px; }
     del { background: color-mix(in srgb, #ef4444 25%, transparent); border-radius: 3px; padding: 0 2px; }
   `],
+  imports: [TranslocoDirective],
   template: `
+    <ng-container *transloco="let t">
     <section class="feature" aria-labelledby="pl-studio">
       <header>
-        <h4 id="pl-studio">Legislative studio</h4>
-        <p class="muted">Draft an ordinance or amendment in a standard template. Changes to existing text are compared word by word as you type.</p>
+        <h4 id="pl-studio">{{ t('actions.policy.studioTitle') }}</h4>
+        <p class="muted">{{ t('actions.policy.studioLead') }}</p>
       </header>
       <div class="btn-row">
-        <button class="abtn sm" type="button" (click)="openDraft.emit()">Start from this challenge's draft →</button>
+        <button class="abtn sm" type="button" (click)="openDraft.emit()">{{ t('actions.policy.startFromDraft') }}</button>
       </div>
       <div class="form-grid">
-        <label class="field wide">Policy title
+        <label class="field wide">{{ t('actions.policy.policyTitle') }}
           <input maxlength="200" [value]="bill().title" (change)="setField('title', $any($event.target).value)">
         </label>
-        <label class="field wide">Legislative intent
+        <label class="field wide">{{ t('actions.policy.intent') }}
           <textarea rows="3" maxlength="2000" [value]="bill().intent" (change)="setField('intent', $any($event.target).value)"></textarea>
         </label>
       </div>
 
-      <h5 style="margin:6px 0 0">Section amendments</h5>
+      <h5 style="margin:6px 0 0">{{ t('actions.policy.amendmentsTitle') }}</h5>
       @for (a of bill().amendments; track a.id) {
         <div class="item">
           <div class="item-head"><span class="item-title">{{ a.section }}</span>
-            <button class="abtn sm quiet" type="button" (click)="removeAmendment(a)">Remove</button></div>
-          <p class="diff" aria-label="Changes in this section">
+            <button class="abtn sm quiet" type="button" (click)="removeAmendment(a)">{{ t('actions.common.remove') }}</button></div>
+          <p class="diff" [attr.aria-label]="t('actions.policy.changesLabel')">
             @for (p of diff(a); track $index) {
               @switch (p.kind) {
                 @case ('added') { <ins>{{ p.text }}</ins>{{ ' ' }} }
@@ -75,86 +79,88 @@ function wordDiff(before: string, after: string): DiffPart[] {
         </div>
       }
       <form class="form-grid" (submit)="addAmendment($event)">
-        <label class="field wide">Section reference <input name="section" required maxlength="200" placeholder="e.g. Municipal Code §12.4(b)"></label>
-        <label class="field">Old text <textarea name="oldText" rows="3" maxlength="5000" placeholder="Leave empty for a new section"></textarea></label>
-        <label class="field">Proposed text <textarea name="newText" rows="3" required maxlength="5000"></textarea></label>
-        <div class="btn-row wide"><button class="abtn" type="submit">Add amendment</button></div>
+        <label class="field wide">{{ t('actions.policy.section') }} <input name="section" required maxlength="200" [placeholder]="t('actions.policy.sectionPlaceholder')"></label>
+        <label class="field">{{ t('actions.policy.oldText') }} <textarea name="oldText" rows="3" maxlength="5000" [placeholder]="t('actions.policy.oldTextPlaceholder')"></textarea></label>
+        <label class="field">{{ t('actions.policy.newText') }} <textarea name="newText" rows="3" required maxlength="5000"></textarea></label>
+        <div class="btn-row wide"><button class="abtn" type="submit">{{ t('actions.policy.addAmendment') }}</button></div>
       </form>
 
       <div class="form-grid">
-        <label class="field wide">Regulatory impact assessment
-          <textarea rows="3" maxlength="5000" [value]="bill().impact" (change)="setField('impact', $any($event.target).value)" placeholder="Who is affected, expected costs and benefits"></textarea>
+        <label class="field wide">{{ t('actions.policy.impact') }}
+          <textarea rows="3" maxlength="5000" [value]="bill().impact" (change)="setField('impact', $any($event.target).value)" [placeholder]="t('actions.policy.impactPlaceholder')"></textarea>
         </label>
-        <label class="field wide">Citation links (one per line)
+        <label class="field wide">{{ t('actions.policy.citations') }}
           <textarea rows="3" maxlength="5000" [value]="bill().citations" (change)="setField('citations', $any($event.target).value)"></textarea>
         </label>
       </div>
       <div class="btn-row">
-        <button class="abtn primary" type="button" (click)="copyBill()">{{ billCopied() ? 'Copied ✓' : 'Copy as Markdown' }}</button>
-        <button class="abtn quiet" type="button" (click)="clearBill()">Clear draft</button>
+        <button class="abtn primary" type="button" (click)="copyBill()">{{ billCopied() ? t('actions.common.copied') : t('actions.policy.copyMarkdown') }}</button>
+        <button class="abtn quiet" type="button" (click)="clearBill()">{{ t('actions.policy.clearDraft') }}</button>
       </div>
     </section>
 
     <section class="feature" aria-labelledby="pl-reps">
       <header>
-        <h4 id="pl-reps">Your representatives</h4>
-        <p class="muted">Automatic lookup from an address needs a geocoding service that isn't connected yet. Add the people you want to contact yourself; official contact pages are the best source.</p>
+        <h4 id="pl-reps">{{ t('actions.policy.repsTitle') }}</h4>
+        <p class="muted">{{ t('actions.policy.repsLead') }}</p>
       </header>
       @if (reps().length > 0) {
         <ul class="list">
           @for (r of reps(); track r.id) {
             <li class="item">
               <div class="item-head"><span class="item-title">{{ r.name }}</span><span class="tag">{{ r.office }}</span></div>
-              <span class="muted">{{ r.email || 'no email' }} · {{ r.phone || 'no phone' }}</span>
-              <div class="btn-row"><button class="abtn sm quiet" type="button" (click)="removeRep(r)">Remove</button></div>
+              <span class="muted">{{ r.email || t('actions.policy.noEmail') }} · {{ r.phone || t('actions.policy.noPhone') }}</span>
+              <div class="btn-row"><button class="abtn sm quiet" type="button" (click)="removeRep(r)">{{ t('actions.common.remove') }}</button></div>
             </li>
           }
         </ul>
       }
       <form class="form-grid" (submit)="addRep($event)">
-        <label class="field">Name <input name="name" required maxlength="200"></label>
-        <label class="field">Office <input name="office" required maxlength="200" placeholder="City council, parliament…"></label>
-        <label class="field">Email <input name="email" type="email" maxlength="200"></label>
-        <label class="field">Phone <input name="phone" type="tel" maxlength="50"></label>
-        <div class="btn-row wide"><button class="abtn" type="submit">Add representative</button></div>
+        <label class="field">{{ t('actions.policy.name') }} <input name="name" required maxlength="200"></label>
+        <label class="field">{{ t('actions.policy.office') }} <input name="office" required maxlength="200" [placeholder]="t('actions.policy.officePlaceholder')"></label>
+        <label class="field">{{ t('actions.policy.email') }} <input name="email" type="email" maxlength="200"></label>
+        <label class="field">{{ t('actions.policy.phone') }} <input name="phone" type="tel" maxlength="50"></label>
+        <div class="btn-row wide"><button class="abtn" type="submit">{{ t('actions.policy.addRep') }}</button></div>
       </form>
     </section>
 
     <section class="feature" aria-labelledby="pl-dispatch">
       <header>
-        <h4 id="pl-dispatch">Contact campaign</h4>
-        <p class="muted">Messages open in your own email app or phone, so nothing is sent through the platform and your contact details stay with you. Constituent postal codes can't be checked yet.</p>
+        <h4 id="pl-dispatch">{{ t('actions.policy.campaignTitle') }}</h4>
+        <p class="muted">{{ t('actions.policy.campaignLead') }}</p>
       </header>
       <div class="form-grid">
-        <label class="field">Representative
+        <label class="field">{{ t('actions.policy.representative') }}
           <select [value]="repId() ?? ''" (change)="repId.set($any($event.target).value ? +$any($event.target).value : null)">
-            <option value="">Choose…</option>
+            <option value="">{{ t('actions.common.choose') }}</option>
             @for (r of reps(); track r.id) { <option [value]="r.id">{{ r.name }} ({{ r.office }})</option> }
           </select>
         </label>
-        <label class="field">Your postal code
+        <label class="field">{{ t('actions.policy.postalCode') }}
           <input maxlength="20" [value]="postalCode()" (change)="setPostal($any($event.target).value)" autocomplete="postal-code">
         </label>
-        <label class="field wide">Message (editable)
+        <label class="field wide">{{ t('actions.policy.messageEditable') }}
           <textarea rows="8" [value]="message()" (input)="messageOverride.set($any($event.target).value)"></textarea>
         </label>
       </div>
       <div class="btn-row">
-        <a class="abtn primary" [href]="mailto()" (click)="log('email')">Open in email</a>
-        @if (selectedRep()?.phone; as phone) { <a class="abtn" [href]="'tel:' + phone" (click)="log('call')">Call</a> }
-        <button class="abtn" type="button" (click)="copyMessage()">{{ copied() ? 'Copied ✓' : 'Copy message' }}</button>
-        <button class="abtn" type="button" (click)="log('mail')">I posted a letter</button>
-        @if (messageOverride() !== null) { <button class="abtn quiet" type="button" (click)="messageOverride.set(null)">Reset text</button> }
+        <a class="abtn primary" [href]="mailto()" (click)="log('email')">{{ t('actions.common.openInEmail') }}</a>
+        @if (selectedRep()?.phone; as phone) { <a class="abtn" [href]="'tel:' + phone" (click)="log('call')">{{ t('actions.policy.call') }}</a> }
+        <button class="abtn" type="button" (click)="copyMessage()">{{ copied() ? t('actions.common.copied') : t('actions.policy.copyMessage') }}</button>
+        <button class="abtn" type="button" (click)="log('mail')">{{ t('actions.policy.postedLetter') }}</button>
+        @if (messageOverride() !== null) { <button class="abtn quiet" type="button" (click)="messageOverride.set(null)">{{ t('actions.common.resetText') }}</button> }
       </div>
-      <div class="stats" aria-label="Your outreach">
-        <div class="stat-box"><strong>{{ outreach().email }}</strong><span>emails you started</span></div>
-        <div class="stat-box"><strong>{{ outreach().call }}</strong><span>calls you started</span></div>
-        <div class="stat-box"><strong>{{ outreach().mail }}</strong><span>letters you posted</span></div>
+      <div class="stats" [attr.aria-label]="t('actions.policy.yourOutreach')">
+        <div class="stat-box"><strong>{{ outreach().email }}</strong><span>{{ t('actions.policy.emailsStarted') }}</span></div>
+        <div class="stat-box"><strong>{{ outreach().call }}</strong><span>{{ t('actions.policy.callsStarted') }}</span></div>
+        <div class="stat-box"><strong>{{ outreach().mail }}</strong><span>{{ t('actions.policy.lettersPosted') }}</span></div>
       </div>
     </section>
+    </ng-container>
   `
 })
 export class PolicyLobbying {
+  private readonly transloco = inject(TranslocoService);
   readonly challengeTitle = input('');
   readonly openDraft = output<void>();
 
@@ -173,13 +179,15 @@ export class PolicyLobbying {
   readonly billCopied = signal(false);
 
   readonly selectedRep = computed(() => this.reps().find(r => r.id === this.repId()) ?? null);
+  /** The message text follows the interface language */
+  private readonly lang = toSignal(this.transloco.langChanges$, { initialValue: this.transloco.getActiveLang() });
   readonly message = computed(() => this.messageOverride() ?? this.defaultMessage());
 
   diff(a: BillAmendment): DiffPart[] { return wordDiff(a.oldText, a.newText); }
 
   /** The draft is one personal entry; every change saves the whole draft */
   private async saveBill(next: BillDraft): Promise<boolean> {
-    if (!this.guard.requireAuth('save your policy draft')) return false;
+    if (!this.guard.requireAuth('authRequired.saveYourPolicyDraft')) return false;
     return (await this.store.create('bill_draft', {
       title: next.title, intent: next.intent, impact: next.impact, citations: next.citations,
       amendments: next.amendments.map(({ section, oldText, newText }) => ({ section, oldText, newText }))
@@ -214,10 +222,11 @@ export class PolicyLobbying {
 
   private billMarkdown(): string {
     const b = this.bill();
+    const tr = (key: string) => this.transloco.translate(`actions.policy.markdown.${key}`);
     const amendments = b.amendments.map(a =>
-      `### ${a.section}\n\n${a.oldText ? `**Current text:** ${a.oldText}\n\n` : ''}**Proposed text:** ${a.newText}`).join('\n\n');
-    return [`# ${b.title || 'Untitled policy'}`, `## Intent\n\n${b.intent}`, `## Amendments\n\n${amendments}`,
-      `## Impact assessment\n\n${b.impact}`, `## Citations\n\n${b.citations}`].join('\n\n');
+      `### ${a.section}\n\n${a.oldText ? `**${tr('currentText')}:** ${a.oldText}\n\n` : ''}**${tr('proposedText')}:** ${a.newText}`).join('\n\n');
+    return [`# ${b.title || tr('untitled')}`, `## ${tr('intent')}\n\n${b.intent}`, `## ${tr('amendments')}\n\n${amendments}`,
+      `## ${tr('impact')}\n\n${b.impact}`, `## ${tr('citations')}\n\n${b.citations}`].join('\n\n');
   }
 
   async copyBill(): Promise<void> {
@@ -232,7 +241,7 @@ export class PolicyLobbying {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const data = new FormData(form);
-    if (!this.guard.requireAuth('save a representative')) return;
+    if (!this.guard.requireAuth('authRequired.saveARepresentative')) return;
     const ok = await this.store.create('representative', {
       name: String(data.get('name')).trim(),
       office: String(data.get('office')).trim(),
@@ -247,20 +256,27 @@ export class PolicyLobbying {
   }
 
   async setPostal(value: string): Promise<void> {
-    if (!this.guard.requireAuth('save your postal code')) return;
+    if (!this.guard.requireAuth('authRequired.saveYourPostalCode')) return;
     await this.store.create('outreach', { ...this.outreach(), postalCode: value.trim() });
   }
 
   private defaultMessage(): string {
+    const lang = this.lang();
+    const tr = (key: string, params = {}) => this.transloco.translate(`actions.policy.message.${key}`, params, lang);
     const rep = this.selectedRep();
-    const topic = this.challengeTitle() || 'a matter of public concern';
-    const name = this.auth.currentUser()?.displayName ?? '';
     const postal = this.postalCode();
-    return `Dear ${rep ? rep.name : 'Representative'},\n\nI am a constituent${postal ? ` (postal code ${postal})` : ''} writing about: ${topic}.\n\nI ask you to support concrete action on this issue and to tell me where you stand.\n\nThank you,\n${name}`.trimEnd();
+    return tr('body', {
+      name: rep ? rep.name : tr('representativeFallback'),
+      postal: postal ? tr('postalPart', { postal }) : '',
+      topic: this.challengeTitle() || tr('topicFallback'),
+      sender: this.auth.currentUser()?.displayName ?? ''
+    }).trimEnd();
   }
 
   mailto(): string {
-    const subject = encodeURIComponent(`Constituent message: ${this.challengeTitle() || 'public concern'}`);
+    const subject = encodeURIComponent(this.transloco.translate('actions.policy.message.subject', {
+      topic: this.challengeTitle() || this.transloco.translate('actions.policy.message.subjectFallback')
+    }));
     const to = this.selectedRep()?.email ?? '';
     return `mailto:${encodeURIComponent(to)}?subject=${subject}&body=${encodeURIComponent(this.message())}`;
   }
@@ -274,7 +290,7 @@ export class PolicyLobbying {
   }
 
   async log(kind: 'email' | 'call' | 'mail'): Promise<void> {
-    if (!this.guard.requireAuth('log your outreach')) return;
+    if (!this.guard.requireAuth('authRequired.logYourOutreach')) return;
     const current = this.outreach();
     await this.store.create('outreach', { ...current, [kind]: current[kind] + 1 });
   }

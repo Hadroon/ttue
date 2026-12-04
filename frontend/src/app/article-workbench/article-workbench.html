@@ -1,3 +1,4 @@
+<ng-container *transloco="let t; currentLang as lang">
 <app-header></app-header>
 
 <main class="workbench" id="main" role="main">
@@ -7,48 +8,71 @@
     @if (challenge()) {
       <header class="challenge-header">
         <div class="share-row">
-          <span class="category-badge">{{ challenge()!.type === 'proposal' ? 'Proposal' : 'Challenge' }} • {{ challenge()!.category }}</span>
-          <app-share-button
-            [title]="challenge()!.title"
-            [text]="challenge()!.description"
-            path="/article-workbench"
-            [queryParams]="{ challengeId: challengeId(), section: 'challenge' }"
-            label="Share"
-            ariaLabel="Share this challenge">
-          </app-share-button>
+          <span class="category-badge">{{ challenge()!.type === 'proposal' ? t('challengeCard.proposal') : t('challengeCard.challenge') }}</span>
+          <div class="header-actions">
+            <button
+              type="button"
+              class="follow-button"
+              [class.is-following]="following()"
+              [attr.aria-pressed]="following()"
+              [attr.aria-label]="t(followerCount() === 1 ? 'workbench.followAriaOne' : 'workbench.followAriaOther', { count: followerCount() })"
+              [disabled]="followBusy()"
+              [title]="following() ? t('workbench.unfollowTitle') : t('workbench.followTitle')"
+              (click)="toggleFollow()">
+              <span>{{ following() ? t('profile.followingBtn') : t('profile.follow') }}</span>
+              <span class="follow-count">{{ followerCount() }}</span>
+            </button>
+            <app-share-button
+              [title]="challenge()!.title"
+              [text]="challenge()!.description"
+              [path]="sharePath()"
+              [queryParams]="{ section: 'challenge' }"
+              [label]="t('share.share')"
+              [ariaLabel]="t('challengeCard.share')">
+            </app-share-button>
+          </div>
         </div>
-        <h1 class="document-title">{{ challenge()!.title }}</h1>
+        @if (followError()) {
+          <p class="follow-error" role="alert">{{ followError() }}</p>
+        }
+        <h1 class="document-title" [attr.lang]="challenge()!.language || 'en'">{{ challenge()!.title }}</h1>
+        <div class="challenge-tags" [attr.aria-label]="t('workbench.details')">
+          @for (chip of detailChips(); track chip.label) {
+            <button type="button" class="tag" [attr.title]="t('workbench.showChallenges', { label: chip.label })" (click)="openFilter(chip.query)">{{ chip.label }}</button>
+          }
+          @if (challenge()!.place) { <span class="challenge-place">{{ challenge()!.place }}</span> }
+        </div>
       </header>
     }
     <div class="page-nav">
     <nav mat-tab-nav-bar
          class="page-nav-tabs"
          [tabPanel]="pageNavPanel"
-         aria-label="In-page navigation">
+         [attr.aria-label]="t('workbench.inPageNav')">
       <a mat-tab-link
          [active]="activeSection() === 'challenge'"
-         (click)="scrollToSection('challenge')">Challenge
-        @if (commentsTotal() > 0) {<span class="tab-count" [attr.aria-label]="commentsTotal() + ' comments'">{{ commentsTotal() }}</span>}
+         (click)="scrollToSection('challenge')">{{ t('challengeCard.challenge') }}
+        @if (commentsTotal() > 0) {<span class="tab-count" [attr.aria-label]="t(commentsTotal() === 1 ? 'comments.countOne' : 'comments.countOther', { count: commentsTotal() })">{{ commentsTotal() }}</span>}
       </a>
       <a mat-tab-link
          [active]="activeSection() === 'draft'"
-         (click)="scrollToSection('draft')">Draft bill
+         (click)="scrollToSection('draft')">{{ t('workbench.draftBill') }}
         @if (revisions().length > 0) {<span class="tab-count">v{{ revisions().length }}</span>}
-        @if (pendingProposals().length > 0) {<span class="tab-count" [attr.aria-label]="pendingProposals().length + ' pending proposals'">{{ pendingProposals().length }}</span>}
+        @if (pendingProposals().length > 0) {<span class="tab-count" [attr.aria-label]="t(pendingProposals().length === 1 ? 'workbench.pendingOne' : 'workbench.pendingOther', { count: pendingProposals().length })">{{ pendingProposals().length }}</span>}
       </a>
       <a mat-tab-link
          [active]="activeSection() === 'ideas'"
-         (click)="scrollToSection('ideas')">Ideas
+         (click)="scrollToSection('ideas')">{{ t('profile.statIdeas') }}
         @if (ideas().length > 0) {<span class="tab-count">{{ ideas().length }}</span>}
       </a>
       <a mat-tab-link
          [active]="activeSection() === 'links'"
-         (click)="scrollToSection('links')">Links
+         (click)="scrollToSection('links')">{{ t('workbench.links') }}
         @if (links().length > 0) {<span class="tab-count">{{ links().length }}</span>}
       </a>
       <a mat-tab-link
          [active]="activeSection() === 'actions'"
-         (click)="scrollToSection('actions')">Actions</a>
+         (click)="scrollToSection('actions')">{{ t('workbench.actions') }}</a>
     </nav>
     </div>
   <mat-tab-nav-panel #pageNavPanel></mat-tab-nav-panel>
@@ -58,15 +82,15 @@
         @if (challenge()) {
           <div class="document-body rich-text" [innerHTML]="challenge()!.description"></div>
         } @else if (loadingChallenge()) {
-          <p class="document-body">Loading challenge...</p>
+          <p class="document-body">{{ t('workbench.loadingChallenge') }}</p>
         } @else if (challengeError()) {
           <p class="document-body" style="color: var(--color-error, red);">{{ challengeError() }}</p>
         } @else {
-          <h1 class="document-title">Compose long-form proposals with precision.</h1>
-          <p class="document-body">Use the workbench to craft evidence-rich drafts, compare revisions, and prepare your article for expert review before it reaches the community feed.</p>
+          <h1 class="document-title">{{ t('workbench.emptyTitle') }}</h1>
+          <p class="document-body">{{ t('workbench.emptyText') }}</p>
         }
 
-        <div class="editor-controls">
+        <!-- <div class="editor-controls">
           <div class="action-buttons">
             <button type="button" class="btn primary" (click)="publishDraft()" [disabled]="savingDraft()">
               {{ savingDraft() ? 'Publishing...' : 'Publish current draft' }}
@@ -83,18 +107,19 @@
             <li class="stat-item"><span aria-hidden="true">✂️</span> {{ diffStats().removed }} words trimmed</li>
             <li class="stat-item"><span aria-hidden="true">🕒</span> {{ revisions().length }} tracked revisions</li>
           </ul>
-        </div>
+        </div> -->
       </article>
 
       @if (challengeId() != null) {
         <div class="card-body comments-container" id="comments">
           @if (commentsLoading()) {
-            <p class="muted-note" style="text-align:center; padding: 2rem 0;">Loading comments...</p>
+            <p class="muted-note" style="text-align:center; padding: 2rem 0;">{{ t('comments.loading') }}</p>
           } @else {
             <app-comments
               [entityId]="challengeId()!"
               entityType="challenge"
               [shareChallengeId]="challengeId() ?? undefined"
+              [shareChallengeTitle]="challenge()?.title"
               [allComments]="challengeComments()"
               [parentIsMarked]="!!challenge()?.isMarked"
               [serverPaging]="true"
@@ -113,66 +138,66 @@
   @if (activeSection() === 'draft') {
   <div class="card-body compose-board" id="draft">
       @if (activeSection() === 'draft') {
-      <article class="editor-panel" id="editor" aria-label="Editor panel">
+      <article class="editor-panel" id="editor" [attr.aria-label]="t('workbench.editorPanel')">
         <header class="panel-head">
           <div>
-            <h2>Draft workspace</h2>
-            <p>Format content, cite evidence, and refine your narrative for publication.</p>
+            <h2>{{ t('workbench.draftWorkspace') }}</h2>
+            <p>{{ t('workbench.draftWorkspaceText') }}</p>
             @if (backendDraft()) {
               <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">
-                Created by {{ backendDraft()!.creatorUsername }} • Last updated {{ backendDraft()!.updatedAt | date:'short' }}
+                {{ t('workbench.draftMeta', { creator: backendDraft()!.creatorUsername, date: (backendDraft()!.updatedAt | date:'short' : undefined : lang) }) }}
               </p>
             }
           </div>
           <div class="panel-actions">
             <app-share-button
-              [title]="'Draft bill: ' + (challenge()?.title ?? '')"
+              [title]="t('workbench.draftShareTitle', { title: challenge()?.title ?? '' })"
               [text]="backendDraft()?.content ?? challenge()?.description ?? ''"
-              path="/article-workbench"
-              [queryParams]="{ challengeId: challengeId(), section: 'draft' }"
-              label="Share"
-              ariaLabel="Share this draft bill">
+              [path]="sharePath()"
+              [queryParams]="{ section: 'draft' }"
+              [label]="t('share.share')"
+              [ariaLabel]="t('workbench.shareDraft')">
             </app-share-button>
             <button type="button" class="btn" [class.primary]="!isEditing()" (click)="toggleEditMode()" [disabled]="loadingDraft()">
-              {{ isEditing() ? 'Done Editing' : 'Edit' }}
+              {{ isEditing() ? t('workbench.doneEditing') : t('workbench.edit') }}
             </button>
             @if (isEditing()) {
             <button type="button" class="link-btn" (click)="formatBlock('H2')">H2</button>
-            <button type="button" class="link-btn" (click)="formatBlock('P')">Paragraph</button>
-            <button type="button" class="link-btn" (click)="formatBlock('BLOCKQUOTE')">Quote</button>
+            <button type="button" class="link-btn" (click)="formatBlock('P')">{{ t('workbench.paragraph') }}</button>
+            <button type="button" class="link-btn" (click)="formatBlock('BLOCKQUOTE')">{{ t('workbench.quote') }}</button>
             }
           </div>
         </header>
 
         @if (loadingDraft()) {
         <div style="padding: 3rem; text-align: center; color: #6b7280;">
-          <p>Loading draft...</p>
+          <p>{{ t('workbench.loadingDraft') }}</p>
         </div>
         } @else if (noDraft() && !isEditing()) {
         <div style="padding: 3rem; text-align: center; color: #6b7280;">
-          <p style="font-size: 1.125rem; margin-bottom: 0.75rem;">No draft has been created for this challenge yet.</p>
-          <p>Click <strong>Edit</strong> to start writing the first draft, or <strong>Save snapshot</strong> to persist your work.</p>
+          <p style="font-size: 1.125rem; margin-bottom: 0.75rem;">{{ t('workbench.noDraft') }}</p>
+          <p [innerHTML]="t('workbench.noDraftHintHtml')"></p>
         </div>
         } @else if (isEditing()) {
-        <div class="editor-toolbar" role="toolbar" aria-label="Formatting controls">
+        <div class="editor-toolbar" role="toolbar" [attr.aria-label]="t('workbench.formattingControls')">
           @for (action of formattingActions; track action.command) {
           <button type="button"
                   class="tool-btn"
-                  [attr.aria-label]="action.label"
+                  [attr.aria-label]="t(action.label)"
                   (click)="applyFormatting(action.command)">{{ action.icon }}</button>
           }
           <div class="toolbar-divider" aria-hidden="true"></div>
-          <button type="button" class="tool-btn" aria-label="Insert link" (click)="insertLink()">Link</button>
-          <button type="button" class="tool-btn" aria-label="Clear formatting" (click)="clearFormatting()">Clear</button>
+          <button type="button" class="tool-btn" [attr.aria-label]="t('editor.insertLink')" (click)="insertLink()">{{ t('editor.link') }}</button>
+          <button type="button" class="tool-btn" [attr.aria-label]="t('editor.clearFormatting')" (click)="clearFormatting()">{{ t('workbench.clear') }}</button>
         </div>
 
-        <div class="editor-surface" #editorArea contenteditable="true" spellcheck="true" (input)="onEditorInput()" aria-label="Article editor" data-placeholder="Start drafting your article...">
+        <div class="editor-surface" #editorArea contenteditable="true" spellcheck="true" (input)="onEditorInput()" [attr.aria-label]="t('workbench.articleEditor')" [attr.data-placeholder]="t('workbench.editorPlaceholder')">
         </div>
         } @else {
-        <div class="editor-view" #draftView [class.collapsed]="!draftExpanded()" [innerHTML]="draftHtml()" aria-label="Article preview"></div>
+        <div class="editor-view" #draftView [class.collapsed]="!draftExpanded()" [innerHTML]="draftHtml()" [attr.aria-label]="t('workbench.articlePreview')"></div>
         @if (draftOverflows()) {
           <button type="button" class="link-btn draft-toggle" [attr.aria-expanded]="draftExpanded()" (click)="draftExpanded.set(!draftExpanded())">
-            {{ draftExpanded() ? 'Show less' : 'Show more' }}
+            {{ draftExpanded() ? t('common.showLess') : t('common.showMore') }}
           </button>
         }
         }
@@ -181,15 +206,15 @@
         <footer class="panel-footer">
           <div class="footer-actions">
             <button type="button" class="btn primary" (click)="saveSnapshot()" [disabled]="savingDraft()">
-              {{ savingDraft() ? 'Saving...' : (backendDraft() && !isDraftCreator() ? 'Submit as proposal' : 'Save changes') }}
+              {{ savingDraft() ? t('common.saving') : (backendDraft() && !isDraftCreator() ? t('workbench.submitProposal') : t('workbench.saveChanges')) }}
             </button>
-            <button type="button" class="btn secondary" (click)="revertToSnapshot()">Revert to snapshot</button>
-            <button type="button" class="btn ghost" (click)="resetDraft()">Reset to template</button>
+            <button type="button" class="btn secondary" (click)="revertToSnapshot()">{{ t('workbench.revert') }}</button>
+            <button type="button" class="btn ghost" (click)="resetDraft()">{{ t('workbench.resetTemplate') }}</button>
           </div>
           @if (draftError()) {
             <p style="color: var(--color-error, red);">{{ draftError() }}</p>
           }
-          <small class="muted-note">Snapshots capture the exact markup for legal auditing and change logs.</small>
+          <small class="muted-note">{{ t('workbench.snapshotNote') }}</small>
         </footer>
         }
       </article>
@@ -199,17 +224,17 @@
 
   <!-- rendered in the aside while on the Draft tab -->
   <ng-template #diffPanel>
-      <article class="diff-panel" id="diff" aria-label="Diff panel">
+      <article class="diff-panel" id="diff" [attr.aria-label]="t('workbench.diffPanel')">
         @if (isEditing()) {
 
         <header class="panel-head">
           <div>
-            <h2>Live diff</h2>
-            <p>Inspect how the draft diverges from the last saved snapshot.</p>
+            <h2>{{ t('workbench.liveDiff') }}</h2>
+            <p>{{ t('workbench.liveDiffText') }}</p>
           </div>
           @if (pendingProposals().length > 0) {
             <div class="proposal-badge">
-              {{ pendingProposals().length }} pending proposal{{ pendingProposals().length > 1 ? 's' : '' }}
+              {{ t(pendingProposals().length === 1 ? 'workbench.pendingOne' : 'workbench.pendingOther', { count: pendingProposals().length }) }}
             </div>
           }
         </header>
@@ -220,17 +245,17 @@
         <section class="diff-body proposal-diff-view">
           <div class="proposal-header">
             <div class="proposal-info">
-              <h3>Proposal by {{ selectedProposal()!.proposerUsername }}</h3>
-              <span class="proposal-date">{{ selectedProposal()!.createdAt | date:'medium' }}</span>
+              <h3>{{ t('workbench.proposalBy', { name: selectedProposal()!.proposerUsername }) }}</h3>
+              <span class="proposal-date">{{ selectedProposal()!.createdAt | date:'medium' : undefined : lang }}</span>
             </div>
-            <button type="button" class="btn secondary sm" (click)="clearProposalView()">Back to diff</button>
+            <button type="button" class="btn secondary sm" (click)="clearProposalView()">{{ t('workbench.backToDiff') }}</button>
           </div>
           <div class="diff-legend">
-            <span class="legend-item added">Additions</span>
-            <span class="legend-item removed">Removals</span>
-            <span class="legend-item unchanged">Unchanged</span>
+            <span class="legend-item added">{{ t('workbench.additions') }}</span>
+            <span class="legend-item removed">{{ t('workbench.removals') }}</span>
+            <span class="legend-item unchanged">{{ t('workbench.unchanged') }}</span>
             <span class="proposal-diff-stats">
-              +{{ proposalDiffStats().added }} / -{{ proposalDiffStats().removed }} words
+              {{ t('workbench.diffWords', { added: proposalDiffStats().added, removed: proposalDiffStats().removed }) }}
             </span>
           </div>
           <div class="diff-content" aria-live="polite">
@@ -238,11 +263,11 @@
               <div class="proposal-edit-area"
                    contenteditable="true"
                    spellcheck="true"
-                   aria-label="Edit proposal before accepting"
+                   [attr.aria-label]="t('workbench.editProposalAria')"
                    [innerHTML]="proposalEditSeed()"
                    (input)="onProposalEditInput($event)"></div>
             } @else if (proposalDiffSegments().length === 0) {
-              <p class="muted-note">No differences between proposal and current draft.</p>
+              <p class="muted-note">{{ t('workbench.noProposalDiff') }}</p>
             } @else {
               @for (segment of proposalDiffSegments(); track $index) {
                 <span class="diff-piece"
@@ -255,10 +280,10 @@
           @if (isDraftCreator()) {
           <div class="proposal-actions">
             <button type="button" class="btn secondary" (click)="toggleProposalEdit()">
-              {{ editingProposal() ? 'Preview diff' : 'Edit before accept' }}
+              {{ editingProposal() ? t('workbench.previewDiff') : t('workbench.editBeforeAccept') }}
             </button>
-            <button type="button" class="btn primary" (click)="resolveProposal('accept')">Accept & merge</button>
-            <button type="button" class="btn ghost" (click)="resolveProposal('reject')">Reject</button>
+            <button type="button" class="btn primary" (click)="resolveProposal('accept')">{{ t('demo.acceptMerge') }}</button>
+            <button type="button" class="btn ghost" (click)="resolveProposal('reject')">{{ t('demo.reject') }}</button>
           </div>
           }
         </section>
@@ -267,13 +292,13 @@
         <!-- Normal diff view -->
         <section class="diff-body">
           <div class="diff-legend">
-            <span class="legend-item added">Additions</span>
-            <span class="legend-item removed">Removals</span>
-            <span class="legend-item unchanged">Unchanged</span>
+            <span class="legend-item added">{{ t('workbench.additions') }}</span>
+            <span class="legend-item removed">{{ t('workbench.removals') }}</span>
+            <span class="legend-item unchanged">{{ t('workbench.unchanged') }}</span>
           </div>
           <div class="diff-content" aria-live="polite">
             @if(diffSegments().length === 0) {
-              <p class="muted-note">No differences detected. Make edits in the draft to see changes.</p>
+              <p class="muted-note">{{ t('workbench.noDiff') }}</p>
             }
             @else {
               @for (segment of diffSegments(); track $index) {
@@ -290,43 +315,43 @@
         <footer class="panel-footer">
           <!-- Proposals section -->
           @if (proposals().length > 0) {
-          <h3 class="snapshot-title">Proposals</h3>
+          <h3 class="snapshot-title">{{ t('workbench.proposals') }}</h3>
           <ul class="snapshot-list proposal-list">
             @for (proposal of visibleProposals(); track proposal.id) {
             <li class="proposal-item" [class.pending]="proposal.status === 'pending'" [class.accepted]="proposal.status === 'accepted'" [class.rejected]="proposal.status === 'rejected'">
               <div class="snapshot-label">
                 {{ proposal.proposerUsername }}
-                <span class="proposal-status-badge" [class]="proposal.status">{{ proposal.status }}</span>
+                <span class="proposal-status-badge" [class]="proposal.status">{{ t('workbench.status.' + proposal.status) }}</span>
               </div>
               <div class="snapshot-summary">{{ makeSummary(stripHtml(proposal.content)) }}</div>
-              <div class="snapshot-date">{{ proposal.createdAt | date:'medium' }}</div>
+              <div class="snapshot-date">{{ proposal.createdAt | date:'medium' : undefined : lang }}</div>
               @if (proposal.status === 'pending') {
-                <button type="button" class="link-btn" (click)="selectProposal(proposal)">View diff</button>
+                <button type="button" class="link-btn" (click)="selectProposal(proposal)">{{ t('workbench.viewDiff') }}</button>
               }
             </li>
             }
           </ul>
           @if (proposals().length > listPreviewLimit) {
             <button type="button" class="link-btn" [attr.aria-expanded]="showAllProposals()" (click)="showAllProposals.set(!showAllProposals())">
-              {{ showAllProposals() ? 'Show less' : 'Show all ' + proposals().length }}
+              {{ showAllProposals() ? t('common.showLess') : t('common.showAll', { count: proposals().length }) }}
             </button>
           }
           }
 
           @if (revisions().length > 0) {
-          <h3 class="snapshot-title">Snapshots</h3>
+          <h3 class="snapshot-title">{{ t('workbench.snapshots') }}</h3>
           <ul class="snapshot-list">
             @for (revision of visibleRevisions(); track revision.id) {
             <li>
-              <div class="snapshot-label">{{ revision.label }}</div>
+              <div class="snapshot-label">{{ t('workbench.revisionBy', { number: revision.number, editor: revision.editor }) }}</div>
               <div class="snapshot-summary">{{ revision.summary }}</div>
-              <div class="snapshot-date">{{ revision.createdAtLabel }}</div>
+              <div class="snapshot-date">{{ revision.createdAt | date:'medium' : undefined : lang }}</div>
             </li>
             }
           </ul>
           @if (revisions().length > listPreviewLimit) {
             <button type="button" class="link-btn" [attr.aria-expanded]="showAllSnapshots()" (click)="showAllSnapshots.set(!showAllSnapshots())">
-              {{ showAllSnapshots() ? 'Show less' : 'Show all ' + revisions().length }}
+              {{ showAllSnapshots() ? t('common.showLess') : t('common.showAll', { count: revisions().length }) }}
             </button>
           }
                         }
@@ -340,22 +365,24 @@
         <div class="ideas-head-text">
           <span class="head-icon" aria-hidden="true">💡</span>
           <div>
-            <h2>Ideas</h2>
-            <p class="section-subtitle">Community-submitted ideas for this challenge, ranked by votes.</p>
+            <h2>{{ t('profile.statIdeas') }}</h2>
+            <p class="section-subtitle">{{ t('workbench.ideasSubtitle') }}</p>
           </div>
         </div>
-        <button type="button" class="btn primary" (click)="navigateToAddIdea()">Add Idea</button>
+        <button type="button" class="btn primary" (click)="navigateToAddIdea()">{{ t('ideas.addIdea') }}</button>
       </header>
 
       @if (ideasLoading()) {
-        <p class="muted-note" style="text-align:center; padding: 2rem 0;">Loading ideas...</p>
+        <p class="muted-note" style="text-align:center; padding: 2rem 0;">{{ t('workbench.loadingIdeas') }}</p>
       } @else if (ideasError()) {
         <p style="color: var(--color-error, red); text-align:center; padding: 2rem 0;">{{ ideasError() }}</p>
       } @else {
         <app-challenge-ideas
           [challengeId]="challengeId() ?? ''"
+          [challengeTitle]="challenge()?.title"
           [allIdeas]="mappedIdeas()"
           [compact]="false"
+          [showStepBadge]="false"
           (voteIdea)="onVoteIdea($event)">
         </app-challenge-ideas>
       }
@@ -376,19 +403,19 @@
   </div>
 
       @if (activeSection() === 'draft') {
-      <aside class="sidebar-sticky draft-vote" aria-label="Community mood">
+      <aside class="sidebar-sticky draft-vote" [attr.aria-label]="t('workbench.communityMood')">
         <div class="voting-card">
-          <span class="voting-header">Community preview</span>
-          <h3 class="voting-title">Would you support this article?</h3>
-          <p class="voting-description">Vote to signal readiness for public deliberation. You can change your mind anytime before publication.</p>
+          <span class="voting-header">{{ t('workbench.communityPreview') }}</span>
+          <h3 class="voting-title">{{ t('workbench.wouldSupport') }}</h3>
+          <p class="voting-description">{{ t('workbench.voteDescription') }}</p>
           <div class="tally-grid">
             <div class="tally-box">
               <div class="tally-value">{{ supportVotes() }}</div>
-              <div class="tally-label">Support</div>
+              <div class="tally-label">{{ t('demo.support') }}</div>
             </div>
             <div class="tally-box">
               <div class="tally-value">{{ opposeVotes() }}</div>
-              <div class="tally-label">Oppose</div>
+              <div class="tally-label">{{ t('demo.oppose') }}</div>
             </div>
           </div>
           <div class="vote-actions">
@@ -396,14 +423,14 @@
                     class="vote-btn positive"
                     [class.active]="userVote() === 'support'"
                     [attr.aria-pressed]="userVote() === 'support'"
-                    (click)="castVote('support')">✓ Support</button>
+                    (click)="castVote('support')">✓ {{ t('demo.support') }}</button>
             <button type="button"
                     class="vote-btn negative"
                     [class.active]="userVote() === 'oppose'"
                     [attr.aria-pressed]="userVote() === 'oppose'"
-                    (click)="castVote('oppose')">✕ Oppose</button>
+                    (click)="castVote('oppose')">✕ {{ t('demo.oppose') }}</button>
           </div>
-          <p class="voting-footer">Voting tallies refresh in real time for collaborators with edit access.</p>
+          <p class="voting-footer">{{ t('workbench.voteFooter') }}</p>
           @if (voteError()) {
             <p class="voting-footer" style="color: var(--color-error, red);">{{ voteError() }}</p>
           }
@@ -412,11 +439,11 @@
       }
 
       @if (activeSection() === 'draft' && backendDraft(); as draft) {
-          <app-comments [entityId]="draft.id" entityType="draft" [autoLoad]="true" [shareChallengeId]="challengeId() ?? undefined" shareSection="draft"></app-comments>
+          <app-comments [entityId]="draft.id" entityType="draft" [autoLoad]="true" [shareChallengeId]="challengeId() ?? undefined" [shareChallengeTitle]="challenge()?.title" shareSection="draft"></app-comments>
       }
 
       @if (activeSection() === 'draft') {
-      <aside class="sidebar-sticky" aria-label="Draft diff">
+      <aside class="sidebar-sticky" [attr.aria-label]="t('workbench.draftDiff')">
         <div class="voting-card diff-card">
           <ng-container *ngTemplateOutlet="diffPanel"></ng-container>
         </div>
@@ -424,21 +451,7 @@
       }
   </div>
   </section>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div>
-        <a class="brand" routerLink="/">
-          <span class="brand-logo" aria-hidden="true">⚖️</span>
-          <span class="brand-text">Time to unite Earth</span>
-        </a>
-        <p class="fineprint">Collaborative drafting tools for accountable civic legislation.</p>
-      </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#guides">Guides</a>
-        <a href="#policies">Policies</a>
-        <a href="#support">Support</a>
-      </nav>
-    </div>
-  </footer>
 </main>
+
+<app-footer />
+</ng-container>

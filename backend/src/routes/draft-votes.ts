@@ -2,6 +2,7 @@ import { db } from "../db";
 import { challengeDrafts, challengeDraftVotes } from "../db/schema";
 import { eq, and, sql } from "drizzle-orm";
 import { authenticate, optionalAuth } from "../middleware/auth";
+import { limitWrite } from "../utils/rate-limit";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -56,6 +57,8 @@ export async function handleGetDraftVotes(req: Request, challengeId: number): Pr
 export async function handleVoteDraft(req: Request, challengeId: number): Promise<Response> {
   const auth = await authenticate(req);
   if (auth instanceof Response) return auth;
+  const limited = limitWrite(auth.user.userId, "vote");
+  if (limited) return limited;
 
   try {
     const body = await req.json().catch(() => null);

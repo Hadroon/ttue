@@ -1,10 +1,16 @@
-import { eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "../db";
-import { challenges, users } from "../db/schema";
+import { challengeDrafts, challenges, ideas, users } from "../db/schema";
+import { challengePath, parseChallengePath } from "./challenge-url";
+import { escapeHtml, toPlainText } from "./html-text";
+import { injectSnapshot, renderChallengeListSnapshot, renderChallengeSnapshot, renderHomeSnapshot } from "./page-snapshot";
 
-const SITE_NAME = "Earth Forum";
+const SITE_NAME = "Time to Unite Earth";
 const DEFAULT_DESCRIPTION = "Turn real-world problems into shared solutions: discuss challenges, propose ideas and draft bills together.";
 const MAX_DESCRIPTION = 200;
+const HOME_CHALLENGES = 20;
+const LIST_CHALLENGES = 50;
+const SNAPSHOT_IDEAS = 10;
 
 interface SocialMeta {
   title: string;
@@ -12,49 +18,110 @@ interface SocialMeta {
   type: "website" | "article" | "profile";
 }
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
-
-function toPlainText(html: string, maxLength = MAX_DESCRIPTION): string {
-  const text = html
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, name: string) => ENTITIES[name])
-    .replace(/\s+/g, " ")
-    .trim();
-  return text.length > maxLength ? text.slice(0, maxLength - 1).trimEnd() + "…" : text;
+interface PageInfo {
+  meta: SocialMeta;
+  canonicalPath: string;
+  snapshot: string | null;
 }
 
-function escapeAttr(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/"/g, "&quot;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+// "/c/<id>-<slug>", or the legacy "/article-workbench?challengeId=<id>" when it was not redirected
+function challengeIdOf(url: URL): number | null {
+  if (url.pathname === "/article-workbench") {
+    const id = Number(url.searchParams.get("challengeId"));
+    return Number.isInteger(id) && id > 0 ? id : null;
+  }
+  return parseChallengePath(url.pathname);
 }
 
-// Social crawlers do not run JavaScript, so the shared link must carry its preview in the HTML itself
-async function resolveMeta(url: URL): Promise<SocialMeta> {
-  const fallback: SocialMeta = { title: SITE_NAME, description: DEFAULT_DESCRIPTION, type: "website" };
+async function resolveChallengePage(url: URL, page: PageInfo): Promise<void> {
+  const id = challengeIdOf(url);
+  if (id === null) {
+    return;
+  }
+  page.canonicalPath = challengePath(id);
+
+  const [challenge] = await db
+    .select({
+      title: challenges.title,
+      description: challenges.description,
+      type: challenges.type,
+      tags: challenges.tags,
+      isMarked: challenges.isMarked,
+      countryCode: challenges.countryCode,
+      place: challenges.place,
+      language: challenges.language,
+      creatorUsername: users.username,
+    })
+    .from(challenges)
+    .leftJoin(users, eq(challenges.creatorId, users.id))
+    .where(eq(challenges.id, id))
+    .limit(1);
+  if (!challenge) {
+    return;
+  }
+
+  const isDraft = url.searchParams.get("section") === "draft";
+  page.canonicalPath = challengePath(id, challenge.title);
+  page.meta = {
+    title: `${isDraft ? "Draft bill: " : ""}${challenge.title} | ${SITE_NAME}`,
+    description: toPlainText(challenge.description, MAX_DESCRIPTION) || DEFAULT_DESCRIPTION,
+    type: "article",
+  };
+  if (challenge.isMarked) {
+    return;
+  }
+
+  const [topIdeas, [draft]] = await Promise.all([
+    db
+      .select({ title: ideas.title, content: ideas.content, authorUsername: users.username })
+      .from(ideas)
+      .leftJoin(users, eq(ideas.authorId, users.id))
+      .where(and(eq(ideas.challengeId, id), eq(ideas.isMarked, false)))
+      .orderBy(desc(ideas.score), desc(ideas.createdAt))
+      .limit(SNAPSHOT_IDEAS),
+    db
+      .select({ content: challengeDrafts.content })
+      .from(challengeDrafts)
+      .where(eq(challengeDrafts.challengeId, id))
+      .limit(1),
+  ]);
+  page.snapshot = renderChallengeSnapshot({ id, ...challenge }, topIdeas, draft?.content ?? null);
+}
+
+// Crawlers and social previews do not run JavaScript, so the page must carry its metadata and text in the HTML itself
+async function resolvePage(url: URL): Promise<PageInfo> {
+  const page: PageInfo = {
+    meta: { title: SITE_NAME, description: DEFAULT_DESCRIPTION, type: "website" },
+    canonicalPath: url.pathname,
+    snapshot: null,
+  };
 
   try {
-    if (url.pathname === "/article-workbench") {
-      const id = Number(url.searchParams.get("challengeId"));
-      if (!Number.isInteger(id) || id <= 0) {
-        return fallback;
-      }
-      const [challenge] = await db
-        .select({ title: challenges.title, description: challenges.description, category: challenges.category })
+    if (url.pathname === "/") {
+      const top = await db
+        .select({ id: challenges.id, title: challenges.title })
         .from(challenges)
-        .where(eq(challenges.id, id))
-        .limit(1);
-      if (!challenge) {
-        return fallback;
-      }
-      const isDraft = url.searchParams.get("section") === "draft";
-      return {
-        title: `${isDraft ? "Draft bill: " : ""}${challenge.title} | ${SITE_NAME}`,
-        description: toPlainText(challenge.description) || DEFAULT_DESCRIPTION,
-        type: "article",
-      };
+        .where(eq(challenges.isMarked, false))
+        .orderBy(desc(challenges.votes), desc(challenges.createdAt))
+        .limit(HOME_CHALLENGES);
+      page.snapshot = renderHomeSnapshot(SITE_NAME, DEFAULT_DESCRIPTION, top);
+      return page;
+    }
+
+    if (url.pathname === "/challenges") {
+      const list = await db
+        .select({ id: challenges.id, title: challenges.title, description: challenges.description })
+        .from(challenges)
+        .where(eq(challenges.isMarked, false))
+        .orderBy(desc(challenges.votes), desc(challenges.createdAt))
+        .limit(LIST_CHALLENGES);
+      page.snapshot = renderChallengeListSnapshot(list);
+      return page;
+    }
+
+    if (url.pathname === "/article-workbench" || url.pathname.startsWith("/c/")) {
+      await resolveChallengePage(url, page);
+      return page;
     }
 
     const profileMatch = url.pathname.match(/^\/profile\/([^/]+)$/);
@@ -64,23 +131,22 @@ async function resolveMeta(url: URL): Promise<SocialMeta> {
         .from(users)
         .where(eq(users.username, decodeURIComponent(profileMatch[1])))
         .limit(1);
-      if (!user) {
-        return fallback;
+      if (user) {
+        page.meta = {
+          title: `${user.displayName || user.username} on ${SITE_NAME}`,
+          description: toPlainText(user.bio ?? "", MAX_DESCRIPTION) || `Civic profile of @${user.username}.`,
+          type: "profile",
+        };
       }
-      return {
-        title: `${user.displayName || user.username} on ${SITE_NAME}`,
-        description: toPlainText(user.bio ?? "") || `Civic profile of @${user.username}.`,
-        type: "profile",
-      };
     }
   } catch (error) {
-    console.error("Could not resolve social metadata:", error);
+    console.error("Could not resolve page metadata:", error);
   }
 
-  return fallback;
+  return page;
 }
 
-function publicOrigin(req: Request, url: URL): string {
+export function publicOrigin(req: Request, url: URL): string {
   // DOMAIN is the app's public URL (also used for Stripe return URLs)
   const configured = process.env.DOMAIN?.trim().replace(/\/+$/, "");
   if (configured) {
@@ -95,9 +161,10 @@ function publicOrigin(req: Request, url: URL): string {
 }
 
 export async function injectSocialMeta(html: string, req: Request, url: URL): Promise<string> {
-  const meta = await resolveMeta(url);
+  const { meta, canonicalPath, snapshot } = await resolvePage(url);
   const origin = publicOrigin(req, url);
-  const canonical = `${origin}${url.pathname}${url.search}`;
+  const pageUrl = `${origin}${url.pathname}${url.search}`;
+  const image = `${origin}/og-image.png`;
 
   const tags = [
     ["description", meta.description],
@@ -105,18 +172,22 @@ export async function injectSocialMeta(html: string, req: Request, url: URL): Pr
     ["og:site_name", SITE_NAME],
     ["og:title", meta.title],
     ["og:description", meta.description],
-    ["og:url", canonical],
-    ["og:image", `${origin}/favicon.png`],
-    ["twitter:card", "summary"],
+    ["og:url", pageUrl],
+    ["og:image", image],
+    ["og:image:width", "1200"],
+    ["og:image:height", "630"],
+    ["twitter:card", "summary_large_image"],
     ["twitter:title", meta.title],
     ["twitter:description", meta.description],
-    ["twitter:image", `${origin}/favicon.png`],
+    ["twitter:image", image],
   ].map(([name, content]) => {
     const attr = name.startsWith("og:") ? "property" : "name";
-    return `  <meta ${attr}="${name}" content="${escapeAttr(content)}">`;
-  }).join("\n");
+    return `  <meta ${attr}="${name}" content="${escapeHtml(content)}">`;
+  });
+  tags.push(`  <link rel="canonical" href="${escapeHtml(origin + canonicalPath)}">`);
 
-  return html
-    .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeAttr(meta.title)}</title>`)
-    .replace(/<\/head>/i, () => `${tags}\n</head>`);
+  const withMeta = html
+    .replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(meta.title)}</title>`)
+    .replace(/<\/head>/i, () => `${tags.join("\n")}\n</head>`);
+  return snapshot ? injectSnapshot(withMeta, snapshot) : withMeta;
 }

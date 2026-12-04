@@ -3,6 +3,10 @@ import { DecimalPipe } from '@angular/common';
 import { AuthGuardService } from '../../shared/services/auth-guard.service';
 import { ActionsStore, MediaAsset, ShareResolution } from './actions.store';
 
+import { TranslocoDirective } from '@jsverse/transloco';
+/** Media types are stored in English; these map them to keys under actions.info.mediaTypes */
+const MEDIA_TYPE_KEYS: Record<string, string> = { 'Infographic': 'infographic', 'Logo': 'logo', 'Video': 'video', 'Press kit': 'pressKit' };
+
 function safeUrl(value: string): string | null {
   try {
     const url = new URL(value);
@@ -14,94 +18,97 @@ function safeUrl(value: string): string | null {
 
 @Component({
   selector: 'app-info-campaigns',
-  imports: [DecimalPipe],
+  imports: [TranslocoDirective, DecimalPipe],
   styleUrl: './actions-shared.css',
   template: `
+    <ng-container *transloco="let t; currentLang as lang">
     <section class="feature" aria-labelledby="ic-media">
       <header>
-        <h4 id="ic-media">Media and meme factory</h4>
-        <p class="muted">A shared library of open campaign material: infographics, logos, short videos and press kits. Add a link to where the file is hosted and state its license.</p>
+        <h4 id="ic-media">{{ t('actions.info.mediaTitle') }}</h4>
+        <p class="muted">{{ t('actions.info.mediaLead') }}</p>
       </header>
       @if (media().length === 0) {
-        <div class="empty">No material yet. Share the first asset below.</div>
+        <div class="empty">{{ t('actions.info.noMedia') }}</div>
       } @else {
         <ul class="list">
           @for (m of media(); track m.id) {
             <li class="item">
-              <div class="item-head"><span class="item-title">{{ m.title }}</span><span class="tag">{{ m.type }}</span></div>
-              <span class="muted">License: {{ m.license }}</span>
+              <div class="item-head"><span class="item-title">{{ m.title }}</span><span class="tag">{{ mediaTypeKeys[m.type] ? t('actions.info.mediaTypes.' + mediaTypeKeys[m.type]) : m.type }}</span></div>
+              <span class="muted">{{ t('actions.info.licenseLabel', { license: m.license }) }}</span>
               <div class="btn-row">
-                <a class="abtn sm primary" [href]="m.url" target="_blank" rel="noopener noreferrer">Open / download</a>
-                @if (canRemove(m.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeMedia(m)">Remove</button> }
+                <a class="abtn sm primary" [href]="m.url" target="_blank" rel="noopener noreferrer">{{ t('actions.info.openDownload') }}</a>
+                @if (canRemove(m.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeMedia(m)">{{ t('actions.common.remove') }}</button> }
               </div>
             </li>
           }
         </ul>
       }
       <form class="form-grid" (submit)="addMedia($event)">
-        <label class="field">Title <input name="title" required maxlength="200"></label>
-        <label class="field">Type
-          <select name="type"><option>Infographic</option><option>Logo</option><option>Video</option><option>Press kit</option></select>
+        <label class="field">{{ t('actions.info.title') }} <input name="title" required maxlength="200"></label>
+        <label class="field">{{ t('actions.info.type') }}
+          <select name="type">
+            @for (mt of mediaTypes; track mt) { <option [value]="mt">{{ t('actions.info.mediaTypes.' + mediaTypeKeys[mt]) }}</option> }
+          </select>
         </label>
-        <label class="field">Link <input name="url" type="url" required maxlength="500" placeholder="https://…"></label>
-        <label class="field">License <input name="license" required maxlength="100" value="CC BY 4.0"></label>
-        <div class="btn-row wide"><button class="abtn primary" type="submit">Share asset</button></div>
+        <label class="field">{{ t('actions.info.link') }} <input name="url" type="url" required maxlength="500" placeholder="https://…"></label>
+        <label class="field">{{ t('actions.info.license') }} <input name="license" required maxlength="100" value="CC BY 4.0"></label>
+        <div class="btn-row wide"><button class="abtn primary" type="submit">{{ t('actions.info.shareAsset') }}</button></div>
       </form>
     </section>
 
     <section class="feature" aria-labelledby="ic-shares">
       <header>
-        <h4 id="ic-shares">Shareholder meeting coordination</h4>
-        <p class="muted">Pool shares, even fractional ones, to reach the threshold a company requires for an agenda item. Share ownership can't be verified yet, so counts are self-reported. Check the company's own rules and the law in its jurisdiction before filing anything.</p>
+        <h4 id="ic-shares">{{ t('actions.info.sharesTitle') }}</h4>
+        <p class="muted">{{ t('actions.info.sharesLead') }}</p>
       </header>
       @if (resolutions().length === 0) {
-        <div class="empty">No resolutions yet.</div>
+        <div class="empty">{{ t('actions.info.noResolutions') }}</div>
       } @else {
         <ul class="list">
           @for (r of resolutions(); track r.id) {
             <li class="item">
               <div class="item-head"><span class="item-title">{{ r.ticker }}</span>
-                <span class="tag" [class.good]="pooled(r) >= r.threshold">{{ pooled(r) >= r.threshold ? 'Threshold reached' : 'Collecting' }}</span></div>
+                <span class="tag" [class.good]="pooled(r) >= r.threshold">{{ pooled(r) >= r.threshold ? t('actions.info.thresholdReached') : t('actions.info.collecting') }}</span></div>
               <span>{{ r.text }}</span>
               <div class="progress" role="progressbar" [attr.aria-valuenow]="pct(r)" aria-valuemin="0" aria-valuemax="100"><span [style.width.%]="pct(r)"></span></div>
-              <span class="muted">{{ pooled(r) | number }} of {{ r.threshold | number }} shares pledged (self-reported)</span>
+              <span class="muted">{{ t('actions.info.sharesPledged', { pooled: (pooled(r) | number:'1.0-0':lang), threshold: (r.threshold | number:'1.0-0':lang) }) }}</span>
               <div class="btn-row">
-                <label class="check"><input type="checkbox" [checked]="r.cosponsor" (change)="toggleCosponsor(r)"> I co-sponsor with my shares</label>
-                @if (canRemove(r.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeResolution(r)">Remove</button> }
+                <label class="check"><input type="checkbox" [checked]="r.cosponsor" (change)="toggleCosponsor(r)"> {{ t('actions.info.cosponsor') }}</label>
+                @if (canRemove(r.ownerId)) { <button class="abtn sm quiet" type="button" (click)="removeResolution(r)">{{ t('actions.common.remove') }}</button> }
               </div>
             </li>
           }
         </ul>
       }
       <form class="form-grid" (submit)="addResolution($event)">
-        <label class="field">Company ticker <input name="ticker" required placeholder="e.g. ACME" maxlength="12"></label>
-        <label class="field">Shares needed to file <input name="threshold" type="number" min="1" step="1" required></label>
-        <label class="field">Shares I hold <input name="mine" type="number" min="0" step="1" value="0"></label>
-        <label class="field wide">Resolution text <textarea name="text" rows="3" required maxlength="5000"></textarea></label>
-        <label class="field wide">Proof of ownership <input name="proof" type="file" disabled></label>
-        <label class="check wide"><input type="checkbox" name="cosponsor" checked> Count the shares I hold towards this resolution</label>
-        <div class="btn-row wide"><button class="abtn primary" type="submit">Start resolution</button></div>
+        <label class="field">{{ t('actions.info.ticker') }} <input name="ticker" required [placeholder]="t('actions.info.tickerPlaceholder')" maxlength="12"></label>
+        <label class="field">{{ t('actions.info.threshold') }} <input name="threshold" type="number" min="1" step="1" required></label>
+        <label class="field">{{ t('actions.info.mine') }} <input name="mine" type="number" min="0" step="1" value="0"></label>
+        <label class="field wide">{{ t('actions.info.resolutionText') }} <textarea name="text" rows="3" required maxlength="5000"></textarea></label>
+        <label class="field wide">{{ t('actions.info.proof') }} <input name="proof" type="file" disabled></label>
+        <label class="check wide"><input type="checkbox" name="cosponsor" checked> {{ t('actions.info.countMine') }}</label>
+        <div class="btn-row wide"><button class="abtn primary" type="submit">{{ t('actions.info.startResolution') }}</button></div>
       </form>
     </section>
 
     <section class="feature" aria-labelledby="ic-whistle">
       <header>
-        <h4 id="ic-whistle">Whistleblower vault</h4>
-        <p class="muted">Not available yet.</p>
+        <h4 id="ic-whistle">{{ t('actions.info.whistleTitle') }}</h4>
+        <p class="muted">{{ t('actions.info.notAvailable') }}</p>
       </header>
       <div class="notice danger" role="alert">
-        <strong>Do not submit anything sensitive through this site.</strong>
-        A safe drop needs encryption, metadata removal and anonymous communication that run on a hardened server, and none of that exists here yet. Leaking through an insecure channel can expose you.
-        If you hold information in the public interest, use an established anonymous channel such as SecureDrop, or seek advice from a lawyer or a whistleblower-protection organisation first.
+        <strong>{{ t('actions.info.whistleWarning') }}</strong>
+        {{ t('actions.info.whistleBody') }}
       </div>
       <form class="form-grid" (submit)="$event.preventDefault()" aria-disabled="true">
         <fieldset disabled style="border:none;padding:0;margin:0;display:contents">
-          <label class="field wide">Document <input type="file"></label>
-          <label class="field wide">Contact phrase (optional) <input></label>
-          <div class="btn-row wide"><button class="abtn" type="submit">Submit (disabled)</button></div>
+          <label class="field wide">{{ t('actions.info.document') }} <input type="file"></label>
+          <label class="field wide">{{ t('actions.info.contactPhrase') }} <input></label>
+          <div class="btn-row wide"><button class="abtn" type="submit">{{ t('actions.info.submitDisabled') }}</button></div>
         </fieldset>
       </form>
     </section>
+    </ng-container>
   `
 })
 export class InfoCampaigns {
@@ -110,6 +117,8 @@ export class InfoCampaigns {
 
   readonly media = computed(() => this.store.data().media);
   readonly resolutions = computed(() => this.store.data().resolutions);
+  readonly mediaTypeKeys = MEDIA_TYPE_KEYS;
+  readonly mediaTypes = Object.keys(MEDIA_TYPE_KEYS);
 
   pooled(r: ShareResolution): number { return r.pooled; }
   pct(r: ShareResolution): number {
@@ -126,7 +135,7 @@ export class InfoCampaigns {
     const data = new FormData(form);
     const url = safeUrl(String(data.get('url')));
     if (!url) return;
-    if (!this.guard.requireAuth('share an asset')) return;
+    if (!this.guard.requireAuth('authRequired.shareAnAsset')) return;
     const created = await this.store.create('media', {
       title: String(data.get('title')).trim(),
       type: String(data.get('type')),
@@ -144,7 +153,7 @@ export class InfoCampaigns {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const data = new FormData(form);
-    if (!this.guard.requireAuth('start a shareholder resolution')) return;
+    if (!this.guard.requireAuth('authRequired.startAShareholderResolution')) return;
     const created = await this.store.create('resolution', {
       ticker: String(data.get('ticker')).trim().toUpperCase(),
       text: String(data.get('text')).trim(),
@@ -159,7 +168,7 @@ export class InfoCampaigns {
   }
 
   async toggleCosponsor(r: ShareResolution): Promise<void> {
-    if (!this.guard.requireAuth('co-sponsor a resolution')) return;
+    if (!this.guard.requireAuth('authRequired.coSponsorAResolution')) return;
     await this.store.create('resolution_cosponsor', { shares: r.mine, cosponsor: !r.cosponsor }, r.id);
   }
 

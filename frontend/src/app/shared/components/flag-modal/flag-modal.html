@@ -1,36 +1,37 @@
+<ng-container *transloco="let t">
 <div class="flag-modal">
-  <h2 mat-dialog-title>Report content</h2>
+  <h2 mat-dialog-title>{{ t('flag.title') }}</h2>
 
   <mat-dialog-content>
     <p class="flag-description">
-      Report "<strong>{{ data.contentLabel }}</strong>" to the moderation team.
-      Content stays visible until a moderator reviews this report.
+      {{ t('flag.descriptionBefore') }} "<strong>{{ data.contentLabel }}</strong>" {{ t('flag.descriptionAfter') }}
     </p>
 
     @if (error()) {
       <div class="flag-error">{{ error() }}</div>
     }
 
-    <label class="flag-label" for="flag-reason">Why are you reporting this?</label>
+    <label class="flag-label" for="flag-reason">{{ t('flag.reasonLabel') }}</label>
     <textarea
       id="flag-reason"
       class="flag-textarea"
       [(ngModel)]="reason"
-      placeholder="Describe the issue (e.g. spam, offensive language, off-topic…)"
+      [placeholder]="t('flag.reasonPlaceholder')"
       rows="4"
       maxlength="1000"
       [disabled]="submitting()"
     ></textarea>
-    <span class="flag-char-hint">{{ reason.length }}/1000 characters</span>
+    <span class="flag-char-hint">{{ t('common.characterCount', { count: reason.length, max: 1000 }) }}</span>
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-    <button class="btn ghost" (click)="cancel()" [disabled]="submitting()">Cancel</button>
+    <button class="btn ghost" (click)="cancel()" [disabled]="submitting()">{{ t('common.cancel') }}</button>
     <button
       class="btn danger"
       (click)="submit()"
       [disabled]="submitting() || reason.trim().length < 5">
-      {{ submitting() ? 'Submitting…' : 'Submit report' }}
+      {{ submitting() ? t('flag.submitting') : t('flag.submit') }}
     </button>
   </mat-dialog-actions>
 </div>
+</ng-container>

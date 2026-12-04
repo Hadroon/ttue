@@ -1,0 +1,31 @@
+<ng-container *transloco="let t">
+<app-header></app-header>
+
+<main id="main" role="main">
+  <section class="unsubscribe-section">
+    <div class="card">
+      <div class="card-accent"></div>
+      <h1>{{ t('unsubscribe.title') }}</h1>
+
+      @if (!token()) {
+        <p class="error" role="alert">{{ t('unsubscribe.invalid') }}</p>
+        <a routerLink="/" class="btn secondary">{{ t('common.backToHome') }}</a>
+      } @else if (done()) {
+        <p class="success" role="status">{{ t('unsubscribe.done') }}</p>
+        <p class="note">{{ t('unsubscribe.changedMind') }}</p>
+        <a routerLink="/" class="btn secondary">{{ t('common.backToHome') }}</a>
+      } @else {
+        <p class="intro">{{ t('unsubscribe.intro') }}</p>
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+        <button type="button" class="btn primary" [disabled]="busy()" (click)="confirm()">
+          {{ busy() ? t('common.saving') : t('unsubscribe.stop') }}
+        </button>
+      }
+    </div>
+  </section>
+</main>
+
+<app-footer />
+</ng-container>

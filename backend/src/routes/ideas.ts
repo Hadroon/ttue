@@ -3,11 +3,15 @@ import { ideas, users, ideaVotes, ideaTags, tags } from "../db/schema";
 import { eq, desc, and, sql, inArray } from "drizzle-orm";
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { TEXT_LIMITS, checkTextLimits, checkTagList, lengthError } from "../utils/text-limits";
+import { limitWrite } from "../utils/rate-limit";
+import { notifyIdeaCreated } from "../services/notifications";
 
 // Create new idea
 export async function handleCreateIdea(req: Request): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "idea");
+  if (limited) return limited;
 
   try {
     const { title, content, tagNames, challengeId } = await req.json();
@@ -67,6 +71,7 @@ export async function handleCreateIdea(req: Request): Promise<Response> {
           .where(eq(tags.id, tag.id));
       }
     }
+    notifyIdeaCreated(newIdea.id);
 
     return new Response(
       JSON.stringify({ idea: newIdea }),
@@ -199,6 +204,8 @@ export async function handleGetIdea(req: Request, ideaId: number): Promise<Respo
 export async function handleUpdateIdea(req: Request, ideaId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "edit");
+  if (limited) return limited;
 
   try {
     const { title, content } = await req.json();

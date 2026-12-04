@@ -1,0 +1,256 @@
+<ng-container *transloco="let t">
+<section class="demo-section" aria-labelledby="demo-title">
+  <div class="container">
+    <div class="demo-head">
+      <div>
+        <div class="kicker">{{ t('demo.kicker') }}</div>
+        <h2 id="demo-title">{{ t('demo.title') }}</h2>
+        <p class="muted">{{ t('demo.intro') }}</p>
+      </div>
+      <button type="button" class="btn secondary" (click)="reset()">↺ {{ t('demo.reset') }}</button>
+    </div>
+
+    <div class="progress" role="progressbar" [attr.aria-label]="t('demo.progress')" aria-valuemin="0"
+         [attr.aria-valuemax]="stages.length" [attr.aria-valuenow]="doneCount()">
+      <span [style.width.%]="doneCount() / stages.length * 100"></span>
+    </div>
+
+    <ol class="stepper">
+      @for (s of stages; track s.id; let i = $index) {
+        <li>
+          <button type="button" [class.current]="i === stageIndex()" [class.done]="completed()[s.id]"
+                  [attr.aria-current]="i === stageIndex() ? 'step' : null" (click)="goTo(i)">
+            <span class="dot" aria-hidden="true">{{ completed()[s.id] ? '✓' : i + 1 }}</span>
+            <span class="label">{{ t('demo.stages.' + s.id + '.title') }}</span>
+          </button>
+        </li>
+      }
+    </ol>
+
+    <div class="demo-grid">
+      <div class="stage card" #stageEl aria-live="polite">
+        <div class="card-accent" aria-hidden="true"></div>
+        <header class="stage-head">
+          <span class="icon-box" aria-hidden="true">{{ stage().icon }}</span>
+          <div>
+            <div class="step-count">{{ t('demo.stepCount', { step: stageIndex() + 1, total: stages.length }) }}</div>
+            <h3>{{ t('demo.stages.' + stage().id + '.title') }}</h3>
+            <p class="muted">{{ t('demo.stages.' + stage().id + '.hint') }}</p>
+          </div>
+        </header>
+
+        @switch (stage().id) {
+          @case ('challenge') {
+            <div class="mock">
+              <div class="field">
+                <span class="field-label">{{ t('demo.fieldTitle') }}</span>
+                <div class="fake-input">{{ t('demo.sample.challengeTitle') }}</div>
+              </div>
+              <div class="field">
+                <span class="field-label">{{ t('demo.fieldDescription') }}</span>
+                <div class="fake-input textarea">{{ t('demo.sample.challengeDescription') }}</div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-tag-input">{{ t('demo.fieldTags') }}</label>
+                <div class="tag-box" [class.locked]="posted()">
+                  @for (tag of tags(); track tag) {
+                    <span class="tag-chip">#{{ tag }}
+                      @if (!posted()) {
+                        <button type="button" [attr.aria-label]="t('demo.removeTag', { tag })" (click)="removeTag(tag)">✕</button>
+                      }
+                    </span>
+                  }
+                  @if (!posted()) {
+                    <input id="demo-tag-input" type="text" [attr.maxlength]="maxTagLength" [placeholder]="t('demo.tagPlaceholder')"
+                           [value]="tagInput()" (input)="tagInput.set($any($event.target).value)" (keydown)="onTagKey($event)">
+                  }
+                </div>
+                @if (tagError(); as err) { <span class="field-error" role="alert">{{ err }}</span> }
+              </div>
+              @if (posted()) {
+                <div class="success">🎯 {{ t('demo.posted') }}</div>
+              } @else {
+                <div class="row">
+                  <button type="button" class="btn primary" (click)="postChallenge()">{{ t('demo.postChallenge') }}</button>
+                  <button type="button" class="btn secondary" [disabled]="!tagInput().trim()" (click)="addTag()">{{ t('demo.addTag') }}</button>
+                </div>
+              }
+            </div>
+          }
+
+          @case ('ideas') {
+            <div class="mock">
+              <ul class="ideas">
+                @for (idea of rankedIdeas(); track idea.id; let i = $index) {
+                  <li class="idea" [class.top]="i === 0">
+                    <div class="voter">
+                      <button type="button" class="vote" [class.on]="idea.voted" [attr.aria-pressed]="idea.voted"
+                              [attr.aria-label]="t(idea.voted ? 'demo.removeUpvote' : 'demo.upvote', { title: t('demo.ideas.i' + idea.id + '.title') })"
+                              (click)="voteIdea(idea)">▲</button>
+                      <strong class="score">{{ idea.score }}</strong>
+                    </div>
+                    <div>
+                      <div class="idea-title">{{ t('demo.ideas.i' + idea.id + '.title') }}</div>
+                      <p class="idea-desc">{{ t('demo.ideas.i' + idea.id + '.description') }}</p>
+                      <div class="muted small">{{ t('common.by') }} &#64;{{ idea.author }} @if (idea.mine) { <span class="pill">{{ t('demo.yourIdea') }}</span> }</div>
+                    </div>
+                  </li>
+                }
+              </ul>
+              @if (ownVoteBlocked()) {
+                <div class="warn" role="alert">{{ t('demo.ownVote') }}</div>
+              }
+              <div class="row">
+                <button type="button" class="btn secondary" [disabled]="communityVoted()" (click)="letCommunityVote()">
+                  {{ communityVoted() ? '✓ ' + t('demo.communityVoted') : '👥 ' + t('demo.letCommunityVote') }}
+                </button>
+                <span class="muted small">{{ t('demo.voteTip') }}</span>
+              </div>
+            </div>
+          }
+
+          @case ('draft') {
+            <div class="mock">
+              <div class="draft">
+                <div class="draft-label">{{ t('demo.draftLabel', { revision: proposal() === 'accepted' ? 2 : 1 }) }}</div>
+                @if (proposal() === 'pending') {
+                  <p>{{ t('demo.sample.draftKept') }} <del>{{ t('demo.sample.draftRemoved') }}</del> <ins>{{ t('demo.sample.draftAdded') }}</ins></p>
+                } @else if (proposal() === 'accepted') {
+                  <p>{{ t('demo.sample.draftKept') }} <mark>{{ t('demo.sample.draftAdded') }}</mark></p>
+                } @else {
+                  <p>{{ t('demo.sample.draftKept') }} {{ t('demo.sample.draftRemoved') }}</p>
+                }
+              </div>
+              @if (proposal() === 'pending') {
+                <div class="proposal-bar">
+                  <span><strong>{{ t('demo.proposalBy') }}</strong>&nbsp;<span class="muted small">· {{ t('demo.proposalCites') }}</span></span>
+                  <div class="row">
+                    <button type="button" class="btn primary" (click)="resolveProposal(true)">{{ t('demo.acceptMerge') }}</button>
+                    <button type="button" class="btn ghost" (click)="resolveProposal(false)">{{ t('demo.reject') }}</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="success">
+                  {{ proposal() === 'accepted' ? '✅ ' + t('demo.merged') : '✖️ ' + t('demo.rejected') }}
+                  <button type="button" class="link-btn" (click)="proposal.set('pending')">{{ t('demo.undo') }}</button>
+                </div>
+              }
+            </div>
+          }
+
+          @case ('support') {
+            <div class="mock">
+              <p class="quote">“{{ t('demo.sample.draftKept') }} {{ t(proposal() === 'rejected' ? 'demo.sample.draftRemoved' : 'demo.sample.draftAdded') }}”</p>
+              <div class="tally" [attr.aria-label]="t('demo.tallyLabel')">
+                <div class="bar"><span [style.width.%]="tally().pct"></span></div>
+                <div class="tally-row">
+                  <span><strong>{{ tally().support }}</strong> {{ t('demo.supportCount') }}</span>
+                  <span>{{ tally().pct }}%</span>
+                  <span><strong>{{ tally().oppose }}</strong> {{ t('demo.opposeCount') }}</span>
+                </div>
+              </div>
+              <div class="row">
+                <button type="button" class="btn" [class.primary]="draftVote() === 1" [attr.aria-pressed]="draftVote() === 1"
+                        (click)="castDraftVote(1)">✓ {{ t('demo.support') }}</button>
+                <button type="button" class="btn" [class.danger]="draftVote() === -1" [attr.aria-pressed]="draftVote() === -1"
+                        (click)="castDraftVote(-1)">✕ {{ t('demo.oppose') }}</button>
+              </div>
+            </div>
+          }
+
+          @case ('actions') {
+            <div class="mock">
+              <ul class="actions">
+                @for (a of actionStates(); track a.key) {
+                  <li class="action" [class.active]="a.active">
+                    <span class="a-icon" aria-hidden="true">{{ a.icon }}</span>
+                    <div class="a-body">
+                      <div class="a-title">
+                        {{ t('demo.actions.' + a.key + '.title') }}
+                        @if (a.active) { <span class="tag on">{{ t('demo.active') }}</span> }
+                        @else if (!activated() && a.key === leader()) { <span class="tag lead">{{ t('demo.mostRecommended') }}</span> }
+                      </div>
+                    </div>
+                    <span class="a-count"><strong>{{ a.votes }}</strong></span>
+                    <button type="button" class="btn sm" [class.primary]="a.mine" [attr.aria-pressed]="a.mine"
+                            [disabled]="activated() !== null" (click)="recommend(a.key)">{{ a.mine ? '✓ ' + t('demo.recommendedBtn') : t('demo.recommend') }}</button>
+                    @if (a.active) {
+                      <div class="a-tools muted small">{{ t('demo.toolsUnlocked', { tools: t('demo.actions.' + a.key + '.includes') }) }}</div>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (!activated()) {
+                <div class="row">
+                  <button type="button" class="btn primary" [disabled]="!leader()" (click)="approveLeader()">🛡️ {{ t('demo.simulateApproval') }}</button>
+                  <span class="muted small">
+                    {{ leader() ? t('demo.approvalHint') : t('demo.tieHint') }}
+                  </span>
+                </div>
+              }
+            </div>
+          }
+        }
+
+        <div class="mobile-status" aria-hidden="true">
+          <div class="ms-rep">
+            <span class="avatar sm">M</span>
+            <span><strong>&#64;maya</strong> · <strong>{{ authorRep() }}</strong> {{ t('demo.rep') }}</span>
+            <span class="rank" [attr.data-rank]="authorRank()">{{ t('ranks.' + authorRank()) }}</span>
+          </div>
+          <div class="bar slim"><span [style.width.%]="rankProgress()"></span></div>
+          @for (last of log().slice(0, 1); track last.id) {
+            <div class="ms-last">{{ last.icon }} {{ last.text }}</div>
+          }
+        </div>
+
+        <footer class="stage-nav">
+          <button type="button" class="btn ghost" [disabled]="stageIndex() === 0" (click)="goTo(stageIndex() - 1)">← {{ t('demo.back') }}</button>
+          @if (stageIndex() < stages.length - 1) {
+            <button type="button" class="btn primary next" (click)="goTo(stageIndex() + 1)">{{ t('demo.next', { title: t('demo.stages.' + stages[stageIndex() + 1].id + '.title') }) }} →</button>
+          }
+        </footer>
+
+        @if (allDone()) {
+          <div class="finale" role="status">
+            🎉 {{ t('demo.finale') }}
+          </div>
+        }
+      </div>
+
+      <aside class="side">
+        <div class="card rep">
+          <div class="card-accent" aria-hidden="true"></div>
+          <div class="side-title">{{ t('demo.reputation') }}</div>
+          <div class="rep-user">
+            <span class="avatar" aria-hidden="true">M</span>
+            <div>
+              <strong>&#64;maya</strong>
+              <div class="muted small">{{ t('demo.mayaRole') }}</div>
+            </div>
+            <span class="rank" [attr.data-rank]="authorRank()">{{ t('ranks.' + authorRank()) }}</span>
+          </div>
+          <div class="rep-score"><strong>{{ authorRep() }}</strong> {{ t('demo.rep') }}</div>
+          <div class="bar slim" aria-hidden="true"><span [style.width.%]="rankProgress()"></span></div>
+          <div class="muted small">
+            @if (nextRank(); as n) { {{ t('demo.toNextRank', { points: n.min - authorRep(), rank: t('ranks.' + n.title) }) }} } @else { {{ t('demo.topRank') }} }
+          </div>
+        </div>
+
+        <div class="card log">
+          <div class="side-title">{{ t('demo.behindScenes') }}</div>
+          @if (log().length === 0) {
+            <p class="muted small">{{ t('demo.logEmpty') }}</p>
+          } @else {
+            <ul aria-live="polite">
+              @for (entry of log(); track entry.id) {
+                <li><span aria-hidden="true">{{ entry.icon }}</span>{{ entry.text }}</li>
+              }
+            </ul>
+          }
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</ng-container>

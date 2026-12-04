@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { ApiService, DonationContext } from '../../services/api.service';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 const STRIPE_JS_URL = 'https://js.stripe.com/dahlia/stripe.js';
 
 const APPEARANCE = {
@@ -60,11 +61,12 @@ export interface DonationModalResult {
 @Component({
   selector: 'app-donation-modal',
   standalone: true,
-  imports: [FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [TranslocoDirective, FormsModule, MatDialogModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './donation-modal.html',
   styleUrl: './donation-modal.css'
 })
 export class DonationModalComponent implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   private readonly api = inject(ApiService);
   private readonly dialogRef = inject<MatDialogRef<DonationModalComponent, DonationModalResult>>(MatDialogRef);
   readonly data = inject<DonationModalData | null>(MAT_DIALOG_DATA, { optional: true }) ?? {};
@@ -120,7 +122,7 @@ export class DonationModalComponent implements OnInit {
   async continue() {
     const cents = Math.round((this.amount ?? 0) * 100);
     if (!Number.isFinite(cents) || cents < this.minAmount || cents > this.maxAmount) {
-      this.error.set(`Please enter an amount between ${this.minMajor} and ${this.maxMajor} ${this.currencyLabel}.`);
+      this.error.set(this.transloco.translate('donation.amountRange', { min: this.minMajor, max: this.maxMajor, currency: this.currencyLabel }));
       return;
     }
     this.error.set('');
@@ -128,7 +130,8 @@ export class DonationModalComponent implements OnInit {
 
     try {
       await loadStripeJs();
-      const stripe = (window as any).Stripe(this.publishableKey);
+      // Stripe's own form texts follow the interface language rather than the browser's
+      const stripe = (window as any).Stripe(this.publishableKey, { locale: this.transloco.getActiveLang() });
       const clientSecret = firstValueFrom(this.api.createDonationSession(cents, this.data.context)).then((res) => {
         this.sessionId = res.session_id;
         return res.client_secret;
@@ -152,7 +155,7 @@ export class DonationModalComponent implements OnInit {
             await this.finish(cents);
           } catch (err) {
             console.error('Payment confirmation error:', err);
-            this.error.set('The payment could not be confirmed. Please try again.');
+            this.error.set(this.transloco.translate('donation.confirmFailed'));
           }
         });
       } else {
@@ -162,7 +165,7 @@ export class DonationModalComponent implements OnInit {
       console.error('Donation checkout error:', err);
       this.form?.destroy?.();
       this.form = null;
-      this.error.set('Could not start the payment. Please try again later.');
+      this.error.set(this.transloco.translate('donation.startFailed'));
       this.step.set('amount');
     } finally {
       this.busy.set(false);

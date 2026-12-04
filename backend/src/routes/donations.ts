@@ -5,6 +5,7 @@ import { db } from "../db";
 import { challengeActionItems, challengeActions, challenges, donations, users } from "../db/schema";
 import { optionalAuth } from "../middleware/auth";
 import { getKind, ACTION_KEYS as ACTION_KEY_LIST } from "../services/action-items";
+import { challengePath } from "../utils/challenge-url";
 
 const MIN_AMOUNT = 100; // smallest unit (e.g. cents)
 const MAX_AMOUNT = 100_000;
@@ -173,6 +174,7 @@ export async function handleCreateDonationSession(req: Request): Promise<Respons
   if (user) metadata.user_id = String(user.userId);
 
   let challengeId: number | null = null;
+  let challengeTitle = "";
   if (ctx.challengeId !== undefined && ctx.challengeId !== null) {
     challengeId = Number(ctx.challengeId);
     if (!Number.isInteger(challengeId) || challengeId <= 0) {
@@ -188,6 +190,7 @@ export async function handleCreateDonationSession(req: Request): Promise<Respons
     }
     metadata.challenge_id = String(challenge.id);
     metadata.challenge_title = challenge.title.slice(0, 200);
+    challengeTitle = challenge.title;
   }
 
   const actionKey = clean(ctx.actionKey, 20);
@@ -250,7 +253,7 @@ export async function handleCreateDonationSession(req: Request): Promise<Respons
   try {
     const domain = config.stripe.domain || req.headers.get("origin") || new URL(req.url).origin;
     const returnPath = challengeId !== null
-      ? `/article-workbench?challengeId=${challengeId}&section=actions&donation=success&session_id={CHECKOUT_SESSION_ID}`
+      ? `${challengePath(challengeId, challengeTitle)}?section=actions&donation=success&session_id={CHECKOUT_SESSION_ID}`
       : `/?donation=success&session_id={CHECKOUT_SESSION_ID}`;
 
     const session = await stripe.checkout.sessions.create({
@@ -270,7 +273,7 @@ export async function handleCreateDonationSession(req: Request): Promise<Respons
             currency: config.stripe.currency,
             unit_amount: amount,
             product_data: {
-              name: targetTitle ? `Earth Forum donation – ${targetTitle}`.slice(0, 250) : "Support Earth Forum",
+              name: targetTitle ? `Time to unite Earth donation – ${targetTitle}`.slice(0, 250) : "Support Time to unite Earth",
             },
           },
           quantity: 1,

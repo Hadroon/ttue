@@ -27,6 +27,8 @@ export interface User {
   websiteUrl?: string;
   reputation: number;
   isAdmin?: boolean;
+  /** Interface language saved with the account (used for emails too); null until first saved */
+  language?: string | null;
   createdAt?: string;
   updatedAt?: string;
   created_at?: string;
@@ -117,6 +119,9 @@ export interface Challenge {
   votes: number;
   voted?: boolean;
   isMarked?: boolean;
+  countryCode?: string | null; // ISO 3166-1 alpha-2; null = worldwide
+  place?: string | null;
+  language?: string; // ISO 639-1
   createdAt: string;
   updatedAt: string;
 }
@@ -316,12 +321,26 @@ export interface AdminDonation {
   paidAt: string;
 }
 
+export interface AdminFeedback {
+  id: number;
+  name: string | null;
+  email: string | null;
+  message: string;
+  pageUrl: string | null;
+  status: 'new' | 'done';
+  createdAt: string;
+  username: string | null;
+  userEmail: string | null;
+}
+
 export interface FeaturedChallenge {
   challenge: Challenge;
   topIdea: Idea | null;
   ideaCount: number;
   comments: Comment[];
 }
+
+export type ChallengeSort = 'top' | 'new' | 'active';
 
 export interface ChallengeSearch {
   page: number;
@@ -331,6 +350,13 @@ export interface ChallengeSearch {
   to?: Date | null;
   tags?: string[];
   type?: ChallengeType | null;
+  category?: string | null;
+  // Civic domain slug
+  domain?: string | null;
+  // ISO code, or 'global' for challenges without a country
+  country?: string | null;
+  language?: string | null;
+  sort?: ChallengeSort;
 }
 
 export interface IdeaRevision {
@@ -413,10 +439,6 @@ export class ApiService {
   readonly currentUser$ = this.userSubject.asObservable();
 
 
-  checkWelcome(password: string): Observable<ApiResponse<boolean>> {
-    console.log("Checking welcome with password:", password, this.baseUrl);
-    return this.http.post<ApiResponse<boolean>>(`${this.baseUrl}/welcome`, { password });
-  }
   /**
    * Load ideas with pagination
    */
@@ -552,6 +574,11 @@ export class ApiService {
     return this.http.put<{ user: CivicIdentity }>(`${this.baseUrl}/auth/profile`, profile);
   }
 
+  /** Saves the interface language with the signed-in account, so emails come in it too. */
+  updateLanguage(language: string): Observable<{ user: User }> {
+    return this.http.put<{ user: User }>(`${this.baseUrl}/auth/profile`, { language });
+  }
+
   followUser(username: string): Observable<FollowState> {
     return this.http.post<FollowState>(`${this.baseUrl}/users/${encodeURIComponent(username)}/follow`, {});
   }
@@ -652,24 +679,66 @@ export class ApiService {
   // Authentication methods
 
   /**
-   * Login user
+   * Login with email or username and password
    */
-  login(email: string, password: string) {
-    return this.http.post<ApiResponse<{ user: User; token: string }>>(`${this.baseUrl}/auth/login`, {
-      email,
+  login(identifier: string, password: string) {
+    return this.http.post<{ user: User; token: string }>(`${this.baseUrl}/auth/login`, {
+      identifier,
       password
     });
   }
 
   /**
-   * Register new user
+   * Start email sign-up: sends a confirmation link (responds the same whether or not the email is registered)
    */
-  register(username: string, email: string, password: string) {
-    return this.http.post<ApiResponse<{ user: User; token: string }>>(`${this.baseUrl}/auth/register`, {
+  startRegistration(email: string) {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/auth/register`, { email });
+  }
+
+  /**
+   * Check an emailed sign-up link; returns the confirmed email
+   */
+  verifyRegistration(token: string) {
+    return this.http.get<{ email: string }>(`${this.baseUrl}/auth/register/verify`, { params: { token } });
+  }
+
+  /**
+   * Finish sign-up with the chosen username and password; signs the user in
+   */
+  completeRegistration(token: string, username: string, password: string) {
+    return this.http.post<{ user: User; token: string; isNewUser: boolean }>(`${this.baseUrl}/auth/register/complete`, {
+      token,
       username,
-      email,
       password
     });
+  }
+
+  /**
+   * Whether a username can be chosen
+   */
+  checkUsername(username: string) {
+    return this.http.get<{ available: boolean; error?: string }>(`${this.baseUrl}/auth/username-available`, { params: { username } });
+  }
+
+  /**
+   * Which email/password features the backend allows
+   */
+  getAuthConfig() {
+    return this.http.get<{ registration: boolean; passwordReset: boolean }>(`${this.baseUrl}/auth/config`);
+  }
+
+  /**
+   * Email a password reset link (responds the same whether or not the account exists)
+   */
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>(`${this.baseUrl}/auth/forgot-password`, { email });
+  }
+
+  /**
+   * Set a new password with the emailed token; signs the user in
+   */
+  resetPassword(token: string, password: string) {
+    return this.http.post<{ user: User; token: string }>(`${this.baseUrl}/auth/reset-password`, { token, password });
   }
 
   /**
@@ -819,6 +888,11 @@ export class ApiService {
     if (filter.to) params['to'] = filter.to.toISOString();
     if (filter.tags?.length) params['tag'] = filter.tags;
     if (filter.type) params['type'] = filter.type;
+    if (filter.category) params['category'] = filter.category;
+    if (filter.domain) params['domain'] = filter.domain;
+    if (filter.country) params['country'] = filter.country;
+    if (filter.language) params['language'] = filter.language;
+    if (filter.sort && filter.sort !== 'top') params['sort'] = filter.sort;
 
     return this.http
       .get<FeaturedChallenge[]>(`${this.baseUrl}/challenges`, { params, observe: 'response' })
@@ -852,6 +926,9 @@ export class ApiService {
     rewardPool?: string;
     deadline?: string;
     tags?: string[];
+    countryCode?: string | null;
+    place?: string | null;
+    language?: string;
   }): Observable<Challenge> {
     return this.http.post<Challenge>(`${this.baseUrl}/challenges`, data);
   }
@@ -945,7 +1022,6 @@ export class ApiService {
    * Vote on an idea (toggle upvote)
    */
   voteIdea(ideaId: number) {
-    console.log("Voting on idea:", ideaId);
     return this.http.post<{ message: string; score: number; voted: boolean }>(
       `${this.baseUrl}/ideas/${ideaId}/vote`,
       { value: 1 }
@@ -1096,6 +1172,18 @@ export class ApiService {
     return this.http.get<AdminDonation[]>(`${this.baseUrl}/admin/donations`);
   }
 
+  sendFeedback(body: { message: string; name?: string; email?: string; pageUrl?: string }): Observable<{ id: number; createdAt: string }> {
+    return this.http.post<{ id: number; createdAt: string }>(`${this.baseUrl}/feedback`, body);
+  }
+
+  getAdminFeedback(): Observable<AdminFeedback[]> {
+    return this.http.get<AdminFeedback[]>(`${this.baseUrl}/admin/feedback`);
+  }
+
+  setAdminFeedbackStatus(id: number, status: 'new' | 'done'): Observable<{ id: number; status: 'new' | 'done' }> {
+    return this.http.patch<{ id: number; status: 'new' | 'done' }>(`${this.baseUrl}/admin/feedback/${id}`, { status });
+  }
+
   resolveAdminFlag(flagId: number, status: 'reviewed' | 'dismissed'): Observable<{ id: number; status: string }> {
     return this.http.patch<{ id: number; status: string }>(`${this.baseUrl}/admin/flags/${flagId}`, { status });
   }
@@ -1103,4 +1191,34 @@ export class ApiService {
   markAdminContent(flagId: number): Observable<{ id: number; status: string }> {
     return this.http.patch<{ id: number; status: string }>(`${this.baseUrl}/admin/flags/${flagId}/mark`, {});
   }
+
+  getChallengeFollow(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.get<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`);
+  }
+
+  followChallenge(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.post<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`, {});
+  }
+
+  unfollowChallenge(challengeId: number): Observable<ChallengeFollowState> {
+    return this.http.delete<ChallengeFollowState>(`${this.baseUrl}/challenges/${challengeId}/follow`);
+  }
+
+  updateNotificationSettings(emailNotifications: boolean): Observable<NotificationSettings> {
+    return this.http.put<NotificationSettings>(`${this.baseUrl}/users/me/notifications`, { emailNotifications });
+  }
+
+  // Works signed out: the emailed token identifies the account
+  unsubscribeFromEmails(token: string): Observable<NotificationSettings> {
+    return this.http.post<NotificationSettings>(`${this.baseUrl}/notifications/unsubscribe`, { token });
+  }
+}
+
+export interface ChallengeFollowState {
+  following: boolean;
+  followers: number;
+}
+
+export interface NotificationSettings {
+  emailNotifications: boolean;
 }

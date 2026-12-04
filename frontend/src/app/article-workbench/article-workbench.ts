@@ -1,9 +1,9 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, Inject, PLATFORM_ID, ViewChild, WritableSignal, signal, computed, effect, viewChild } from '@angular/core';
-import { RouterLink, ActivatedRoute, Router } from '@angular/router';
+import { AfterViewInit, Component, ElementRef, Inject, PLATFORM_ID, ViewChild, WritableSignal, signal, computed, effect, viewChild, inject } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
-import { Header } from '../shared/components';
+import { Header, Footer } from '../shared/components';
 import { ApiService, Challenge, ChallengeDraft, ChallengeDraftRevision, ChallengeDraftProposal, ChallengeLink, DraftVoteSummary, Idea } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
@@ -13,7 +13,14 @@ import { ShareButton } from '../shared/components/share-button/share-button';
 import { Actions } from './actions/actions';
 import { ChallengeLinks } from './links/challenge-links';
 import { Idea as BaseIdea, Comment as BaseComment } from '../shared/models/baseModels';
+import { challengeLink, challengePath, challengeSegment, parseChallengeId } from '../shared/utils/challenge-url';
+import { countryName } from '../shared/constants/countries';
+import { DEFAULT_LANGUAGE, languageName } from '../shared/constants/languages';
+import { translateCategory } from '../shared/i18n/display-pipes';
+import { UiLanguageService } from '../shared/i18n/ui-language.service';
+import { combineLatest } from 'rxjs';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 type DiffKind = 'added' | 'removed' | 'unchanged';
 
 interface DiffSegment {
@@ -23,19 +30,22 @@ interface DiffSegment {
 
 interface RevisionSnapshot {
   id: number;
-  label: string;
+  number: number;
+  editor: string;
   summary: string;
-  createdAtLabel: string;
+  createdAt: string | Date;
 }
 
 @Component({
   selector: 'app-article-workbench',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatTabsModule, Header, ChallengeIdeas, Comments, ShareButton, Actions, ChallengeLinks],
+  imports: [TranslocoDirective, CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, Actions, ChallengeLinks],
   templateUrl: './article-workbench.html',
   styleUrl: './article-workbench.css'
 })
 export class ArticleWorkbench implements AfterViewInit {
+  private readonly transloco = inject(TranslocoService);
+  private readonly uiLanguage = inject(UiLanguageService);
   @ViewChild('editorArea') private editorArea?: ElementRef<HTMLDivElement>;
 
   readonly isBrowser: boolean;
@@ -81,17 +91,42 @@ export class ArticleWorkbench implements AfterViewInit {
 
 
   readonly formattingActions = [
-    { icon: 'B', label: 'Bold', command: 'bold' },
-    { icon: 'I', label: 'Italic', command: 'italic' },
-    { icon: 'U', label: 'Underline', command: 'underline' },
-    { icon: 'UL', label: 'Bullets', command: 'insertUnorderedList' },
-    { icon: '1.', label: 'Numbered', command: 'insertOrderedList' }
+    { icon: 'B', label: 'editor.bold', command: 'bold' },
+    { icon: 'I', label: 'editor.italic', command: 'italic' },
+    { icon: 'U', label: 'editor.underline', command: 'underline' },
+    { icon: 'UL', label: 'editor.bulletedList', command: 'insertUnorderedList' },
+    { icon: '1.', label: 'editor.numberedList', command: 'insertOrderedList' }
   ];
 
   readonly challengeId: WritableSignal<number | null> = signal(null);
   readonly challenge: WritableSignal<Challenge | null> = signal(null);
   readonly loadingChallenge: WritableSignal<boolean> = signal(false);
   readonly challengeError: WritableSignal<string | null> = signal(null);
+  readonly sharePath = computed(() => challengePath(this.challengeId() ?? '', this.challenge()?.title));
+  // Clickable details under the title; each opens /challenges filtered by that value
+  readonly detailChips = computed(() => {
+    const c = this.challenge();
+    if (!c) return [];
+    const language = c.language || DEFAULT_LANGUAGE;
+    const lang = this.uiLanguage.current();
+    const chips: { label: string; query: Record<string, string> }[] = [
+      { label: c.countryCode ? countryName(c.countryCode, lang) : this.transloco.translate('addChallenge.earth', {}, lang), query: { country: c.countryCode || 'global' } },
+      { label: languageName(language) ?? language, query: { language } },
+    ];
+    if (c.category) chips.push({ label: translateCategory(this.transloco, c.category, lang), query: { category: c.category } });
+    if (c.domainSlug && c.domainName) chips.push({ label: c.domainName, query: { domain: c.domainSlug } });
+    return chips;
+  });
+
+  openFilter(query: Record<string, string>) {
+    this.router.navigate(['/challenges'], { queryParams: query });
+  }
+
+  // Follow state (followers get email notifications)
+  readonly following: WritableSignal<boolean> = signal(false);
+  readonly followerCount: WritableSignal<number> = signal(0);
+  readonly followBusy: WritableSignal<boolean> = signal(false);
+  readonly followError: WritableSignal<string | null> = signal(null);
 
   // Ideas state
   readonly ideas: WritableSignal<Idea[]> = signal([]);
@@ -111,7 +146,7 @@ export class ArticleWorkbench implements AfterViewInit {
       id: String(idea.id),
       title: idea.title,
       description: idea.content || '',
-      author: idea.authorDisplayName || idea.authorUsername || 'Anonymous',
+      author: idea.authorDisplayName || idea.authorUsername || this.transloco.translate('common.anonymous'),
       authorUsername: idea.authorUsername,
       votes: idea.score,
       voted: idea.voted,
@@ -196,21 +231,19 @@ export class ArticleWorkbench implements AfterViewInit {
       requestAnimationFrame(() => this.draftOverflows.set(el.scrollHeight > el.clientHeight + 1));
     });
     
-    // Read challengeId from query parameters and fetch challenge
-    this.route.queryParams.subscribe(params => {
+    // The id comes from /c/<id>-<slug>, or from ?challengeId= on the legacy route
+    combineLatest([this.route.paramMap, this.route.queryParamMap]).subscribe(([params, query]) => {
       // Old ?section=comments links now land on the Challenge tab, which hosts its comments
-      const requested = params['section'];
+      const requested = query.get('section');
       const section = requested === 'diff' ? 'draft' : requested === 'comments' ? 'challenge' : requested;
-      if (['challenge', 'draft', 'ideas', 'links', 'actions'].includes(section)) {
+      if (section && ['challenge', 'draft', 'ideas', 'links', 'actions'].includes(section)) {
         this.activeSection.set(section);
       }
-      const id = params['challengeId'];
+      const id = parseChallengeId(params.get('slug')) ?? parseChallengeId(query.get('challengeId'));
       // Section-only query param changes must not refetch the challenge
-      if (id && Number(id) !== this.challengeId()) {
-        const numericId = Number(id);
-        this.challengeId.set(numericId);
-        console.log('Article Workbench loaded with challengeId:', id);
-        this.fetchChallenge(numericId);
+      if (id !== null && id !== this.challengeId()) {
+        this.challengeId.set(id);
+        this.fetchChallenge(id);
       }
     });
 
@@ -223,6 +256,7 @@ export class ArticleWorkbench implements AfterViewInit {
       this.loadIdeas();
       this.loadChallengeComments(challengeId);
       this.loadDraftVotes(challengeId);
+      this.loadFollow(challengeId);
     });
   }
 
@@ -234,7 +268,7 @@ export class ArticleWorkbench implements AfterViewInit {
       next: (challenge) => {
         this.challenge.set(challenge);
         this.loadingChallenge.set(false);
-        console.log('Challenge loaded:', challenge);
+        this.syncChallengeUrl(id, challenge.title);
         // Load draft after challenge is loaded
         this.loadDraft(id);
         // Load ideas after challenge is loaded
@@ -244,13 +278,28 @@ export class ArticleWorkbench implements AfterViewInit {
         // Load comments for this challenge
         this.loadChallengeComments(id);
         this.loadDraftVotes(id);
+        this.loadFollow(id);
       },
       error: (error) => {
         console.error('Error loading challenge:', error);
-        this.challengeError.set('Failed to load challenge');
+        this.challengeError.set(this.transloco.translate('workbench.loadChallengeFailed'));
         this.loadingChallenge.set(false);
       }
     });
+  }
+
+  // Shows /c/<id>-<correct slug> once the title is known, without a new history entry; section and anchor stay
+  private syncChallengeUrl(id: number, title: string): void {
+    if (!this.isBrowser || this.challengeId() !== id) {
+      return;
+    }
+    const segment = challengeSegment(id, title);
+    const snapshot = this.route.snapshot;
+    if (snapshot.paramMap.get('slug') === segment) {
+      return;
+    }
+    const { challengeId: _, ...queryParams } = snapshot.queryParams;
+    this.router.navigate(challengeLink(id, title), { queryParams, preserveFragment: true, replaceUrl: true });
   }
 
   private loadDraft(challengeId: number): void {
@@ -264,7 +313,6 @@ export class ArticleWorkbench implements AfterViewInit {
         this.draftHtml.set(draft.content);
         this.previousDraft.set(draft.content);
         this.loadingDraft.set(false);
-        console.log('Draft loaded:', draft);
         
         // Update editor if it exists
         if (this.editorArea) {
@@ -281,10 +329,9 @@ export class ArticleWorkbench implements AfterViewInit {
         if (error.status === 404) {
           // No draft exists yet for this challenge
           this.noDraft.set(true);
-          console.log('No draft exists for this challenge yet');
         } else {
           console.error('Error loading draft:', error);
-          this.draftError.set('Failed to load draft');
+          this.draftError.set(this.transloco.translate('workbench.loadDraftFailed'));
         }
       }
     });
@@ -297,15 +344,10 @@ export class ArticleWorkbench implements AfterViewInit {
         // Convert to local format for display
         this.revisions.set(revisions.map((rev, index) => ({
           id: rev.id,
-          label: `Revision ${revisions.length - index} by ${rev.editorUsername}`,
+          number: revisions.length - index,
+          editor: rev.editorUsername,
           summary: this.makeSummary(this.stripHtml(rev.content)),
-          createdAtLabel: new Date(rev.createdAt).toLocaleString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
-          })
+          createdAt: rev.createdAt
         })));
       },
       error: (error: any) => {
@@ -397,7 +439,7 @@ export class ArticleWorkbench implements AfterViewInit {
       return;
     }
 
-    const url = window.prompt('Enter link URL', 'https://');
+    const url = window.prompt(this.transloco.translate('workbench.enterLinkUrl'), 'https://');
     if (!url) {
       return;
     }
@@ -435,7 +477,6 @@ export class ArticleWorkbench implements AfterViewInit {
           if (response.type === 'proposal') {
             // Non-creator: a proposal was created instead
             this.savingDraft.set(false);
-            console.log('Proposal submitted successfully');
             // Reload proposals to show the new one
             this.loadProposals(challengeId);
             // Revert editor to current draft content (proposal doesn't change active draft)
@@ -448,14 +489,13 @@ export class ArticleWorkbench implements AfterViewInit {
             this.backendDraft.set(updatedDraft);
             this.previousDraft.set(content);
             this.savingDraft.set(false);
-            console.log('Draft saved successfully');
             // Reload revisions to show the new one
             this.loadRevisions(challengeId);
           }
         },
         error: (error: any) => {
           console.error('Error saving draft:', error);
-          this.draftError.set('Failed to save draft');
+          this.draftError.set(this.transloco.translate('workbench.saveDraftFailed'));
           this.savingDraft.set(false);
         }
       });
@@ -468,11 +508,10 @@ export class ArticleWorkbench implements AfterViewInit {
           this.previousDraft.set(content);
           this.noDraft.set(false);
           this.savingDraft.set(false);
-          console.log('Draft created successfully');
         },
         error: (error: any) => {
           console.error('Error creating draft:', error);
-          this.draftError.set('Failed to create draft');
+          this.draftError.set(this.transloco.translate('workbench.createDraftFailed'));
           this.savingDraft.set(false);
         }
       });
@@ -507,7 +546,7 @@ export class ArticleWorkbench implements AfterViewInit {
         this.ideasLoading.set(false);
       },
       error: () => {
-        this.ideasError.set('Failed to load ideas');
+        this.ideasError.set(this.transloco.translate('workbench.loadIdeasFailed'));
         this.ideasLoading.set(false);
       }
     });
@@ -522,7 +561,7 @@ export class ArticleWorkbench implements AfterViewInit {
         this.linksLoading.set(false);
       },
       error: () => {
-        this.linksError.set('Failed to load links');
+        this.linksError.set(this.transloco.translate('workbench.loadLinksFailed'));
         this.linksLoading.set(false);
       }
     });
@@ -547,7 +586,7 @@ export class ArticleWorkbench implements AfterViewInit {
   }
 
   onVoteIdea(ideaId: string): void {
-    if (!this.authGuard.requireAuth('vote on this idea')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisIdea')) {
       return;
     }
     const numId = Number(ideaId);
@@ -593,7 +632,6 @@ export class ArticleWorkbench implements AfterViewInit {
     const editedContent = edited !== proposal.content ? edited : undefined;
     this.apiService.resolveDraftProposal(challengeId, proposal.id, action, editedContent).subscribe({
       next: (resolved: ChallengeDraftProposal) => {
-        console.log(`Proposal ${action}ed successfully`);
         this.selectedProposal.set(null);
         // Reload draft if accepted (content changed)
         if (action === 'accept') {
@@ -604,7 +642,7 @@ export class ArticleWorkbench implements AfterViewInit {
       },
       error: (error: any) => {
         console.error(`Error ${action}ing proposal:`, error);
-        this.draftError.set(`Failed to ${action} proposal`);
+        this.draftError.set(this.transloco.translate(action === 'accept' ? 'workbench.acceptFailed' : 'workbench.rejectFailed'));
       }
     });
   }
@@ -630,7 +668,7 @@ export class ArticleWorkbench implements AfterViewInit {
     if (challengeId == null || this.voteBusy()) {
       return;
     }
-    if (!this.authGuard.requireAuth('vote on this draft')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisDraft')) {
       return;
     }
 
@@ -642,7 +680,7 @@ export class ArticleWorkbench implements AfterViewInit {
         this.voteBusy.set(false);
       },
       error: (error: any) => {
-        this.voteError.set(error?.error?.error ?? 'Could not save your vote.');
+        this.voteError.set(error?.error?.error ?? this.transloco.translate('workbench.voteFailed'));
         this.voteBusy.set(false);
       }
     });
@@ -661,6 +699,49 @@ export class ArticleWorkbench implements AfterViewInit {
     this.userVote.set(summary.myVote);
   }
 
+  private loadFollow(challengeId: number): void {
+    this.apiService.getChallengeFollow(challengeId).subscribe({
+      next: (state) => {
+        this.following.set(state.following);
+        this.followerCount.set(state.followers);
+      },
+      error: (error: any) => console.error('Error loading follow state:', error)
+    });
+  }
+
+  toggleFollow(): void {
+    const challengeId = this.challengeId();
+    if (challengeId == null || this.followBusy()) {
+      return;
+    }
+    if (!this.authGuard.requireAuth('authRequired.followThisChallenge')) {
+      return;
+    }
+
+    const wasFollowing = this.following();
+    const previousCount = this.followerCount();
+    this.following.set(!wasFollowing);
+    this.followerCount.set(Math.max(0, previousCount + (wasFollowing ? -1 : 1)));
+    this.followBusy.set(true);
+    this.followError.set(null);
+    const request = wasFollowing
+      ? this.apiService.unfollowChallenge(challengeId)
+      : this.apiService.followChallenge(challengeId);
+    request.subscribe({
+      next: (state) => {
+        this.following.set(state.following);
+        this.followerCount.set(state.followers);
+        this.followBusy.set(false);
+      },
+      error: (error: any) => {
+        this.following.set(wasFollowing);
+        this.followerCount.set(previousCount);
+        this.followError.set(error?.error?.error ?? this.transloco.translate('profile.followFailed'));
+        this.followBusy.set(false);
+      }
+    });
+  }
+
   submitComment(): void {
   }
 
@@ -675,7 +756,7 @@ export class ArticleWorkbench implements AfterViewInit {
       next: (res) => {
         const mapped: BaseComment[] = res.comments.map(c => ({
           id: String(c.id),
-          author: c.authorDisplayName || c.authorUsername || 'Anonymous',
+          author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
           authorUsername: c.authorUsername,
           content: c.content,
           createdAt: new Date(c.createdAt || c.created_at || Date.now()),
@@ -724,7 +805,7 @@ export class ArticleWorkbench implements AfterViewInit {
   }
 
   onVoteComment(commentId: string): void {
-    if (!this.authGuard.requireAuth('vote on this comment')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisComment')) {
       return;
     }
     this.apiService.voteComment(Number(commentId)).subscribe({
@@ -865,7 +946,7 @@ export class ArticleWorkbench implements AfterViewInit {
 
   makeSummary(text: string): string {
     if (!text) {
-      return 'Draft submitted with structural changes.';
+      return this.transloco.translate('workbench.structuralChanges');
     }
 
     const summary = text.slice(0, 140).trim();

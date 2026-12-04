@@ -51,6 +51,12 @@
       (click)="setTab('donations')">
       Donations
     </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab() === 'feedback'"
+      (click)="setTab('feedback')">
+      Feedback
+    </button>
   </nav>
 
   <div class="admin-body">
@@ -303,8 +309,7 @@
                 </td>
                 <td class="content-cell">
                   @if (flag.contentType === 'challenge') {
-                    <a [routerLink]="['/article-workbench']"
-                       [queryParams]="{challengeId: flag.contentId}"
+                    <a [routerLink]="challengePath(flag.contentId, flag.contentTitle)"
                        class="content-link"
                        target="_blank">
                       {{ truncate(flag.contentTitle ?? '(untitled)', 60) }}
@@ -367,8 +372,8 @@
             @for (r of visibleRecommendations(); track r.challengeId + ':' + r.actionKey) {
               <tr>
                 <td class="content-cell">
-                  <a [routerLink]="['/article-workbench']"
-                     [queryParams]="{ challengeId: r.challengeId, section: 'actions' }"
+                  <a [routerLink]="challengePath(r.challengeId, r.challengeTitle)"
+                     [queryParams]="{ section: 'actions' }"
                      class="content-link"
                      target="_blank">
                     {{ truncate(r.challengeTitle, 60) }}
@@ -439,8 +444,8 @@
                   }
                 </td>
                 <td class="content-cell">
-                  <a [routerLink]="['/article-workbench']"
-                     [queryParams]="{ challengeId: a.challengeId, section: 'actions' }"
+                  <a [routerLink]="challengePath(a.challengeId, a.challengeTitle)"
+                     [queryParams]="{ section: 'actions' }"
                      class="content-link"
                      target="_blank">
                     {{ truncate(a.challengeTitle, 50) }}
@@ -518,8 +523,8 @@
                 </td>
                 <td class="content-cell">
                   @if (d.challengeId) {
-                    <a [routerLink]="['/article-workbench']"
-                       [queryParams]="{ challengeId: d.challengeId, section: 'actions' }"
+                    <a [routerLink]="challengePath(d.challengeId, d.challengeTitle)"
+                       [queryParams]="{ section: 'actions' }"
                        class="content-link"
                        target="_blank">
                       {{ truncate(d.challengeTitle ?? '(untitled)', 60) }}
@@ -549,6 +554,66 @@
               </tr>
             } @empty {
               <tr><td colspan="7" class="empty-row">No donations yet.</td></tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+
+    <!-- Feedback Tab -->
+    @if (activeTab() === 'feedback') {
+      @if (loading()) {
+        <div class="loading">Loading feedback…</div>
+      } @else {
+        <nav class="content-tabs">
+          @for (f of ['new', 'done', 'all']; track f) {
+            <button class="content-tab-btn" [class.active]="feedbackFilter() === f"
+                    (click)="feedbackFilter.set($any(f))">
+              {{ f === 'new' ? 'New (' + newFeedbackCount() + ')' : f === 'done' ? 'Done' : 'All' }}
+            </button>
+          }
+        </nav>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Received</th>
+              <th>From</th>
+              <th>Message</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of visibleFeedback(); track f.id) {
+              <tr class="feedback-row">
+                <td>{{ f.createdAt | date:'medium' }}</td>
+                <td>
+                  @if (f.username) {
+                    <a [routerLink]="['/profile', f.username]" class="content-link">{{ f.username }}</a>
+                  }
+                  @if (f.name) { <div>{{ f.name }}</div> }
+                  @if (f.email || f.userEmail; as mail) {
+                    <div class="content-id"><a [href]="'mailto:' + mail" class="content-link">{{ mail }}</a></div>
+                  }
+                  @if (!f.username && !f.name && !f.email) { <span class="content-id">Anonymous</span> }
+                </td>
+                <td class="content-cell">
+                  <div class="feedback-message" [class.collapsed]="isLongFeedback(f) && !expandedFeedback().has(f.id)">{{ f.message }}</div>
+                  @if (isLongFeedback(f)) {
+                    <button class="feedback-toggle" type="button" (click)="toggleFeedbackExpanded(f.id)">
+                      {{ expandedFeedback().has(f.id) ? 'Show less' : 'Show more' }}
+                    </button>
+                  }
+                  @if (f.pageUrl) { <div class="content-id">from {{ f.pageUrl }}</div> }
+                </td>
+                <td>
+                  <span class="badge" [class.badge-admin]="f.status === 'new'" [class.badge-user]="f.status === 'done'">{{ f.status }}</span>
+                  <button class="tab-btn" [disabled]="busyFeedback() === f.id" (click)="toggleFeedbackStatus(f)">
+                    {{ f.status === 'new' ? 'Mark done' : 'Reopen' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="empty-row">No feedback here.</td></tr>
             }
           </tbody>
         </table>

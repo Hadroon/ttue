@@ -3,6 +3,7 @@ import { challenges, challengeLinks, users } from "../db/schema";
 import { eq, and, desc } from "drizzle-orm";
 import { authenticate } from "../middleware/auth";
 import { normalizeUrl } from "../utils/url";
+import { limitWrite } from "../utils/rate-limit";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -53,6 +54,8 @@ export async function handleGetChallengeLinks(_req: Request, challengeId: number
 export async function handleCreateChallengeLink(req: Request, challengeId: number): Promise<Response> {
   const auth = await authenticate(req);
   if (auth instanceof Response) return auth;
+  const limited = limitWrite(auth.user.userId, "link");
+  if (limited) return limited;
 
   try {
     const body = await req.json().catch(() => null);

@@ -1,46 +1,98 @@
+<ng-container *transloco="let t; currentLang as lang">
 <!-- ===== Header ===== -->
-<!-- @if(!environment.production || welcome()) { -->
 <app-header></app-header>
 <main id="main" role="main">
-  <!-- ===== Filter bar ===== -->
-  <section>
-    <!-- Here comes the filter bar -->
-  </section>
   <!-- ===== Ideas & Challenges ===== -->
   <section class="ideas-challenges" id="ideas-challenges">
     <div class="container">
       
       <div class="section-head">
-        <h2>Challenges & Ideas</h2>
-        <p class="section-subtitle">Collaborate on solving pressing policy problems and share innovative ideas</p>
+        <h2>{{ t('home.challengesIdeas') }}</h2>
+        <p class="section-subtitle">{{ t('home.challengesSubtitle') }}</p>
       </div>
       <mat-toolbar class="challenges-toolbar">
-        <span>Challenges</span>
+        <span>{{ t('header.challenges') }}</span>
         <span class="toolbar-spacer"></span>
         <mat-form-field class="toolbar-search" appearance="outline" subscriptSizing="dynamic">
           <mat-icon matPrefix>search</mat-icon>
-          <input matInput type="text" placeholder="Search challenges" aria-label="Search challenges"
+          <input matInput type="text" [placeholder]="t('challenges.search')" [attr.aria-label]="t('challenges.search')"
             [value]="searchTerm()" (input)="searchTerm.set($any($event.target).value)">
           @if (searchTerm()) {
-            <button matIconButton matSuffix type="button" aria-label="Clear search" (click)="searchTerm.set('')">
+            <button matIconButton matSuffix type="button" [attr.aria-label]="t('challenges.clearSearch')" (click)="searchTerm.set('')">
               <mat-icon>close</mat-icon>
             </button>
           }
         </mat-form-field>
         <mat-form-field class="toolbar-type" appearance="outline" subscriptSizing="dynamic">
-          <mat-select aria-label="Filter by type" [value]="typeFilter()" (selectionChange)="typeFilter.set($event.value)">
-            <mat-option value="">All types</mat-option>
-            <mat-option value="challenge">Challenges</mat-option>
-            <mat-option value="proposal">Proposals</mat-option>
+          <mat-select [attr.aria-label]="t('challenges.filterType')" [value]="typeFilter()" (selectionChange)="typeFilter.set($event.value)">
+            <mat-option value="">{{ t('challenges.allTypes') }}</mat-option>
+            <mat-option value="challenge">{{ t('challenges.typeChallenges') }}</mat-option>
+            <mat-option value="proposal">{{ t('challenges.typeProposals') }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="toolbar-topic" appearance="outline" subscriptSizing="dynamic">
+          <mat-select [attr.aria-label]="t('challenges.filterTopic')" [value]="categoryFilter()" (selectionChange)="categoryFilter.set($event.value)">
+            <mat-option value="">{{ t('challenges.allTopics') }}</mat-option>
+            @for (category of categories; track category) {
+              <mat-option [value]="category">{{ category | categoryLabel: lang }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="toolbar-topic" appearance="outline" subscriptSizing="dynamic">
+          <mat-select [attr.aria-label]="t('challenges.filterDomain')" [value]="domainFilter()" (selectionChange)="domainFilter.set($event.value)">
+            <mat-option value="">{{ t('challenges.allDomains') }}</mat-option>
+            @for (domain of domains(); track domain.slug) {
+              <mat-option [value]="domain.slug">{{ domain.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field class="toolbar-country" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>public</mat-icon>
+          <input #countryInput matInput [placeholder]="t('challenges.allCountries')" [attr.aria-label]="t('challenges.filterCountry')" autocomplete="off"
+            [value]="countrySearch()" (input)="onCountrySearch(countryInput.value)" [matAutocomplete]="countryAuto">
+          <mat-autocomplete #countryAuto autoActiveFirstOption [displayWith]="countryLabel"
+            (optionSelected)="selectCountryFilter($event.option.value)">
+            @for (country of countryOptions(); track country.code) {
+              <mat-option [value]="country.code">{{ country.name }}</mat-option>
+            }
+          </mat-autocomplete>
+          @if (countrySearch()) {
+            <button matIconButton matSuffix type="button" [attr.aria-label]="t('challenges.clearCountry')" (click)="clearCountryFilter()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+        <mat-form-field class="toolbar-language" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>translate</mat-icon>
+          <input #languageInput matInput [placeholder]="t('challenges.allLanguages')" [attr.aria-label]="t('challenges.filterLanguage')" autocomplete="off"
+            [value]="languageSearch()" (input)="onLanguageSearch(languageInput.value)" [matAutocomplete]="languageAuto">
+          <mat-autocomplete #languageAuto autoActiveFirstOption [displayWith]="languageLabel"
+            (optionSelected)="selectLanguageFilter($event.option.value)">
+            @for (language of languageOptions(); track language.code) {
+              <mat-option [value]="language.code" [attr.lang]="language.code">{{ language.name }}</mat-option>
+            }
+          </mat-autocomplete>
+          @if (languageSearch()) {
+            <button matIconButton matSuffix type="button" [attr.aria-label]="t('challenges.clearLanguage')" (click)="clearLanguageFilter()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </mat-form-field>
+        <mat-form-field class="toolbar-sort" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix>sort</mat-icon>
+          <mat-select [attr.aria-label]="t('challenges.sort')" [value]="sortOrder()" (selectionChange)="sortOrder.set($event.value)">
+            <mat-option value="top">{{ t('challenges.sortTop') }}</mat-option>
+            <mat-option value="new">{{ t('challenges.sortNew') }}</mat-option>
+            <mat-option value="active">{{ t('challenges.sortActive') }}</mat-option>
           </mat-select>
         </mat-form-field>
         <mat-form-field class="toolbar-date" appearance="outline" subscriptSizing="dynamic">
-          <mat-date-range-input [rangePicker]="rangePicker" aria-label="Created between">
-            <input matStartDate placeholder="From" [value]="fromDate()" (dateChange)="fromDate.set($event.value)">
-            <input matEndDate placeholder="To" [value]="toDate()" (dateChange)="toDate.set($event.value)">
+          <mat-date-range-input [rangePicker]="rangePicker" [attr.aria-label]="t('challenges.createdBetween')">
+            <input matStartDate [placeholder]="t('challenges.from')" [value]="fromDate()" (dateChange)="fromDate.set($event.value)">
+            <input matEndDate [placeholder]="t('challenges.to')" [value]="toDate()" (dateChange)="toDate.set($event.value)">
           </mat-date-range-input>
           @if (fromDate() || toDate()) {
-            <button matIconButton matSuffix type="button" aria-label="Clear dates" (click)="fromDate.set(null); toDate.set(null)">
+            <button matIconButton matSuffix type="button" [attr.aria-label]="t('challenges.clearDates')" (click)="fromDate.set(null); toDate.set(null)">
               <mat-icon>close</mat-icon>
             </button>
           }
@@ -48,7 +100,7 @@
           <mat-date-range-picker #rangePicker></mat-date-range-picker>
         </mat-form-field>
         <mat-form-field class="toolbar-tags" appearance="outline" subscriptSizing="dynamic">
-          <input #tagInput matInput placeholder="Tags" aria-label="Search tags"
+          <input #tagInput matInput [placeholder]="t('challenges.tags')" [attr.aria-label]="t('challenges.searchTags')"
             [matAutocomplete]="tagAuto" (input)="tagSearch.set(tagInput.value)">
           <mat-autocomplete #tagAuto (optionSelected)="addTag($event.option.value, tagInput)">
             @for (tag of tagOptions(); track tag) {
@@ -57,12 +109,29 @@
           </mat-autocomplete>
         </mat-form-field>
       </mat-toolbar>
+      <div class="loading-bar">
+        @if (isLoading()) {
+          <mat-progress-bar mode="indeterminate" [attr.aria-label]="t('challenges.loading')"></mat-progress-bar>
+        }
+      </div>
+      @if (activeFilterChips().length) {
+        <mat-chip-set class="selected-tags" [attr.aria-label]="t('challenges.activeFilters')">
+          @for (chip of activeFilterChips(); track chip.key) {
+            <mat-chip (removed)="chip.remove()">
+              {{ chip.label }}
+              <button matChipRemove [attr.aria-label]="t('challenges.removeFilter', { label: chip.label })">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip>
+          }
+        </mat-chip-set>
+      }
       @if (selectedTags().length) {
-        <mat-chip-set class="selected-tags" aria-label="Selected tags">
+        <mat-chip-set class="selected-tags" [attr.aria-label]="t('challenges.selectedTags')">
           @for (tag of selectedTags(); track tag) {
             <mat-chip (removed)="removeTag(tag)">
               {{ tag }}
-              <button matChipRemove [attr.aria-label]="'Remove ' + tag">
+              <button matChipRemove [attr.aria-label]="t('challenges.removeTag', { tag })">
                 <mat-icon>cancel</mat-icon>
               </button>
             </mat-chip>
@@ -78,20 +147,13 @@
           [pageSizeOptions]="pageSizeOptions"
           [disabled]="isLoading()"
           showFirstLastButtons
-          aria-label="Select challenges page (top)"
+          [attr.aria-label]="t('challenges.pageSelectTop')"
           (page)="onPage($event)">
         </mat-paginator>
       }
 
       <!-- Challenges Tab -->
-        <div class="challenges-grid">
-          <!-- Debug info -->
-          <div style="display: none;">
-            Data count: {{ challengesData().length }} | 
-            Computed count: {{ challenges().length }} |
-            Loading: {{ isLoading() }}
-          </div>
-          
+        <div class="challenges-grid" [class.is-loading]="isLoading()" [attr.aria-busy]="isLoading()">
           @for (item of challenges(); track item.challenge.id) {
             <app-challenge-item 
               [challenge]="item.challenge" 
@@ -106,7 +168,12 @@
           
           @if (challenges().length === 0 && !isLoading()) {
             <div class="empty-state">
-              <p>No challenges yet. Be the first to create one!</p>
+              @if (hasActiveFilters()) {
+                <p>{{ t('challenges.noMatches') }}</p>
+                <button type="button" class="btn secondary" (click)="clearFilters()">{{ t('challenges.clearFilters') }}</button>
+              } @else {
+                <p>{{ t('challenges.empty') }}</p>
+              }
             </div>
           }
         </div>
@@ -114,13 +181,14 @@
         @if (loadError()) {
           <div class="error-message">
             <p>{{ loadError() }}</p>
-            <button class="btn secondary" (click)="retry()">Retry</button>
+            <button class="btn secondary" (click)="retry()">{{ t('common.retry') }}</button>
           </div>
         }
         
         @if (isLoading()) {
-          <div class="loading-indicator">
-            <p>Loading challenges...</p>
+          <div class="loading-indicator" role="status">
+            <mat-spinner diameter="32"></mat-spinner>
+            <p>{{ t('challenges.loadingText') }}</p>
           </div>
         }
         
@@ -132,7 +200,7 @@
             [pageSizeOptions]="pageSizeOptions"
             [disabled]="isLoading()"
             showFirstLastButtons
-            aria-label="Select challenges page"
+            [attr.aria-label]="t('challenges.pageSelect')"
             (page)="onPage($event)">
           </mat-paginator>
         }
@@ -142,33 +210,34 @@
   <!-- ===== Trust & safeguards ===== -->
   <section class="section trust" id="safeguards">
     <div class="container">
-      <h2>Quality & safeguards</h2>
+      <h2>{{ t('home.safeguards') }}</h2>
       <ul class="badges" role="list">
-        <li class="badge">🤝 Trust earned in the open</li>
-        <li class="badge">🔍 Open source, open to scrutiny</li>
-        <li class="badge">👁️ Transparent by default</li>
-        <li class="badge">🧾 Rules and records anyone can read</li>
-        <li class="badge">🪟 Nothing hidden, nothing sold</li>
-        <li class="badge">🌍 One planet, one conversation</li>
-        <li class="badge">🌱 A shared future, built together</li>
-        <li class="badge">⚖️ One person, one vote</li>
-        <li class="badge">🕊️ Every voice, equal standing</li>
+        <li class="badge">🤝 {{ t('home.badge1') }}</li>
+        <li class="badge">🔍 {{ t('home.badge2') }}</li>
+        <li class="badge">👁️ {{ t('home.badge3') }}</li>
+        <li class="badge">🧾 {{ t('home.badge4') }}</li>
+        <li class="badge">🪟 {{ t('home.badge5') }}</li>
+        <li class="badge">🌍 {{ t('home.badge6') }}</li>
+        <li class="badge">🌱 {{ t('home.badge7') }}</li>
+        <li class="badge">⚖️ {{ t('home.badge8') }}</li>
+        <li class="badge">🕊️ {{ t('home.badge9') }}</li>
       </ul>
-      <p class="fineprint">Designed to elevate thoughtful contributions — not volume.</p>
+      <p class="fineprint">{{ t('home.fineprint') }}</p>
     </div>
   </section>
 
   <!-- ===== CTA ===== -->
   <section class="section cta" id="cta">
     <div class="container cta-inner">
-      <h2>Ready to propose something better?</h2>
-      <p>Draft a law in minutes with guidance and real-time feedback.</p>
+      <h2>{{ t('home.ctaTitle') }}</h2>
+      <p>{{ t('home.ctaText') }}</p>
       <div>
-        <a class="btn primary lg" href="#create">Create proposal</a>
-        <a class="btn secondary lg" href="#learn">Learn more</a>
+        <a class="btn primary lg" routerLink="/add-challenge">{{ t('header.addChallenge') }}</a>
+        <a class="btn secondary lg" routerLink="/how-it-works">{{ t('header.howItWorks') }}</a>
       </div>
     </div>
   </section>
 </main>
 
 <app-footer />
+</ng-container>

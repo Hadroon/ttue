@@ -1,3 +1,4 @@
+<ng-container *transloco="let t">
 <div class="share-wrapper">
   <button
     type="button"
@@ -6,8 +7,8 @@
     (click)="toggle($event)"
     [attr.aria-expanded]="isOpen()"
     aria-haspopup="menu"
-    [attr.aria-label]="ariaLabel()"
-    [title]="ariaLabel()">
+    [attr.aria-label]="ariaLabel() || t('share.share')"
+    [title]="ariaLabel() || t('share.share')">
     <svg class="share-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="18" cy="5" r="3" />
@@ -24,20 +25,21 @@
   @if (isOpen()) {
     <div class="share-dropdown" role="menu">
       <button type="button" class="share-item" role="menuitem" (click)="copyLink($event)">
-        {{ copied() ? '✓ Link copied' : 'Copy link' }}
+        {{ copied() ? '✓ ' + t('share.copied') : t('share.copyLink') }}
       </button>
       @if (canNativeShare()) {
         <button type="button" class="share-item" role="menuitem" (click)="nativeShare($event)">
-          Share via device…
+          {{ t('share.viaDevice') }}
         </button>
       }
       <div class="share-divider" role="separator"></div>
       @for (target of targets(); track target.id) {
         <a class="share-item" role="menuitem" [href]="target.href" target="_blank" rel="noopener noreferrer"
           (click)="closeMenu()">
-          {{ target.label }}
+          {{ target.id === 'email' ? t(target.label) : target.label }}
         </a>
       }
     </div>
   }
 </div>
+</ng-container>

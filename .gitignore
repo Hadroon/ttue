@@ -2,7 +2,7 @@ node_modules
 .sail
 notes.txt
 .env
-!.env.example
 .env.*
 .mcp.*
 mcp.*
+*.md

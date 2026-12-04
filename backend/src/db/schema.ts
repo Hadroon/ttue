@@ -14,16 +14,42 @@ export const users = pgTable("users", {
   websiteUrl: text("website_url"),
   googleId: text("google_id").unique(), // Google OAuth ID
   authProvider: text("auth_provider").default("local").notNull(), // 'local', 'google' or 'dev' (local mock users)
+  emailVerified: boolean("email_verified").default(false).notNull(), // Set by Google sign-in or a completed password reset
+  passwordChangedAt: timestamp("password_changed_at"), // JWTs issued before this are rejected
   reputation: integer("reputation").default(0).notNull(),
   isAdmin: boolean("is_admin").default(false).notNull(),
   lastLoginAt: timestamp("last_login_at"),
   previousLoginAt: timestamp("previous_login_at"), // Login before the current one; baseline for "since last login"
+  emailNotifications: boolean("email_notifications").default(true).notNull(), // Replies and followed-challenge emails
+  language: text("language"), // Interface language (en, hu, ...) for the site and emails; null until known
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => ({
   usernameIdx: index("username_idx").on(table.username),
   emailIdx: index("email_idx").on(table.email),
   googleIdIdx: index("google_id_idx").on(table.googleId),
+}));
+
+// One-time password reset tokens; only the SHA-256 hash of the emailed token is stored
+export const passwordResetTokens = pgTable("password_reset_tokens", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  userIdx: index("password_reset_tokens_user_idx").on(table.userId),
+}));
+
+// Pending email sign-ups; the user row is only created once the emailed link is used
+export const emailVerificationTokens = pgTable("email_verification_tokens", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  emailIdx: index("email_verification_tokens_email_idx").on(table.email),
 }));
 
 // Follower -> followee relationships between users
@@ -192,6 +218,9 @@ export const challenges = pgTable("challenges", {
   tags: json("tags").$type<string[]>().default([]).notNull(),
   votes: integer("votes").default(0).notNull(),
   isMarked: boolean("is_marked").default(false).notNull(),
+  countryCode: text("country_code"), // ISO 3166-1 alpha-2, upper case; NULL = worldwide
+  place: text("place"), // free-text region or city, only set together with a country
+  language: text("language").default("en").notNull(), // ISO 639-1, lower case
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (table) => ({
@@ -203,6 +232,8 @@ export const challenges = pgTable("challenges", {
   urgencyIdx: index("challenge_urgency_idx").on(table.urgency),
   votesIdx: index("challenge_votes_idx").on(table.votes),
   deadlineIdx: index("challenge_deadline_idx").on(table.deadline),
+  countryIdx: index("challenge_country_idx").on(table.countryCode),
+  languageIdx: index("challenge_language_idx").on(table.language),
 }));
 
 // Challenge votes table
@@ -215,6 +246,16 @@ export const challengeVotes = pgTable("challenge_votes", {
 }, (table) => ({
   challengeUserUnique: uniqueIndex("challenge_user_vote_unique").on(table.challengeId, table.userId),
   valueCheck: check("challenge_vote_value_check", sql`${table.value} = 1`),
+}));
+
+// Users following a challenge receive email notifications about its activity
+export const challengeFollows = pgTable("challenge_follows", {
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  challengeId: integer("challenge_id").notNull().references(() => challenges.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  pk: primaryKey({ columns: [table.userId, table.challengeId] }),
+  challengeIdx: index("challenge_follows_challenge_idx").on(table.challengeId),
 }));
 
 // Which community actions people recommend for a challenge (one vote per user per action)
@@ -548,6 +589,21 @@ export const flags = pgTable("flags", {
   userContentUnique: uniqueIndex("flag_user_content_unique").on(table.userId, table.contentType, table.contentId),
   contentTypeIdx: index("flag_content_type_idx").on(table.contentType, table.contentId),
   statusIdx: index("flag_status_idx").on(table.status),
+}));
+
+// Site feedback sent from the "Help us improve" form; read in the admin panel
+export const feedback = pgTable("feedback", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+  name: text("name"),
+  email: text("email"),
+  message: text("message").notNull(),
+  pageUrl: text("page_url"),
+  status: text("status").default("new").notNull(), // 'new' | 'done'
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  statusIdx: index("feedback_status_idx").on(table.status),
+  createdAtIdx: index("feedback_created_at_idx").on(table.createdAt),
 }));
 
 // Donations confirmed as paid by Stripe. Where it was given is snapshotted from the Checkout Session

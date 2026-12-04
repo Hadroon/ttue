@@ -1,13 +1,20 @@
-<footer class="site-footer" role="contentinfo">
+<footer class="site-footer" role="contentinfo" *transloco="let t">
   <div class="container footer-inner">
     <div>
-      <a class="brand" routerLink="/">Time to unite Earth</a>
-      <p class="fineprint">An open, nonpartisan civic project for high-quality participation.</p>
+      <a class="brand" routerLink="/">{{ t('common.siteName') }}</a>
+      <p class="fineprint">{{ t('footer.tagline') }}</p>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a routerLink="/terms">Terms</a>
-      <a routerLink="/privacy">Privacy</a>
-      <a href="mailto:timetouniteearth@gmail.com">Contact</a>
+    <nav class="footer-nav" [attr.aria-label]="t('footer.nav')">
+      <a routerLink="/support">{{ t('footer.supportUs') }}</a>
+      <a routerLink="/terms">{{ t('footer.terms') }}</a>
+      <a routerLink="/privacy">{{ t('footer.privacy') }}</a>
+      <a href="mailto:timetouniteearth@gmail.com">{{ t('footer.contact') }}</a>
+      <select class="language-select" [attr.aria-label]="t('common.language')"
+              [value]="uiLanguage.current()" (change)="changeLanguage($event)">
+        @for (language of languages; track language.code) {
+          <option [value]="language.code" [selected]="language.code === uiLanguage.current()">{{ language.name }}</option>
+        }
+      </select>
     </nav>
   </div>
 </footer>

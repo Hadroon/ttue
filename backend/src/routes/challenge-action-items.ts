@@ -3,6 +3,7 @@ import { challenges, challengeActions, challengeActionItems, donations, users } 
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { ACTION_KEYS, KINDS, ValidationError, getKind, parseItemData, type ActionKey, type KindDef } from "../services/action-items";
+import { limitWrite } from "../utils/rate-limit";
 
 const ACTION_KEY_LIST: readonly string[] = ACTION_KEYS;
 const MAX_BODY_BYTES = 50_000;
@@ -189,6 +190,8 @@ export async function handleCreateActionItem(req: Request, challengeId: number):
   const auth = await authenticate(req);
   if (auth instanceof Response) return auth;
   const userId = auth.user.userId;
+  const limited = limitWrite(userId, "actionItem");
+  if (limited) return limited;
 
   try {
     const body = await readBody(req);
@@ -288,6 +291,8 @@ export async function handleUpdateActionItem(req: Request, challengeId: number, 
   const auth = await authenticate(req);
   if (auth instanceof Response) return auth;
   const userId = auth.user.userId;
+  const limited = limitWrite(userId, "actionItem");
+  if (limited) return limited;
 
   try {
     const body = await readBody(req);

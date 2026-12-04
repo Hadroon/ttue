@@ -1,16 +1,16 @@
-<header class="site-header" role="banner">
+<header class="site-header" role="banner" *transloco="let t">
   <div class="container header-inner">
     <a class="brand" routerLink="/">
       <!-- <span class="brand-logo" aria-hidden="true">⚖️</span> -->
       <img style="width: 33px;" src="/favicon.png" alt="" class="brand-logo" aria-hidden="true" />
-      <span class="brand-text">Time to unite Earth</span>
+      <span class="brand-text">{{ t('common.siteName') }}</span>
     </a>
 
-    <nav class="main-nav" aria-label="Primary">
-      <a href="/challenges">Challenges</a>
-      <!-- <a href="/test">Test</a> -->
+    <nav class="main-nav" [attr.aria-label]="t('header.primaryNav')">
+      <a routerLink="/challenges">{{ t('header.challenges') }}</a>
       <!-- <a href="#proposals">Explore Laws</a> -->
-      <a routerLink="/how-it-works">How it works</a>
+      <a routerLink="/how-it-works">{{ t('header.howItWorks') }}</a>
+      <a routerLink="/support">{{ t('header.supportUs') }}</a>
       <!-- <a routerLink="/article-workbench">Workbench</a> -->
       <!-- <a href="#about">About</a> -->
     </nav>
@@ -18,22 +18,22 @@
     <div class="header-cta">
       <app-share-button
         [currentPage]="true"
-        [title]="'Time to unite Earth'"
+        [title]="t('common.siteName')"
         [resolveContent]="pageShareContent"
-        ariaLabel="Share this page">
+        [ariaLabel]="t('header.sharePage')">
       </app-share-button>
       @if (!authService.isLoggedIn()) {
-        <a class="btn ghost" href="#signin" (click)="openSignInModal(); $event.preventDefault()">Sign in</a>
+        <a class="btn ghost" href="#signin" (click)="openSignInModal(); $event.preventDefault()">{{ t('header.signIn') }}</a>
       } @else {
-        <a class="user-greeting" [routerLink]="['/profile', authService.currentUser()?.username]">Hi, {{ authService.currentUser()?.displayName || authService.currentUser()?.username }}</a>
+        <a class="user-greeting" [routerLink]="['/profile', authService.currentUser()?.username]">{{ t('header.greeting', { name: authService.currentUser()?.displayName || authService.currentUser()?.username }) }}</a>
         @if (authService.isAdmin()) {
-          <a class="btn ghost" routerLink="/admin">Admin</a>
+          <a class="btn ghost" routerLink="/admin">{{ t('header.admin') }}</a>
         }
-        <a class="btn ghost" (click)="logout()">Sign out</a>
+        <a class="btn ghost" (click)="logout()">{{ t('header.signOut') }}</a>
       }
-      <a class="btn primary" routerLink="/add-challenge">Add challenge</a>
+      <a class="btn primary" routerLink="/add-challenge">{{ t('header.addChallenge') }}</a>
     </div>
 
-    <button class="hamburger" aria-label="Open menu" (click)="toggleNav()">☰</button>
+    <button class="hamburger" [attr.aria-label]="t('header.openMenu')" (click)="toggleNav()">☰</button>
   </div>
 </header>

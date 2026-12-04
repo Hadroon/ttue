@@ -3,11 +3,14 @@ import { flags, users } from "../db/schema";
 import { eq, and } from "drizzle-orm";
 import { authenticate } from "../middleware/auth";
 import { TEXT_LIMITS } from "../utils/text-limits";
+import { limitWrite } from "../utils/rate-limit";
 
 // POST /api/flags  — create a flag (or 409 if already flagged by this user)
 export async function handleCreateFlag(req: Request): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "flag");
+  if (limited) return limited;
 
   try {
     const { contentType, contentId, reason } = await req.json();

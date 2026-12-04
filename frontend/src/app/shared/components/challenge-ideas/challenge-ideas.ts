@@ -7,19 +7,26 @@ import { MatIconModule } from "@angular/material/icon";
 import { ContentActionsMenu } from '../content-actions-menu/content-actions-menu';
 import { Comments } from '../comments/comments';
 import { ShareButton } from '../share-button/share-button';
+import { challengePath } from '../../utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { LocalDatePipe } from '../../i18n/display-pipes';
 @Component({
   selector: 'app-challenge-ideas',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, Comments, ShareButton],
+  imports: [TranslocoDirective, LocalDatePipe, CommonModule, FormsModule, RouterLink, MatIconModule, ContentActionsMenu, Comments, ShareButton],
   templateUrl: './challenge-ideas.html',
   styleUrl: './challenge-ideas.css'
 })
 export class ChallengeIdeas implements OnInit {
+  private readonly transloco = inject(TranslocoService);
   @Input() challengeId!: string | number;
+  // Gives links to the challenge page their readable slug
+  @Input() challengeTitle?: string | null;
   @Input() allIdeas: Idea[] = [];
   @Input() compact: boolean = true;
   @Input() totalCount?: number;
+  @Input() showStepBadge: boolean = true;
   @Output() voteIdea = new EventEmitter<string>();
 
   isExpanded = false;
@@ -33,6 +40,11 @@ export class ChallengeIdeas implements OnInit {
   readonly highlightedId = signal<string | null>(null);
 
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  // A string keeps the routerLink binding stable between change detection runs
+  get challengePath(): string {
+    return challengePath(this.challengeId, this.challengeTitle);
+  }
   // A shared link like #idea-12 to bring into view once the ideas have loaded
   private pendingFragment: string | null = (() => {
     const fragment = inject(ActivatedRoute).snapshot.fragment;
@@ -126,7 +138,7 @@ export class ChallengeIdeas implements OnInit {
         this.filteredIdeas.sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
         break;
       case 'title':
-        this.filteredIdeas.sort((a, b) => a.title.localeCompare(b.title));
+        this.filteredIdeas.sort((a, b) => a.title.localeCompare(b.title, this.transloco.getActiveLang()));
         break;
     }
   }

@@ -1,6 +1,5 @@
+<ng-container *transloco="let t; currentLang as lang">
 <!-- ===== Header ===== -->
-<!-- @if(!environment.production || welcome()) { -->
-@if(welcome()) {
 <app-header></app-header>
 <main id="main" role="main">
   <!-- ===== Hero ===== -->
@@ -13,54 +12,93 @@
           <strong>expert review</strong>, <strong>evidence</strong>, and
           <strong>transparent voting</strong> — built for quality participation.
         </p> -->
-        <h1 class="title">Shaping our future, <br /> 
-          <span class="gradient-text">together and directly.</span>
+        <h1 class="title">{{ t('home.titleLine1') }} <br />
+          <span class="gradient-text">{{ t('home.titleLine2') }}</span>
         </h1>
         <!-- <p>Its time to unite earth. If we dont pull touhether, we will be opressed.</p> -->
-        <p class="lead">
-          To help our society move past the friction of obsolete political systems and narrow company interests, entering a <strong>transparent era of collective action</strong>. timetounite.earth is an <strong>open-source platform</strong> where <strong>every voice</strong> has a place. We replace closed-door debates with <strong>open ideas</strong>, ensuring that the path to a better world—rooted in <strong>equality, self-improvement, and the care of our planet</strong>—is built by all of us, together. A shared home, a common journey, and the power to <strong>shape our future directly</strong>.
-        </p>
+        <p class="lead" [innerHTML]="t('home.leadHtml')"></p>
         <div class="hero-actions">
-          <a class="btn primary" routerLink="/add-challenge">Add challenge</a>
-          <a class="btn secondary" routerLink="/challenges">Explore challenges</a>
+          <a class="btn primary" routerLink="/add-challenge">{{ t('header.addChallenge') }}</a>
+          <a class="btn secondary" routerLink="/challenges">{{ t('home.exploreChallenges') }}</a>
         </div>
 
-        <ul class="stat-list" aria-label="Platform stats">
+        <ul class="stat-list" [attr.aria-label]="t('home.statsLabel')">
           <li>
-            <span class="stat">{{ stats().challenges.toLocaleString('en-US') }}</span>
-            <span class="stat-label">challenges &amp; proposals</span>
+            <span class="stat">{{ stats().challenges.toLocaleString(lang) }}</span>
+            <span class="stat-label">{{ t('home.statChallenges') }}</span>
           </li>
           <li>
-            <span class="stat">{{ stats().ideas.toLocaleString('en-US') }}</span>
-            <span class="stat-label">ideas</span>
+            <span class="stat">{{ stats().ideas.toLocaleString(lang) }}</span>
+            <span class="stat-label">{{ t('home.statIdeas') }}</span>
           </li>
           <li>
-            <span class="stat">{{ stats().actions.toLocaleString('en-US') }}</span>
-            <span class="stat-label">actions</span>
+            <span class="stat">{{ stats().actions.toLocaleString(lang) }}</span>
+            <span class="stat-label">{{ t('home.statActions') }}</span>
           </li>
         </ul>
       </div>
 
       <!-- <app-demo-card></app-demo-card> -->
       <div class="engagement-cards">
+        <!-- CHANGE: logged-in users get a shortcut to what changed in the challenges and people they follow -->
+        @if (authService.currentUser(); as user) {
+          <article class="engagement-card engagement-card-following">
+            <div class="engagement-card-accent" aria-hidden="true"></div>
+            <div class="engagement-card-content">
+              <div class="engagement-card-header">
+                <div class="engagement-card-icon" aria-hidden="true">🔔</div>
+                <span class="engagement-card-badge">{{ t('home.followingBadge') }}</span>
+              </div>
+              <h3>{{ t('home.followingTitle') }}</h3>
+              <p>
+                {{ t('home.followingText') }}
+              </p>
+            </div>
+            <a class="engagement-card-button" [routerLink]="['/profile', user.username, 'following']">
+              <span>{{ t('home.followingButton') }}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        } @else {
+          <!-- Logged-out visitors get an invitation in the same slot, so both cards always show -->
+          <article class="engagement-card engagement-card-following">
+            <div class="engagement-card-accent" aria-hidden="true"></div>
+            <div class="engagement-card-content">
+              <div class="engagement-card-header">
+                <div class="engagement-card-icon" aria-hidden="true">🔔</div>
+                <span class="engagement-card-badge">{{ t('home.joinBadge') }}</span>
+              </div>
+              <h3>{{ t('home.joinTitle') }}</h3>
+              <p>
+                {{ t('home.joinText') }}
+              </p>
+            </div>
+            <button class="engagement-card-button" type="button" (click)="openSignIn()">
+              <span>{{ t('home.joinButton') }}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        }
+
         <article class="engagement-card engagement-card-feedback">
           <div class="engagement-card-accent" aria-hidden="true"></div>
           <div class="engagement-card-content">
             <div class="engagement-card-header">
               <div class="engagement-card-icon" aria-hidden="true">💬</div>
-              <span class="engagement-card-badge">Feedback</span>
+              <span class="engagement-card-badge">{{ t('home.feedbackBadge') }}</span>
             </div>
-            <h3>Help us improve timetounite.earth</h3>
+            <h3>{{ t('feedback.title') }}</h3>
             <p>
-              What features or design changes would make this platform better for you? Send your feedback directly to our core team to shape our next updates.
+              {{ t('home.feedbackText') }}
             </p>
           </div>
-          <a class="engagement-card-button" href="mailto:timetouniteearth@gmail.com?subject=Feedback%20for%20timetounite.earth">
-            <span>Send feedback</span>
+          <button class="engagement-card-button" type="button" (click)="openFeedbackModal()">
+            <span>{{ t('feedback.send') }}</span>
             <span aria-hidden="true">&rarr;</span>
-          </a>
+          </button>
         </article>
 
+        <!-- CHANGE: support card hidden for now (commented out, not removed)
         <article class="engagement-card engagement-card-support">
           <div class="engagement-card-accent" aria-hidden="true"></div>
           <div class="engagement-card-content">
@@ -78,6 +116,7 @@
             <span aria-hidden="true">❤️</span>
           </button>
         </article>
+        -->
       </div>
     </div>
   </section>
@@ -87,10 +126,10 @@
     <div class="container">
       <div class="how-teaser-inner">
         <div class="how-teaser-text">
-          <span class="how-teaser-kicker">How it works</span>
-          <h2 id="how-teaser-title">From a problem to a blueprint, in six steps</h2>
-          <p>Share a challenge, draft solutions together, get expert review and refine them in the open &mdash; until a plan is ready to put in front of decision-makers.</p>
-          <a class="btn primary lg" routerLink="/how-it-works">See how it works <span aria-hidden="true">&rarr;</span></a>
+          <span class="how-teaser-kicker">{{ t('header.howItWorks') }}</span>
+          <h2 id="how-teaser-title">{{ t('home.howTitle') }}</h2>
+          <p>{{ t('home.howText') }}</p>
+          <a class="btn primary lg" routerLink="/how-it-works">{{ t('home.howButton') }} <span aria-hidden="true">&rarr;</span></a>
         </div>
         <img class="how-teaser-logo" src="/favicon.png" alt="" aria-hidden="true" />
       </div>
@@ -147,13 +186,13 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Get involved</span>
-          <h2>Challenges & Ideas</h2>
-          <p class="section-subtitle">Collaborate on solving pressing policy problems and share innovative ideas</p>
+          <span class="eyebrow">{{ t('home.getInvolved') }}</span>
+          <h2>{{ t('home.challengesIdeas') }}</h2>
+          <p class="section-subtitle">{{ t('home.challengesSubtitle') }}</p>
         </div>
         <div class="section-head-actions">
-          <a class="link" routerLink="/challenges">See all</a>
-          <a class="btn primary" routerLink="/add-challenge">Add challenge</a>
+          <a class="link" routerLink="/challenges">{{ t('home.seeAll') }}</a>
+          <a class="btn primary" routerLink="/add-challenge">{{ t('header.addChallenge') }}</a>
         </div>
       </div>
 
@@ -253,69 +292,35 @@
   <!-- ===== Trust & safeguards ===== -->
   <section class="section trust" id="safeguards">
     <div class="container">
-      <span class="eyebrow">Trust</span>
-      <h2>Quality & safeguards</h2>
+      <span class="eyebrow">{{ t('home.trust') }}</span>
+      <h2>{{ t('home.safeguards') }}</h2>
       <ul class="badges" role="list">
-        <li class="badge">🤝 Trust earned in the open</li>
-        <li class="badge">🔍 Open source, open to scrutiny</li>
-        <li class="badge">👁️ Transparent by default</li>
-        <li class="badge">🧾 Rules and records anyone can read</li>
-        <li class="badge">🪟 Nothing hidden, nothing sold</li>
-        <li class="badge">🌍 One planet, one conversation</li>
-        <li class="badge">🌱 A shared future, built together</li>
-        <li class="badge">⚖️ One person, one vote</li>
-        <li class="badge">🕊️ Every voice, equal standing</li>
+        <li class="badge">🤝 {{ t('home.badge1') }}</li>
+        <li class="badge">🔍 {{ t('home.badge2') }}</li>
+        <li class="badge">👁️ {{ t('home.badge3') }}</li>
+        <li class="badge">🧾 {{ t('home.badge4') }}</li>
+        <li class="badge">🪟 {{ t('home.badge5') }}</li>
+        <li class="badge">🌍 {{ t('home.badge6') }}</li>
+        <li class="badge">🌱 {{ t('home.badge7') }}</li>
+        <li class="badge">⚖️ {{ t('home.badge8') }}</li>
+        <li class="badge">🕊️ {{ t('home.badge9') }}</li>
       </ul>
-      <p class="fineprint">Designed to elevate thoughtful contributions — not volume.</p>
+      <p class="fineprint">{{ t('home.fineprint') }}</p>
     </div>
   </section>
 
   <!-- ===== CTA ===== -->
   <section class="section cta" id="cta">
     <div class="container cta-inner">
-      <h2>Ready to propose something better?</h2>
-      <p>Draft a challenge in minutes with guidance and real-time feedback.</p>
+      <h2>{{ t('home.ctaTitle') }}</h2>
+      <p>{{ t('home.ctaText') }}</p>
       <div class="cta-actions">
-        <a class="btn primary lg" routerLink="/add-challenge">Add challenge</a>
-        <a class="btn secondary lg" routerLink="/how-it-works">How it works</a>
+        <a class="btn primary lg" routerLink="/add-challenge">{{ t('header.addChallenge') }}</a>
+        <a class="btn secondary lg" routerLink="/how-it-works">{{ t('header.howItWorks') }}</a>
       </div>
     </div>
   </section>
 </main>
 
 <app-footer />
-}
-@else {
-<div class="welcome-form">
-  <div class="welcome-header">
-    <h2>🚧 Under Construction</h2>
-    <div style="text-align: left;">
-
-      <p class="welcome-subtitle">Welcome to the site, a platform for civic engagement and participation.</p>
-      <p style="margin-top: 16px;" class="welcome-subtitle">If you want to enter, please provide the passcode.</p>
-    </div>
-  </div>
-  
-  <form class="example-form">
-    <mat-form-field class="example-full-width">
-      <mat-label>Enter Passcode</mat-label>
-      <input matInput 
-             type="password"
-             [(ngModel)]="welcomePassword" 
-             (keydown.enter)="enterForum()"
-             placeholder="Passcode">
-    </mat-form-field>
-    
-    <button type="button" 
-            class="enter-btn" 
-            (click)="enterForum()"
-            [disabled]="!welcomePassword">
-      Enter Site
-    </button>
-  </form>
-</div>
-<!-- <p>Welcome to New Democracy, a platform for civic engagement and participation.</p>
-<p>Would you like to reach the forum?</p>
-<input type="text" [(ngModel)]="welcomePassword" placeholder="Password" />
-<button (click)="enterForum()">Enter</button> -->
-}
+</ng-container>

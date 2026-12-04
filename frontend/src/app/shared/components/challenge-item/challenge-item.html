@@ -96,6 +96,7 @@
   
   <app-challenge-ideas 
     [challengeId]="challenge.id" 
+    [challengeTitle]="challenge.title"
     [allIdeas]="allIdeas" 
     [totalCount]="ideaCount"
     [compact]="true"
@@ -104,6 +105,7 @@
   <app-comments 
     [entityId]="challenge.id" 
     [entityType]="'challenge'" 
+    [shareChallengeTitle]="challenge.title"
     [allComments]="allComments"
     [compact]="true"
     [parentIsMarked]="!!challenge.isMarked"

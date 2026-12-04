@@ -1,6 +1,7 @@
+<ng-container *transloco="let t">
 <article class="challenge-card" [class.is-marked]="challenge().isMarked">
   @if (challenge().isMarked) {
-  <div class="marked-banner">⚠ Reviewed by moderator</div>
+  <div class="marked-banner">⚠ {{ t('challengeCard.reviewed') }}</div>
   }
   <!-- <div class="challenge-vote">
     <button class="vote-btn-large" [class.voted]="challenge().voted" (click)="onVote()"
@@ -12,7 +13,6 @@
   <div class="challenge-content">
     <div class="challenge-header">
       <!-- <div class="challenge-meta">
-        <span class="chip">{{ challenge.category }}</span>
         <span class="urgency-badge" [class]="getUrgencyClass(challenge.urgency)">
           {{ challenge.urgency }}
         </span>
@@ -26,10 +26,21 @@
 
     <div class="challenge-body">
       <div class="challenge-step-row">
-        <span class="step-badge">1. {{ challenge().type === 'proposal' ? 'Proposal' : 'Challenge' }}</span>
+        <span class="challenge-meta">
+          <span class="step-badge">1. {{ challenge().type === 'proposal' ? t('challengeCard.proposal') : t('challengeCard.challenge') }}</span>
+          @if (topic(); as topic) {
+          <button type="button" class="chip chip-filter" [title]="t('challengeCard.filterTopic')" (click)="filterBy({ category: topic })">{{ topicLabel() }}</button>
+          }
+          @if (location(); as location) {
+          <button type="button" class="chip chip-filter location-chip" [title]="t('challengeCard.filterLocation', { location })" (click)="filterBy({ country: challenge().countryCode! })">{{ location }}</button>
+          }
+          @if (languageLabel(); as languageLabel) {
+          <button type="button" class="chip chip-filter language-chip" [title]="t('challengeCard.filterLanguage')" [attr.lang]="challenge().language" (click)="filterBy({ language: challenge().language! })">{{ languageLabel }}</button>
+          }
+        </span>
         <span class="share-tools">
-          <app-share-button [title]="challenge().title" [text]="challenge().description" path="/article-workbench"
-            [queryParams]="{ challengeId: challenge().id }" ariaLabel="Share this challenge">
+          <app-share-button [title]="challenge().title" [text]="challenge().description" [path]="challengePath()"
+            [ariaLabel]="t('challengeCard.share')">
           </app-share-button>
           <app-content-actions-menu contentType="challenge" [contentId]="challenge().id"
             [contentLabel]="challenge().title">
@@ -38,13 +49,12 @@
       </div>
       <div class="challenge-vote">
         <button class="vote-btn-large" [class.voted]="challenge().voted" (click)="onVote()"
-          [disabled]="challenge().isMarked" [attr.aria-label]="'Vote for ' + challenge().title">
+          [disabled]="challenge().isMarked" [attr.aria-label]="t('challengeCard.voteFor', { title: challenge().title })">
           <span class="vote-icon">▲</span>
           <span class="vote-count">{{ challenge().votes }}</span>
         </button>
         <h3>
-          <a class="challenge-title-link" [routerLink]="['/article-workbench']"
-            [queryParams]="{ challengeId: challenge().id }">
+          <a class="challenge-title-link" [routerLink]="challengePath()">
             {{ challenge().title }}
           </a>
         </h3>
@@ -59,18 +69,18 @@
     <div class="challenge-actions">
       <div class="challenge-actions-left">
         <span class="challenge-proposer">
-          Proposed by
+          {{ t('challengeCard.proposedBy') }}
           @if (challenge().creatorUsername; as username) {
             <a class="challenge-proposer-link" [routerLink]="['/profile', username]">{{ username }}</a>
           } @else {
-            Unknown
+            {{ t('common.unknown') }}
           }
         </span>
       </div>
       <div class="challenge-actions-right">
-          <button class="btn secondary sm" (click)="navigateToWorkbench()" [disabled]="challenge().isMarked">Explore
-            Challenge</button>
+          <button class="btn secondary sm" (click)="navigateToWorkbench()" [disabled]="challenge().isMarked">{{ t('challengeCard.explore') }}</button>
         </div>
     </div>
   </div>
 </article>
+</ng-container>

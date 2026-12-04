@@ -1,10 +1,11 @@
+<ng-container *transloco="let t">
 <div class="cam-wrapper">
   <button
     class="cam-trigger"
     (click)="toggle($event)"
     [attr.aria-expanded]="isOpen"
-    aria-label="More actions"
-    title="More actions">
+    [attr.aria-label]="t('contentMenu.moreActions')"
+    [title]="t('contentMenu.moreActions')">
     ···
   </button>
 
@@ -12,11 +13,12 @@
     <div class="cam-dropdown" role="menu">
       @if (isLoggedIn) {
         <button class="cam-item report" role="menuitem" (click)="openFlagModal($event)">
-          ⚑ Report
+          ⚑ {{ t('contentMenu.report') }}
         </button>
       } @else {
-        <span class="cam-item disabled">Sign in to report</span>
+        <span class="cam-item disabled">{{ t('contentMenu.signInToReport') }}</span>
       }
     </div>
   }
 </div>
+</ng-container>

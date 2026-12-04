@@ -13,6 +13,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 type FormatCommand = 'bold' | 'italic' | 'underline' | 'insertUnorderedList' | 'insertOrderedList';
 
 interface ToolbarAction {
@@ -25,6 +26,7 @@ let nextId = 0;
 
 @Component({
   selector: 'app-rich-text-editor',
+  imports: [TranslocoDirective],
   templateUrl: './rich-text-editor.html',
   styleUrl: './rich-text-editor.css',
   providers: [
@@ -36,6 +38,7 @@ let nextId = 0;
   ]
 })
 export class RichTextEditor implements ControlValueAccessor, AfterViewInit {
+  private readonly transloco = inject(TranslocoService);
   readonly label = input<string>('');
   readonly placeholder = input<string>('');
   readonly required = input(false, { transform: booleanAttribute });
@@ -44,11 +47,11 @@ export class RichTextEditor implements ControlValueAccessor, AfterViewInit {
   readonly labelId = `rte-label-${nextId++}`;
 
   readonly actions: ToolbarAction[] = [
-    { command: 'bold', label: 'Bold', icon: 'format_bold' },
-    { command: 'italic', label: 'Italic', icon: 'format_italic' },
-    { command: 'underline', label: 'Underline', icon: 'format_underlined' },
-    { command: 'insertUnorderedList', label: 'Bulleted list', icon: 'format_list_bulleted' },
-    { command: 'insertOrderedList', label: 'Numbered list', icon: 'format_list_numbered' }
+    { command: 'bold', label: 'editor.bold', icon: 'format_bold' },
+    { command: 'italic', label: 'editor.italic', icon: 'format_italic' },
+    { command: 'underline', label: 'editor.underline', icon: 'format_underlined' },
+    { command: 'insertUnorderedList', label: 'editor.bulletedList', icon: 'format_list_bulleted' },
+    { command: 'insertOrderedList', label: 'editor.numberedList', icon: 'format_list_numbered' }
   ];
 
   readonly activeCommands = signal<ReadonlySet<FormatCommand>>(new Set());
@@ -161,7 +164,7 @@ export class RichTextEditor implements ControlValueAccessor, AfterViewInit {
   applyLink(): void {
     const url = this.normalizeUrl(this.linkUrl());
     if (!url) {
-      this.linkError.set('Enter a valid web address, e.g. example.com');
+      this.linkError.set(this.transloco.translate('editor.invalidUrl'));
       return;
     }
 

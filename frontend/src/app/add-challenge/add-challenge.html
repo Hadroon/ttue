@@ -1,3 +1,4 @@
+<ng-container *transloco="let t; currentLang as lang">
 <!-- ===== Header ===== -->
 <app-header></app-header>
 
@@ -5,11 +6,9 @@
   @if (isAuthenticated()) {
     <section class="hero">
       <div class="container page-head">
-        <div class="kicker">New challenge</div>
-        <h1>Name a problem. <span class="gradient-text">Let everyone solve it.</span></h1>
-        <p class="lead">
-          Every blueprint starts with a clearly described problem. Tell the community what is going wrong, who it affects and why it matters &mdash; then open it up for <strong>ideas, evidence and expert review</strong>.
-        </p>
+        <div class="kicker">{{ t('addChallenge.kicker') }}</div>
+        <h1>{{ t('addChallenge.titleBefore') }} <span class="gradient-text">{{ t('addChallenge.titleHighlight') }}</span></h1>
+        <p class="lead" [innerHTML]="t('addChallenge.leadHtml')"></p>
       </div>
     </section>
 
@@ -19,67 +18,103 @@
           <div class="card-accent" aria-hidden="true"></div>
 
           <fieldset class="form-group">
-            <legend class="group-title"><span class="group-icon" aria-hidden="true">📝</span>Basics</legend>
-            <p class="group-hint">The essentials people see first in the challenge list.</p>
+            <legend class="group-title"><span class="group-icon" aria-hidden="true">📝</span>{{ t('addChallenge.basics') }}</legend>
+            <p class="group-hint">{{ t('addChallenge.basicsHint') }}</p>
 
-            <div class="type-options" role="radiogroup" aria-label="Type">
+            <div class="type-options" role="radiogroup" [attr.aria-label]="t('addChallenge.type')">
               @for (option of typeOptions; track option.value) {
                 <label class="type-option" [class.selected]="challenge.type === option.value">
                   <input type="radio" class="visually-hidden" name="type" [value]="option.value" [(ngModel)]="challenge.type">
                   <span class="type-icon" [class.alt]="option.value === 'proposal'" aria-hidden="true">{{ option.icon }}</span>
                   <span class="type-text">
-                    <span class="type-title">{{ option.label }}</span>
-                    <span class="type-desc">{{ option.description }}</span>
+                    <span class="type-title">{{ t(option.label) }}</span>
+                    <span class="type-desc">{{ t(option.description) }}</span>
                   </span>
                   <span class="type-check" aria-hidden="true">✓</span>
                 </label>
               }
             </div>
 
-            <!-- Category and civic domain are hidden for now; defaults are sent from add-challenge.ts.
             <div class="field-row two">
               <mat-form-field appearance="outline">
-                <mat-label>Category</mat-label>
-                <mat-select [(ngModel)]="challenge.category" name="category" required>
+                <mat-label>{{ t('addChallenge.topic') }}</mat-label>
+                <mat-select [ngModel]="challenge.category" (ngModelChange)="onCategoryChange($event)" name="category">
+                  <mat-option [value]="">{{ t('addChallenge.none') }}</mat-option>
                   @for (category of categories; track category) {
-                    <mat-option [value]="category">{{ category }}</mat-option>
+                    <mat-option [value]="category">{{ category | categoryLabel: lang }}</mat-option>
                   }
                 </mat-select>
               </mat-form-field>
 
-              <mat-form-field appearance="outline">
-                <mat-label>Civic domain</mat-label>
-                <mat-select [(ngModel)]="challenge.domainSlug" name="domainSlug" required [disabled]="domainsLoading()">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ t('addChallenge.domain') }}</mat-label>
+                <mat-select [(ngModel)]="challenge.domainSlug" (selectionChange)="onDomainSelected()" name="domainSlug" [disabled]="domainsLoading()">
+                  <mat-option [value]="">{{ t('addChallenge.none') }}</mat-option>
                   @for (domain of domains(); track domain.slug) {
                     <mat-option [value]="domain.slug">{{ domain.name }}</mat-option>
                   }
                 </mat-select>
+                <mat-hint>{{ t('addChallenge.domainHint') }}</mat-hint>
               </mat-form-field>
             </div>
-            -->
 
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Title</mat-label>
-              <input matInput [(ngModel)]="challenge.title" name="title" required maxlength="200" placeholder="A clear, concise problem statement">
+              <mat-label>{{ t('addChallenge.title') }}</mat-label>
+              <input matInput [(ngModel)]="challenge.title" name="title" required maxlength="200" [placeholder]="t('addChallenge.titlePlaceholder')">
                             @if (challenge.type === 'proposal') {
-                              <mat-hint>Name the change you propose &mdash; e.g. &ldquo;Run an hourly bus line to every rural village&rdquo;.</mat-hint>
+                              <mat-hint>{{ t('addChallenge.titleHintProposal') }}</mat-hint>
                             } @else {
-                              <mat-hint>Describe the problem, not the solution &mdash; e.g. &ldquo;Rural areas lack reliable public transport&rdquo;.</mat-hint>
+                              <mat-hint>{{ t('addChallenge.titleHintChallenge') }}</mat-hint>
                             }
             </mat-form-field>
 
             <app-rich-text-editor
-              label="Description"
+              [label]="t('addChallenge.description')"
               required
-              placeholder="Explain the context, who is affected, and why it matters"
+              [placeholder]="t('addChallenge.descriptionPlaceholder')"
               [(ngModel)]="challenge.description"
               name="description">
             </app-rich-text-editor>
           </fieldset>
 
           <fieldset class="form-group">
-            <legend class="group-title"><span class="group-icon alt" aria-hidden="true">⚙️</span>Details <span class="optional">optional</span></legend>
-            <p class="group-hint">Help contributors prioritise: by when do you need answers?</p>
+            <legend class="group-title"><span class="group-icon alt" aria-hidden="true">⚙️</span>{{ t('addChallenge.details') }} <span class="optional">{{ t('addChallenge.optional') }}</span></legend>
+            <p class="group-hint">{{ t('addChallenge.detailsHint') }}</p>
+
+            <div class="field-row three location-row">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ t('addChallenge.country') }}</mat-label>
+                <input matInput name="countryQuery" autocomplete="off" [placeholder]="t('addChallenge.earth')"
+                       [ngModel]="countryQuery()" (ngModelChange)="onCountryInput($event)" (blur)="onCountryBlur()"
+                       [matAutocomplete]="countryAuto">
+                <mat-autocomplete #countryAuto autoActiveFirstOption>
+                  @for (country of countryOptions(); track country.code) {
+                    <mat-option [value]="country.name">{{ country.name }}</mat-option>
+                  }
+                </mat-autocomplete>
+                @if (countryQuery().trim() && !challenge.countryCode && !isEarthSelected()) {
+                  <mat-hint class="hint-warning">{{ t('addChallenge.chooseFromList') }}</mat-hint>
+                } @else {
+                  <mat-hint>{{ t('addChallenge.earthHint') }}</mat-hint>
+                }
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ t('addChallenge.place') }}</mat-label>
+                <input matInput [(ngModel)]="challenge.place" name="place" maxlength="100"
+                       [disabled]="!challenge.countryCode" [placeholder]="t('addChallenge.placePlaceholder')">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>{{ t('common.language') }}</mat-label>
+                <mat-select [(ngModel)]="challenge.language" name="language">
+                  @for (language of languages; track language.code) {
+                    <mat-option [value]="language.code" [attr.lang]="language.code">{{ language.name }}</mat-option>
+                  }
+                </mat-select>
+                <mat-hint>{{ t('addChallenge.languageHint') }}</mat-hint>
+              </mat-form-field>
+            </div>
 
             <div class="field-row three">
               <!-- Urgency and reward pool are hidden for now; defaults are sent from add-challenge.ts.
@@ -98,7 +133,7 @@
               </mat-form-field>
                               -->
               <mat-form-field appearance="outline">
-                <mat-label>Deadline</mat-label>
+                <mat-label>{{ t('addChallenge.deadline') }}</mat-label>
                 <input matInput [matDatepicker]="picker" [min]="minDeadline" [(ngModel)]="challenge.deadline" name="deadline">
                 <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                 <mat-datepicker #picker></mat-datepicker>
@@ -107,13 +142,13 @@
 
             <div class="tags-section">
               <mat-form-field appearance="outline" class="tag-input">
-                <mat-label>Tags</mat-label>
+                <mat-label>{{ t('challenges.tags') }}</mat-label>
                 <input matInput [(ngModel)]="tagInput" name="tagInput" maxlength="50"
                        (keydown.enter)="$event.preventDefault(); addTag()"
-                       placeholder="Type a tag and press Enter">
-                <mat-hint>Tags make your challenge easier to find.</mat-hint>
+                       [placeholder]="t('demo.tagPlaceholder')">
+                <mat-hint>{{ t('addChallenge.tagsHint') }}</mat-hint>
               </mat-form-field>
-              <button type="button" class="btn secondary add-tag-btn" (click)="addTag()">Add</button>
+              <button type="button" class="btn secondary add-tag-btn" (click)="addTag()">{{ t('addChallenge.add') }}</button>
             </div>
 
             @if (challenge.tags.length > 0) {
@@ -121,44 +156,44 @@
                 @for (tag of challenge.tags; track tag) {
                   <mat-chip (removed)="removeTag(tag)">
                     {{ tag }}
-                    <button matChipRemove aria-label="Remove tag">✕</button>
+                    <button matChipRemove [attr.aria-label]="t('challenges.removeTag', { tag })">✕</button>
                   </mat-chip>
                 }
               </mat-chip-set>
             }
           </fieldset>
 
-          @if (errorMessage) {
-            <div class="error-message" role="alert">{{ errorMessage }}</div>
+          @if (errorMessage()) {
+            <div class="error-message" role="alert">{{ errorMessage() }}</div>
           }
 
           <div class="form-actions">
-            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting">Cancel</button>
-            <button type="submit" class="btn primary" [disabled]="isSubmitting">
-              {{ isSubmitting ? 'Creating...' : (challenge.type === 'proposal' ? 'Create Proposal' : 'Create Challenge') }}
+            <button type="button" class="btn secondary" (click)="onCancel()" [disabled]="isSubmitting()">{{ t('common.cancel') }}</button>
+            <button type="submit" class="btn primary" [disabled]="isSubmitting()">
+              {{ isSubmitting() ? t('addChallenge.creating') : (challenge.type === 'proposal' ? t('addChallenge.createProposal') : t('addChallenge.createChallenge')) }}
             </button>
           </div>
         </form>
 
-        <aside class="side" aria-label="Guidance">
+        <aside class="side" [attr.aria-label]="t('addChallenge.guidance')">
           <section class="side-card">
             <div class="card-accent" aria-hidden="true"></div>
-            <h2><span aria-hidden="true">💡</span> What makes a strong challenge</h2>
+            <h2><span aria-hidden="true">💡</span> {{ t('addChallenge.strongTitle') }}</h2>
             <ul class="check-list">
-              <li><strong>Be specific.</strong> Name the place, group or system affected.</li>
-              <li><strong>Stick to facts.</strong> Link data, reports or lived experience where you can.</li>
-              <li><strong>Stay neutral.</strong> Frame the problem so people of any view can contribute.</li>
-              <li><strong>One problem at a time.</strong> Split big topics into separate challenges.</li>
+              <li><strong>{{ t('addChallenge.tip1Title') }}</strong> {{ t('addChallenge.tip1Text') }}</li>
+              <li><strong>{{ t('addChallenge.tip2Title') }}</strong> {{ t('addChallenge.tip2Text') }}</li>
+              <li><strong>{{ t('addChallenge.tip3Title') }}</strong> {{ t('addChallenge.tip3Text') }}</li>
+              <li><strong>{{ t('addChallenge.tip4Title') }}</strong> {{ t('addChallenge.tip4Text') }}</li>
             </ul>
           </section>
 
           <section class="side-card alt">
             <div class="card-accent" aria-hidden="true"></div>
-            <h2><span aria-hidden="true">🧭</span> What happens next</h2>
+            <h2><span aria-hidden="true">🧭</span> {{ t('addChallenge.nextTitle') }}</h2>
             <ol class="next-list">
-              <li><span>1</span>Your challenge goes live and is open for community ideas.</li>
-              <li><span>2</span>Contributors add facts, evidence and draft solutions.</li>
-              <li><span>3</span>Experts review the strongest proposals before they refine into a blueprint.</li>
+              <li><span>1</span>{{ t('addChallenge.next1') }}</li>
+              <li><span>2</span>{{ t('addChallenge.next2') }}</li>
+              <li><span>3</span>{{ t('addChallenge.next3') }}</li>
             </ol>
           </section>
         </aside>
@@ -167,8 +202,9 @@
   } @else {
     <section class="challenge-form-section signed-out">
       <div class="container">
-        <p>Please sign in to create a challenge...</p>
+        <p>{{ t('addChallenge.signInRequired') }}</p>
       </div>
     </section>
   }
 </main>
+</ng-container>

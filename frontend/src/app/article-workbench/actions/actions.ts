@@ -11,38 +11,26 @@ import { PolicyLobbying } from './policy-lobbying';
 import { InfoCampaigns } from './info-campaigns';
 import { Protests } from './protests';
 
+import { TranslocoDirective } from '@jsverse/transloco';
+/** Title, summary and includes are translation keys under actions.hub.items.<key> */
 interface ActionInfo {
   key: ChallengeActionKey;
   icon: string;
-  title: string;
-  summary: string;
   includes: string[];
 }
 
 const ACTIONS: ActionInfo[] = [
-  { key: 'legal', icon: '⚖️', title: 'Legal Action & Strategic Litigation',
-    summary: 'When institutions ignore community demands, legal frameworks often force them to comply.',
-    includes: ['Case files and filings', 'Evidence vault with hashing', 'Pro-bono lawyer verification', 'Retainer crowdfunding'] },
-  { key: 'economic', icon: '🛒', title: 'Economic & Market Pressure',
-    summary: 'Boycotts, buycotts and divestment: organised economic leverage forces a faster response.',
-    includes: ['Targets and sub-brand mapping', 'Ethical alternatives', 'Pledge tracker', 'Divestment letters'] },
-  { key: 'direct', icon: '🛠️', title: 'Direct Action & Alternative Infrastructure',
-    summary: 'Instead of asking permission to fix a problem, build parallel, self-governing solutions.',
-    includes: ['Civic bounty board', 'Skill matcher', 'Proof-of-completion gallery', 'Participatory budgeting'] },
-  { key: 'policy', icon: '📜', title: 'Policy Injection & Direct Lobbying',
-    summary: 'Draft the text, then put it in front of the people who decide.',
-    includes: ['Legislative studio with diffs', 'Representative outreach', 'Campaign tracker'] },
-  { key: 'info', icon: '📣', title: 'Information Warfare & Shareholder Activism',
-    summary: 'Share open campaign material and coordinate small shareholders.',
-    includes: ['Media and meme library', 'Shareholder resolutions', 'Whistleblower vault (not available yet)'] },
-  { key: 'protest', icon: '📢', title: 'Protests & Public Gatherings',
-    summary: 'Show where and when people are meeting, with a map and a link to the organisers.',
-    includes: ['Events with date and place', 'Map links', 'Organiser links', 'Upcoming and past'] }
+  { key: 'legal', icon: '⚖️', includes: ['caseFiles', 'evidenceVault', 'lawyerVerification', 'retainerCrowdfunding'] },
+  { key: 'economic', icon: '🛒', includes: ['targets', 'alternatives', 'pledgeTracker', 'divestmentLetters'] },
+  { key: 'direct', icon: '🛠️', includes: ['bountyBoard', 'skillMatcher', 'proofGallery', 'participatoryBudgeting'] },
+  { key: 'policy', icon: '📜', includes: ['legislativeStudio', 'outreach', 'campaignTracker'] },
+  { key: 'info', icon: '📣', includes: ['mediaLibrary', 'resolutions', 'whistleblower'] },
+  { key: 'protest', icon: '📢', includes: ['events', 'mapLinks', 'organiserLinks', 'upcomingPast'] }
 ];
 
 @Component({
   selector: 'app-actions',
-  imports: [NgTemplateOutlet, LegalAction, EconomicPressure, DirectAction, PolicyLobbying, InfoCampaigns, Protests],
+  imports: [TranslocoDirective, NgTemplateOutlet, LegalAction, EconomicPressure, DirectAction, PolicyLobbying, InfoCampaigns, Protests],
   styles: [`
     :host { display: grid; gap: 20px; }
     h2, h3 { margin: 0; }
@@ -85,51 +73,50 @@ const ACTIONS: ActionInfo[] = [
     }
   `],
   template: `
+    <ng-container *transloco="let t">
     <header>
-      <h2>Actions</h2>
-      <p class="lead">
-        Anyone can recommend which actions this challenge should use, and preview what each one looks like.
-        The tools can only be used once an admin approves the action.
-      </p>
+      <h2>{{ t('actions.hub.title') }}</h2>
+      <p class="lead">{{ t('actions.hub.lead') }}</p>
     </header>
 
     @if (loading()) {
-      <div class="state" role="status">Loading actions…</div>
+      <div class="state" role="status">{{ t('actions.hub.loading') }}</div>
     } @else {
-      @if (error()) {
+      @if (error(); as errorKey) {
         <div class="state error" role="alert">
-          {{ error() }} <button class="btn quiet" type="button" (click)="reload()">Try again</button>
+          {{ t(errorKey) }} <button class="btn quiet" type="button" (click)="reload()">{{ t('common.retry') }}</button>
         </div>
       }
       @if (store.error(); as storeError) {
         <div class="state error" role="alert">{{ storeError }}</div>
       }
-      <ul class="cards" style="list-style:none;margin:0;padding:0" aria-label="Recommend actions">
+      <ul class="cards" style="list-style:none;margin:0;padding:0" [attr.aria-label]="t('actions.hub.recommendLabel')">
         @for (info of infos; track info.key) {
           @let s = stateOf(info.key);
+          @let item = 'actions.hub.items.' + info.key;
           <li class="card" [class.on]="s.activated">
             <span class="icon" aria-hidden="true">{{ info.icon }}</span>
             <div class="body">
               <div class="title-row">
-                <h3>{{ info.title }}</h3>
-                @if (s.activated) { <span class="tag active">Active</span> }
-                @else if (info.key === leader()) { <span class="tag lead-tag">Most recommended</span> }
+                <h3>{{ t(item + '.title') }}</h3>
+                @if (s.activated) { <span class="tag active">{{ t('actions.hub.active') }}</span> }
+                @else if (info.key === leader()) { <span class="tag lead-tag">{{ t('actions.hub.mostRecommended') }}</span> }
               </div>
-              <p class="summary">{{ info.summary }}</p>
-              <ul class="includes" aria-label="What it includes">
-                @for (item of info.includes; track item) { <li>{{ item }}</li> }
+              <p class="summary">{{ t(item + '.summary') }}</p>
+              <ul class="includes" [attr.aria-label]="t('actions.hub.includesLabel')">
+                @for (inc of info.includes; track inc) { <li>{{ t(item + '.includes.' + inc) }}</li> }
               </ul>
             </div>
             <div class="side">
-              <span class="count"><strong>{{ s.votes }}</strong>{{ s.votes === 1 ? 'recommendation' : 'recommendations' }}</span>
+              <span class="count"><strong>{{ s.votes }}</strong>{{ t(s.votes === 1 ? 'actions.hub.recommendationOne' : 'actions.hub.recommendationOther') }}</span>
               <button class="btn" [class.primary]="s.voted" type="button" [attr.aria-pressed]="s.voted"
                       [disabled]="busy() === info.key" (click)="recommend(info.key)">
-                {{ s.voted ? '✓ Recommended' : 'Recommend' }}
+                {{ s.voted ? t('actions.hub.recommended') : t('actions.hub.recommend') }}
               </button>
               @if (!s.activated) {
                 <button class="btn quiet" type="button" [attr.aria-expanded]="preview() === info.key"
                         (click)="togglePreview(info.key)">
-                  {{ preview() === info.key ? 'Hide preview' : 'Preview' }}
+                  {{ preview() === info.key ? t('actions.hub.hidePreview') : t('actions.hub.preview') }}
                 </button>
               }
             </div>
@@ -138,15 +125,13 @@ const ACTIONS: ActionInfo[] = [
       </ul>
 
       @if (previewInfo(); as p) {
-        <section class="preview" [attr.aria-label]="'Preview of ' + p.title">
+        @let previewTitle = t('actions.hub.items.' + p.key + '.title');
+        <section class="preview" [attr.aria-label]="t('actions.hub.previewOf', { title: previewTitle })">
           <div class="preview-head">
-            <h3>{{ p.icon }} {{ p.title }}</h3>
-            <button class="btn quiet" type="button" (click)="preview.set(null)">Close preview</button>
+            <h3>{{ p.icon }} {{ previewTitle }}</h3>
+            <button class="btn quiet" type="button" (click)="preview.set(null)">{{ t('actions.hub.closePreview') }}</button>
           </div>
-          <p class="banner" role="note">
-            Preview only. This action is not approved yet, so the tools below are read-only.
-            Recommend it above to help get it approved.
-          </p>
+          <p class="banner" role="note">{{ t('actions.hub.previewBanner') }}</p>
           <div class="preview-frame" inert aria-hidden="true">
             <ng-container *ngTemplateOutlet="tools; context: { $implicit: p.key }" />
           </div>
@@ -154,20 +139,16 @@ const ACTIONS: ActionInfo[] = [
       }
 
       @if (activeInfos().length === 0) {
-        <div class="state">No action is active yet. Voting is open, so recommend the ones you want to see.</div>
+        <div class="state">{{ t('actions.hub.noneActive') }}</div>
       } @else {
-        <section aria-label="Active actions">
-          <h3>Active actions</h3>
-          <p class="banner" role="note">
-            The tools below are an early version: what you add is saved to the platform and shown to others where it is shared,
-            while escrow, verification and secure drops are not live yet. Funding a bounty-board task takes a real donation through Stripe.
-            Each section says what is and isn't working.
-          </p>
-          <div class="tabs" role="tablist" aria-label="Active actions" style="margin-top:12px">
+        <section [attr.aria-label]="t('actions.hub.activeActions')">
+          <h3>{{ t('actions.hub.activeActions') }}</h3>
+          <p class="banner" role="note">{{ t('actions.hub.activeBanner') }}</p>
+          <div class="tabs" role="tablist" [attr.aria-label]="t('actions.hub.activeActions')" style="margin-top:12px">
             @for (info of activeInfos(); track info.key) {
               <button class="tab" role="tab" type="button" [id]="'act-tab-' + info.key" [attr.aria-selected]="shown() === info.key"
                       [attr.aria-controls]="'act-panel-' + info.key" [tabindex]="shown() === info.key ? 0 : -1"
-                      (click)="selected.set(info.key)" (keydown)="onKey($event)">{{ info.icon }} {{ info.title }}</button>
+                      (click)="selected.set(info.key)" (keydown)="onKey($event)">{{ info.icon }} {{ t('actions.hub.items.' + info.key + '.title') }}</button>
             }
           </div>
           <div class="panel" role="tabpanel" style="margin-top:16px" [id]="'act-panel-' + shown()" [attr.aria-labelledby]="'act-tab-' + shown()">
@@ -176,6 +157,7 @@ const ACTIONS: ActionInfo[] = [
         </section>
       }
     }
+    </ng-container>
 
     <ng-template #tools let-key>
       @switch (key) {
@@ -202,6 +184,7 @@ export class Actions {
   readonly infos = ACTIONS;
   readonly states = signal<ChallengeActionState[]>([]);
   readonly loading = signal(true);
+  /** Translation key of the last error, such as actions.hub.loadError */
   readonly error = signal<string | null>(null);
   readonly busy = signal<ChallengeActionKey | null>(null);
   readonly selected = signal<ChallengeActionKey | null>(null);
@@ -264,7 +247,7 @@ export class Actions {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Could not load the actions.');
+        this.error.set('actions.hub.loadError');
         this.loading.set(false);
       }
     });
@@ -278,11 +261,11 @@ export class Actions {
 
   recommend(key: ChallengeActionKey): void {
     const id = this.challengeId();
-    if (id === null || !this.guard.requireAuth('recommend an action')) return;
+    if (id === null || !this.guard.requireAuth('authRequired.recommendAnAction')) return;
     this.busy.set(key);
     this.api.voteChallengeAction(id, key).subscribe({
       next: ({ action }) => { this.apply(action); this.error.set(null); this.busy.set(null); },
-      error: () => { this.error.set('Could not save your recommendation.'); this.busy.set(null); }
+      error: () => { this.error.set('actions.hub.voteError'); this.busy.set(null); }
     });
   }
 

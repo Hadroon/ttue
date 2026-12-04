@@ -1,27 +1,30 @@
+<ng-container *transloco="let t">
 <app-header></app-header>
 
 <main id="main" role="main">
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="kicker">How it works</div>
-        <h1>From challenge to collective action, <span class="gradient-text">in six steps</span></h1>
-        <p class="lead">Start with a real-world problem. Move through collaborative drafting, expert review, and civic refinement — until a blueprint is ready for the world to adopt.</p>
+        <div class="kicker">{{ t('header.howItWorks') }}</div>
+        <h1>{{ t('howItWorks.titleBefore') }} <span class="gradient-text">{{ t('howItWorks.titleHighlight') }}</span></h1>
+                <p class="lead">{{ t('howItWorks.lead') }}</p>
         <div class="hero-actions">
-          <a class="btn primary lg" routerLink="/challenges">Join challenges</a>
-          <a class="btn secondary lg" routerLink="/proposals">Explore proposals</a>
+          <a class="btn primary lg" routerLink="/challenges">{{ t('howItWorks.joinChallenges') }}</a>
+          <a class="btn secondary lg" href="#demo" (click)="jumpTo($event, 'demo')">▶ {{ t('howItWorks.tryDemo') }}</a>
         </div>
       </div>
-      <nav class="step-index card" aria-label="Steps">
+      <!-- <nav class="step-index card" aria-label="Steps">
         <div class="card-accent" aria-hidden="true"></div>
         <div class="index-title">Jump to a step</div>
         @for (s of steps; track s.id; let i = $index) {
           <a [href]="'#' + s.id" (click)="jumpTo($event, s.id)"><span class="idx">{{ i + 1 }}</span>{{ s.title }}<i aria-hidden="true">{{ s.icon }}</i></a>
         }
-      </nav>
+      </nav> -->
     </div>
   </section>
 
+  <app-how-it-works-demo id="demo" />
+<!-- 
   <section class="steps-section">
     <div class="container main-grid">
       <div class="timeline">
@@ -76,18 +79,19 @@
         }
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="cta">
     <div class="container">
-      <h2>Ready to move from idea to impact?</h2>
-      <p class="muted">Join a challenge, contribute facts, draft a proposal, and rally thoughtful support.</p>
+      <h2>{{ t('howItWorks.ctaTitle') }}</h2>
+      <p class="muted">{{ t('howItWorks.ctaText') }}</p>
       <div class="cta-actions">
-        <a class="btn primary lg" routerLink="/challenges">Join challenges</a>
-        <a class="btn secondary lg" routerLink="/proposals">Explore proposals</a>
+        <a class="btn primary lg" routerLink="/challenges">{{ t('howItWorks.joinChallenges') }}</a>
+        <a class="btn secondary lg" routerLink="/add-challenge">{{ t('howItWorks.addChallenge') }}</a>
       </div>
     </div>
   </section>
 </main>
 
 <app-footer />
+</ng-container>

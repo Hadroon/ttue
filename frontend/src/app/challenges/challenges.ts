@@ -1,6 +1,6 @@
-import { Component, signal, inject, OnInit, computed, linkedSignal, DestroyRef, Injector } from '@angular/core';
+import { Component, signal, inject, OnInit, computed, linkedSignal, DestroyRef, Injector, effect } from '@angular/core';
 import { toSignal, toObservable, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map, debounceTime, distinctUntilChanged, switchMap, tap, catchError, of } from 'rxjs';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -8,24 +8,40 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
+import { DateAdapter, MatNativeDateModule } from '@angular/material/core';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Header, Footer, ChallengeItem } from '../shared/components';
-import { ApiService, ChallengeType, FeaturedChallenge } from '../shared/services/api.service';
+import { ApiService, ChallengeSort, ChallengeType, FeaturedChallenge } from '../shared/services/api.service';
+import { CivicDomain } from '../shared/models/civic-profile';
 import { Idea, Comment as BaseComment } from '../shared/models/baseModels';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { AuthService } from '../shared/services/auth.service';
+import { CHALLENGE_CATEGORIES } from '../shared/constants/challenge-categories';
+import { CountryOption, countryName, countryOptions, filterCountries } from '../shared/constants/countries';
+import { CategoryLabelPipe, translateCategory } from '../shared/i18n/display-pipes';
+import { UiLanguageService } from '../shared/i18n/ui-language.service';
+import { LANGUAGES } from '../shared/constants/languages';
+
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+const WORLDWIDE = 'global';
 
 @Component({
   selector: 'app-challenges',
-  imports: [Header, Footer, ChallengeItem, MatToolbarModule, MatFormFieldModule, MatInputModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatChipsModule, MatAutocompleteModule, MatButtonModule, MatSelectModule, MatPaginatorModule],
+  imports: [TranslocoDirective, CategoryLabelPipe, Header, Footer, ChallengeItem, RouterLink, MatToolbarModule, MatFormFieldModule, MatInputModule, MatIconModule, MatDatepickerModule, MatNativeDateModule, MatChipsModule, MatAutocompleteModule, MatButtonModule, MatSelectModule, MatPaginatorModule, MatProgressBarModule, MatProgressSpinnerModule],
   templateUrl: './challenges.html',
   styleUrl: './challenges.css'
 })
 export class Challenges implements OnInit {
+  private readonly transloco = inject(TranslocoService);
+  private readonly uiLanguage = inject(UiLanguageService);
+  private readonly dateAdapter = inject(DateAdapter);
+  // The date-range picker follows the interface language
+  private readonly dateLocale = effect(() => this.dateAdapter.setLocale(this.uiLanguage.current()));
   private apiService = inject(ApiService);
   private authGuard = inject(AuthGuardService);
   private authService = inject(AuthService);
@@ -35,7 +51,7 @@ export class Challenges implements OnInit {
   private injector = inject(Injector);
   
   // State management with signals
-  challengesData = signal<FeaturedChallenge[]>([]); // Made public for debugging
+  challengesData = signal<FeaturedChallenge[]>([]);
   isLoading = signal(false);
   loadError = signal<string | null>(null);
   total = signal(0);
@@ -44,6 +60,40 @@ export class Challenges implements OnInit {
   toDate = signal<Date | null>(null);
   // '' means "All types"; mat-select doesn't display an option whose value is null
   typeFilter = signal<ChallengeType | ''>('');
+  // '' means "All topics"
+  categoryFilter = signal('');
+  readonly categories = CHALLENGE_CATEGORIES;
+  // '' means "All civic domains"
+  domainFilter = signal('');
+  readonly domains = toSignal(
+    this.apiService.getDomains().pipe(map(r => r.domains), catchError(() => of([]))),
+    { initialValue: [] as CivicDomain[] }
+  );
+  // '' means "All countries", 'global' means challenges without a country
+  countryFilter = signal('');
+  countrySearch = signal('');
+  readonly countryOptions = computed<CountryOption[]>(() => {
+    const term = this.countrySearch().trim().toLowerCase();
+    const lang = this.uiLanguage.current();
+    const worldwideLabel = this.transloco.translate('challenges.worldwideOnly', {}, lang);
+    const worldwide = !term || worldwideLabel.toLowerCase().includes(term) ? [{ code: WORLDWIDE, name: worldwideLabel }] : [];
+    return [...worldwide, ...filterCountries(term, countryOptions(lang))];
+  });
+  readonly countryLabel = (code: string | null): string => !code ? '' : code === WORLDWIDE
+    ? this.transloco.translate('challenges.worldwideOnly')
+    : countryName(code, this.uiLanguage.current());
+  // '' means "All languages"
+  languageFilter = signal('');
+  languageSearch = signal('');
+  readonly languageOptions = computed(() => {
+    const term = this.languageSearch().trim().toLowerCase();
+    return term
+      ? LANGUAGES.filter(l => l.name.toLowerCase().includes(term) || l.code === term)
+      : LANGUAGES;
+  });
+  readonly languageLabel = (code: string | null): string => (code && LANGUAGES.find(l => l.code === code)?.name) || '';
+  readonly languages = LANGUAGES;
+  sortOrder = signal<ChallengeSort>('top');
   selectedTags = toSignal(
     this.route.queryParamMap.pipe(
       map(params => params.getAll('tag')),
@@ -76,8 +126,59 @@ export class Challenges implements OnInit {
       // Server treats `to` as exclusive, so send the start of the next day
       to: to ? new Date(to.getFullYear(), to.getMonth(), to.getDate() + 1) : null,
       tags: this.selectedTags(),
-      type: this.typeFilter() || null
+      type: this.typeFilter() || null,
+      category: this.categoryFilter() || null,
+      domain: this.domainFilter() || null,
+      country: this.countryFilter() || null,
+      language: this.languageFilter() || null,
+      sort: this.sortOrder()
     };
+  });
+
+  // One removable chip per active filter (tags have their own chips)
+  readonly activeFilterChips = computed(() => {
+    const chips: { key: string; label: string; remove: () => void }[] = [];
+    const lang = this.uiLanguage.current();
+    const tr = (key: string, params: Record<string, unknown> = {}) => this.transloco.translate(key, params, lang);
+    const search = this.searchTerm().trim();
+    if (search) chips.push({ key: 'q', label: tr('challenges.chipSearch', { value: search }), remove: () => this.searchTerm.set('') });
+    const from = this.fromDate();
+    const to = this.toDate();
+    if (from || to) {
+      const fmt = (d: Date) => d.toLocaleDateString(lang);
+      chips.push({
+        key: 'dates',
+        label: from && to ? `${fmt(from)} – ${fmt(to)}` : from ? tr('challenges.chipFrom', { date: fmt(from) }) : tr('challenges.chipUntil', { date: fmt(to!) }),
+        remove: () => { this.fromDate.set(null); this.toDate.set(null); }
+      });
+    }
+    const type = this.typeFilter();
+    if (type) chips.push({ key: 'type', label: tr(type === 'proposal' ? 'challenges.typeProposals' : 'challenges.typeChallenges'), remove: () => this.typeFilter.set('') });
+    const category = this.categoryFilter();
+    if (category) chips.push({ key: 'category', label: tr('challenges.chipTopic', { value: translateCategory(this.transloco, category, lang) }), remove: () => this.removeUrlFilter('category', () => this.categoryFilter.set('')) });
+    const domain = this.domainFilter();
+    if (domain) {
+      const name = this.domains().find(d => d.slug === domain)?.name ?? domain;
+      chips.push({ key: 'domain', label: tr('challenges.chipDomain', { value: name }), remove: () => this.removeUrlFilter('domain', () => this.domainFilter.set('')) });
+    }
+    const country = this.countryFilter();
+    if (country) chips.push({ key: 'country', label: tr('challenges.chipCountry', { value: this.countryLabel(country) }), remove: () => this.removeUrlFilter('country', () => this.clearCountryFilter()) });
+    const language = this.languageFilter();
+    if (language) chips.push({ key: 'language', label: tr('challenges.chipLanguage', { value: this.languageLabel(language) }), remove: () => this.removeUrlFilter('language', () => this.clearLanguageFilter()) });
+    return chips;
+  });
+
+  // Also drops the URL param, so picking the same value again later still registers as a change
+  private removeUrlFilter(key: string, clear: () => void) {
+    clear();
+    if (this.route.snapshot.queryParamMap.has(key)) {
+      this.router.navigate([], { relativeTo: this.route, queryParams: { [key]: null }, queryParamsHandling: 'merge' });
+    }
+  }
+
+  hasActiveFilters = computed(() => {
+    const { q, from, to, tags, type, category, domain, country, language } = this.filters();
+    return !!(q || from || to || tags.length || type || category || domain || country || language);
   });
 
   // Resets to the first page whenever filters or page size change
@@ -122,12 +223,65 @@ export class Challenges implements OnInit {
     });
   }
 
+  // Free text never becomes a filter: only a picked entry does, and editing the text drops it
+  onCountrySearch(text: string) {
+    this.countrySearch.set(text);
+    if (text !== this.countryLabel(this.countryFilter())) {
+      this.countryFilter.set('');
+    }
+  }
+
+  selectCountryFilter(code: string) {
+    this.countryFilter.set(code);
+    this.countrySearch.set(this.countryLabel(code));
+  }
+
+  clearCountryFilter() {
+    this.countryFilter.set('');
+    this.countrySearch.set('');
+  }
+
+  // Like the country filter: only a picked entry becomes a filter, and editing the text drops it
+  onLanguageSearch(text: string) {
+    this.languageSearch.set(text);
+    if (text !== this.languageLabel(this.languageFilter())) {
+      this.languageFilter.set('');
+    }
+  }
+
+  selectLanguageFilter(code: string) {
+    this.languageFilter.set(code);
+    this.languageSearch.set(this.languageLabel(code));
+  }
+
+  clearLanguageFilter() {
+    this.languageFilter.set('');
+    this.languageSearch.set('');
+  }
+
+  clearFilters() {
+    this.searchTerm.set('');
+    this.fromDate.set(null);
+    this.toDate.set(null);
+    this.typeFilter.set('');
+    this.categoryFilter.set('');
+    this.domainFilter.set('');
+    this.clearCountryFilter();
+    this.clearLanguageFilter();
+    // Also drop filters carried in the URL (e.g. from the clickable chips on a challenge page)
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tag: null, category: null, domain: null, country: null, language: null },
+      queryParamsHandling: 'merge'
+    });
+  }
+
   private apiIdeaToIdea(idea: any): Idea {
     return {
       id: idea.id.toString(),
       title: idea.title,
       description: idea.content,
-      author: idea.authorDisplayName || idea.authorUsername || 'Unknown',
+      author: idea.authorDisplayName || idea.authorUsername || this.transloco.translate('common.unknown'),
       authorUsername: idea.authorUsername,
       votes: idea.score,
       voted: idea.voted,
@@ -141,7 +295,7 @@ export class Challenges implements OnInit {
   private apiCommentToBaseComment(comment: any, challengeId: number): BaseComment {
     return {
       id: comment.id.toString(),
-      author: comment.authorDisplayName || comment.authorUsername || 'Unknown',
+      author: comment.authorDisplayName || comment.authorUsername || this.transloco.translate('common.unknown'),
       authorUsername: comment.authorUsername,
       authorRole: undefined, // Not available
       content: comment.content,
@@ -156,6 +310,19 @@ export class Challenges implements OnInit {
   }
 
   ngOnInit() {
+    // Filters can arrive in the URL (?category=, ?domain=, ?country=, ?language=). Each is applied only when
+    // its own value changes, so a stale URL value never overrides what was picked in the toolbar since.
+    const fromUrl = (key: string, apply: (value: string) => void) =>
+      this.route.queryParamMap.pipe(
+        map(params => params.get(key) ?? ''),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef)
+      ).subscribe(apply);
+    fromUrl('category', value => this.categoryFilter.set(value));
+    fromUrl('domain', value => this.domainFilter.set(value));
+    fromUrl('language', value => value ? this.selectLanguageFilter(value) : this.clearLanguageFilter());
+    fromUrl('country', value => value ? this.selectCountryFilter(value) : this.clearCountryFilter());
+
     toObservable(this.request, { injector: this.injector }).pipe(
       tap(() => {
         this.isLoading.set(true);
@@ -164,7 +331,7 @@ export class Challenges implements OnInit {
       switchMap(req => this.apiService.searchChallenges(req).pipe(
         catchError(error => {
           console.error('Error loading challenges:', error);
-          this.loadError.set('Failed to load challenges. Please try again.');
+          this.loadError.set(this.transloco.translate('challenges.loadFailed'));
           return of(null);
         })
       )),
@@ -198,7 +365,7 @@ export class Challenges implements OnInit {
   }
 
   onVoteChallenge(challengeId: number) {
-    if (!this.authGuard.requireAuth('vote on this challenge')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisChallenge')) {
       return;
     }
     // Optimistically update UI
@@ -260,7 +427,7 @@ export class Challenges implements OnInit {
   }
 
   onVoteIdea(ideaId: string) {
-    if (!this.authGuard.requireAuth('vote on this idea')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisIdea')) {
       return;
     }
     const postId = parseInt(ideaId);
@@ -326,7 +493,7 @@ export class Challenges implements OnInit {
   }
 
   onVoteComment(commentIdStr: string) {
-    if (!this.authGuard.requireAuth('vote on this comment')) {
+    if (!this.authGuard.requireAuth('authRequired.voteOnThisComment')) {
       return;
     }
     const commentId = parseInt(commentIdStr);

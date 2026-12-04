@@ -1,4 +1,4 @@
-/* Global styles for the Earth Forum application */
+/* Global styles for the Time to unite Earth application */
 
 /* Import Material Icons */
 @import url('https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined');
@@ -214,12 +214,14 @@ a {
   grid-template-columns: 1fr auto;
   gap: 16px;
   align-items: center;
-  padding: 18px 0;
+  padding: 18px 15px;
 }
 
 .footer-nav {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap; /* longer labels in some languages */
+  align-items: center;
+  gap: 8px 14px;
 }
 
 .footer-nav a {
@@ -229,6 +231,16 @@ a {
 
 .footer-nav a:hover {
   color: var(--text);
+}
+
+.footer-nav .language-select {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font: inherit;
+  cursor: pointer;
 }
 
 .fineprint {
@@ -381,6 +393,10 @@ a {
     grid-template-columns: 1fr;
     text-align: center;
   }
+
+  .footer-nav {
+    justify-content: center;
+  }
 }
 
 html, body { height: 100%; }
@@ -430,4 +446,17 @@ html, body { height: 100%; }
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
+}
+
+/* Sticky footer: a page that renders <app-footer> fills at least the viewport (below the fixed 64px header),
+   and its <main> takes up the spare space, so the footer sits at the bottom even when there is little content. */
+:where(app-root > *):has(> app-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
+}
+
+:where(app-root > *):has(> app-footer) > main {
+  flex: 1 0 auto;
 }

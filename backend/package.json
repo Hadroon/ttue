@@ -10,6 +10,7 @@
     "start:prod": "bun --env-file=../.env.production run src/index.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:migrate:run": "bun run src/db/run-migration.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:seed": "bun --env-file=../.env.local run src/db/seed-challenges.ts",

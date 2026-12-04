@@ -4,6 +4,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { AuthGuardService } from '../../shared/services/auth-guard.service';
 import { ActionsStore, Protest } from './actions.store';
 
+import { TranslocoDirective } from '@jsverse/transloco';
 /** A protest with no end time is treated as lasting this long when deciding whether it is over */
 const DEFAULT_DURATION_MS = 3 * 60 * 60 * 1000;
 
@@ -11,7 +12,7 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
 
 @Component({
   selector: 'app-protests',
-  imports: [DatePipe],
+  imports: [TranslocoDirective, DatePipe],
   styleUrl: './actions-shared.css',
   styles: [`
     .when { font-weight: 600; color: var(--text); }
@@ -19,35 +20,36 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
     .error { color: #ef4444; font-size: 13px; }
   `],
   template: `
+    <ng-container *transloco="let t; currentLang as lang">
     <section class="feature" aria-labelledby="pr-announce">
       <header>
-        <h4 id="pr-announce">Announce a protest or public gathering</h4>
-        <p class="muted">Share where and when people are meeting, and link to the organisers so others can join them. Only post public events, and never a private home address.</p>
+        <h4 id="pr-announce">{{ t('actions.protests.announceTitle') }}</h4>
+        <p class="muted">{{ t('actions.protests.announceLead') }}</p>
       </header>
       <form class="form-grid" (submit)="addProtest($event)">
-        <label class="field wide">Title <input name="title" required maxlength="200" placeholder="e.g. March for clean rivers"></label>
-        <label class="field">Starts <input name="startsAt" type="datetime-local" required></label>
-        <label class="field">Ends (optional) <input name="endsAt" type="datetime-local"></label>
-        <label class="field">Meeting point <input name="place" required maxlength="200" placeholder="e.g. Town Hall Square"></label>
-        <label class="field">City <input name="city" required maxlength="100"></label>
-        <label class="field">Country (optional) <input name="country" maxlength="100"></label>
-        <label class="field">Map coordinates (optional) <input name="coordinates" placeholder="52.5200, 13.4050" inputmode="decimal"></label>
-        <label class="field">Organiser <input name="organizerName" required maxlength="200" placeholder="Group or person organising"></label>
-        <label class="field">Organiser link (optional) <input name="organizerUrl" type="url" placeholder="https://…"></label>
-        <label class="field wide">Details (optional) <textarea name="description" rows="3" maxlength="2000" placeholder="What is it about, what to bring, accessibility, how to stay safe"></textarea></label>
-        <p class="muted wide">Coordinates let others open the exact spot on a map: right-click the place on OpenStreetMap or Google Maps and copy the two numbers. Without them, people get a map search for the address.</p>
-        @if (formError()) { <p class="error wide" role="alert">{{ formError() }}</p> }
-        <div class="btn-row wide"><button class="abtn primary" type="submit">Publish event</button></div>
+        <label class="field wide">{{ t('actions.protests.title') }} <input name="title" required maxlength="200" [placeholder]="t('actions.protests.titlePlaceholder')"></label>
+        <label class="field">{{ t('actions.protests.starts') }} <input name="startsAt" type="datetime-local" required></label>
+        <label class="field">{{ t('actions.protests.ends') }} <input name="endsAt" type="datetime-local"></label>
+        <label class="field">{{ t('actions.protests.place') }} <input name="place" required maxlength="200" [placeholder]="t('actions.protests.placePlaceholder')"></label>
+        <label class="field">{{ t('actions.protests.city') }} <input name="city" required maxlength="100"></label>
+        <label class="field">{{ t('actions.protests.country') }} <input name="country" maxlength="100"></label>
+        <label class="field">{{ t('actions.protests.coordinates') }} <input name="coordinates" placeholder="52.5200, 13.4050" inputmode="decimal"></label>
+        <label class="field">{{ t('actions.protests.organiser') }} <input name="organizerName" required maxlength="200" [placeholder]="t('actions.protests.organiserPlaceholder')"></label>
+        <label class="field">{{ t('actions.protests.organiserLink') }} <input name="organizerUrl" type="url" placeholder="https://…"></label>
+        <label class="field wide">{{ t('actions.protests.details') }} <textarea name="description" rows="3" maxlength="2000" [placeholder]="t('actions.protests.detailsPlaceholder')"></textarea></label>
+        <p class="muted wide">{{ t('actions.protests.coordinatesHint') }}</p>
+        @if (formError(); as errorKey) { <p class="error wide" role="alert">{{ t(errorKey) }}</p> }
+        <div class="btn-row wide"><button class="abtn primary" type="submit">{{ t('actions.protests.publish') }}</button></div>
       </form>
     </section>
 
     <section class="feature" aria-labelledby="pr-upcoming">
       <header>
-        <h4 id="pr-upcoming">Upcoming events</h4>
-        <p class="muted">Times are shown in your device's time zone. We don't verify events or organisers; check with the organisers and the rules for public assemblies where you live before you go.</p>
+        <h4 id="pr-upcoming">{{ t('actions.protests.upcomingTitle') }}</h4>
+        <p class="muted">{{ t('actions.protests.upcomingLead') }}</p>
       </header>
       @if (upcoming().length === 0) {
-        <div class="empty">No upcoming events yet. Announce the first one above.</div>
+        <div class="empty">{{ t('actions.protests.noUpcoming') }}</div>
       } @else {
         <ul class="list">
           @for (p of upcoming(); track p.id) {
@@ -56,27 +58,27 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
                 <span class="item-title">{{ p.title }}</span>
                 <span class="tag">{{ p.city }}</span>
               </div>
-              <span class="when">{{ p.startsAt | date:'EEEE, d MMMM y, HH:mm' }}@if (p.endsAt) { – {{ p.endsAt | date:(sameDay(p) ? 'HH:mm' : 'EEEE, d MMMM, HH:mm') }} }</span>
+              <span class="when">{{ p.startsAt | date:'fullDate':undefined:lang }}, {{ p.startsAt | date:'shortTime':undefined:lang }}@if (p.endsAt) { – @if (!sameDay(p)) { {{ p.endsAt | date:'fullDate':undefined:lang }}, }{{ p.endsAt | date:'shortTime':undefined:lang }} }</span>
               <span>📍 {{ p.place }}, {{ p.city }}{{ p.country ? ', ' + p.country : '' }}</span>
               @if (p.description) { <span class="muted">{{ p.description }}</span> }
               <span class="muted">
-                Organised by
+                {{ t('actions.protests.organisedBy') }}
                 @if (p.organizerUrl) {
                   <a [href]="p.organizerUrl" target="_blank" rel="noopener noreferrer nofollow">{{ p.organizerName }}</a>
                 } @else {
                   {{ p.organizerName }}
                 }
-                @if (p.postedBy) { · posted by {{ p.postedBy }} }
+                @if (p.postedBy) { · {{ t('actions.protests.postedBy', { name: p.postedBy }) }} }
               </span>
               <div class="btn-row">
                 @if (p.lat !== null && p.lng !== null) {
-                  <button class="abtn sm" type="button" [attr.aria-expanded]="isOpen(p)" (click)="toggleMap(p)">{{ isOpen(p) ? 'Hide map' : 'Show map' }}</button>
+                  <button class="abtn sm" type="button" [attr.aria-expanded]="isOpen(p)" (click)="toggleMap(p)">{{ isOpen(p) ? t('actions.protests.hideMap') : t('actions.protests.showMap') }}</button>
                 }
-                <a class="abtn sm" [href]="mapLink(p)" target="_blank" rel="noopener noreferrer">{{ p.lat !== null ? 'Open in OpenStreetMap' : 'Find on a map' }}</a>
-                @if (canRemove(p.ownerId)) { <button class="abtn sm quiet" type="button" (click)="remove(p)">Remove</button> }
+                <a class="abtn sm" [href]="mapLink(p)" target="_blank" rel="noopener noreferrer">{{ p.lat !== null ? t('actions.protests.openOsm') : t('actions.protests.findOnMap') }}</a>
+                @if (canRemove(p.ownerId)) { <button class="abtn sm quiet" type="button" (click)="remove(p)">{{ t('actions.common.remove') }}</button> }
               </div>
               @if (isOpen(p)) {
-                <iframe class="map" [src]="embedUrl(p)" [attr.title]="'Map of ' + p.place + ', ' + p.city" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <iframe class="map" [src]="embedUrl(p)" [attr.title]="t('actions.protests.mapOf', { place: p.place, city: p.city })" loading="lazy" referrerpolicy="no-referrer"></iframe>
               }
             </li>
           }
@@ -87,7 +89,7 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
     @if (past().length > 0) {
       <section class="feature" aria-labelledby="pr-past">
         <details>
-          <summary id="pr-past">Past events ({{ past().length }})</summary>
+          <summary id="pr-past">{{ t('actions.protests.pastEvents', { count: past().length }) }}</summary>
           <ul class="list" style="margin-top:10px">
             @for (p of past(); track p.id) {
               <li class="item">
@@ -95,9 +97,9 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
                   <span class="item-title">{{ p.title }}</span>
                   <span class="tag">{{ p.city }}</span>
                 </div>
-                <span class="muted">{{ p.startsAt | date:'d MMMM y' }} · {{ p.place }} · {{ p.organizerName }}</span>
+                <span class="muted">{{ p.startsAt | date:'longDate':undefined:lang }} · {{ p.place }} · {{ p.organizerName }}</span>
                 @if (canRemove(p.ownerId)) {
-                  <div class="btn-row"><button class="abtn sm quiet" type="button" (click)="remove(p)">Remove</button></div>
+                  <div class="btn-row"><button class="abtn sm quiet" type="button" (click)="remove(p)">{{ t('actions.common.remove') }}</button></div>
                 }
               </li>
             }
@@ -105,6 +107,7 @@ const COORDINATES = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
         </details>
       </section>
     }
+    </ng-container>
   `
 })
 export class Protests {
@@ -112,6 +115,7 @@ export class Protests {
   private readonly guard = inject(AuthGuardService);
   private readonly sanitizer = inject(DomSanitizer);
 
+  /** Translation key of the form's validation error */
   readonly formError = signal<string | null>(null);
   private readonly openMaps = signal<ReadonlySet<number>>(new Set());
 
@@ -163,14 +167,14 @@ export class Protests {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const data = new FormData(form);
-    if (!this.guard.requireAuth('announce a protest')) return;
+    if (!this.guard.requireAuth('authRequired.announceAProtest')) return;
 
     const text = (name: string) => String(data.get(name) ?? '').trim();
     const startsAt = new Date(text('startsAt'));
     const endsAtRaw = text('endsAt');
     const endsAt = endsAtRaw ? new Date(endsAtRaw) : null;
-    if (Number.isNaN(startsAt.getTime())) { this.formError.set('Enter when the event starts.'); return; }
-    if (endsAt && (Number.isNaN(endsAt.getTime()) || endsAt < startsAt)) { this.formError.set('The end time must be after the start time.'); return; }
+    if (Number.isNaN(startsAt.getTime())) { this.formError.set('actions.protests.errorStart'); return; }
+    if (endsAt && (Number.isNaN(endsAt.getTime()) || endsAt < startsAt)) { this.formError.set('actions.protests.errorEnd'); return; }
 
     let lat: number | null = null, lng: number | null = null;
     const coordinates = text('coordinates');
@@ -179,7 +183,7 @@ export class Protests {
       lat = match ? Number(match[1]) : null;
       lng = match ? Number(match[2]) : null;
       if (lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
-        this.formError.set('Coordinates should look like "52.5200, 13.4050" (latitude, longitude).');
+        this.formError.set('actions.protests.errorCoordinates');
         return;
       }
     }

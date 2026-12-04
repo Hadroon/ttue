@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { CivicProfile } from '../shared/models/civic-profile';
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
+import { translocoTesting } from '../shared/i18n/transloco-testing';
 import { Profile } from './profile';
 
 const publicProfile: CivicProfile = {
@@ -76,16 +77,18 @@ const publicProfile: CivicProfile = {
 describe('Profile', () => {
   let fixture: ComponentFixture<Profile>;
   let component: Profile;
+  let apiService: jasmine.SpyObj<ApiService>;
 
   beforeEach(async () => {
-    const apiService = jasmine.createSpyObj<ApiService>('ApiService', [
+    apiService = jasmine.createSpyObj<ApiService>('ApiService', [
       'getCivicProfile',
       'getCivicActivity',
       'getReputationHistory',
       'updateCivicProfile',
       'followUser',
       'unfollowUser',
-      'getFollowingUpdates'
+      'getFollowingUpdates',
+      'updateNotificationSettings'
     ]);
     apiService.getCivicProfile.and.returnValue(of(publicProfile));
     apiService.followUser.and.returnValue(of({ isFollowing: true, followerCount: 5 }));
@@ -98,7 +101,7 @@ describe('Profile', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [Profile],
+      imports: [Profile, translocoTesting()],
       providers: [
         provideZonelessChangeDetection(),
         provideRouter([]),
@@ -141,5 +144,28 @@ describe('Profile', () => {
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('Contribution portfolio');
     expect(text).toContain('Open research commons');
+  });
+
+  it('saves a changed email notification setting with the profile', async () => {
+    const ownIdentity = { ...publicProfile.identity, email: 'ada@example.org', emailNotifications: true };
+    component.profile.set({ ...publicProfile, isOwner: true, identity: ownIdentity });
+    apiService.updateCivicProfile.and.returnValue(of({ user: publicProfile.identity }));
+    apiService.updateNotificationSettings.and.returnValue(of({ emailNotifications: false }));
+
+    component.startEditing();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    const checkbox = root.querySelector('input[name="emailNotifications"]') as HTMLInputElement;
+    expect(checkbox.checked).toBeTrue();
+    checkbox.click();
+    (root.querySelector('.edit-dialog button[type="submit"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(apiService.updateCivicProfile).toHaveBeenCalled();
+    expect(apiService.updateNotificationSettings).toHaveBeenCalledOnceWith(false);
+    expect(component.profile()?.identity.emailNotifications).toBeFalse();
+    expect(component.editing()).toBeFalse();
   });
 });

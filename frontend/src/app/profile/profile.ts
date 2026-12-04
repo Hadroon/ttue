@@ -2,28 +2,35 @@ import { DatePipe } from '@angular/common';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { of, switchMap, tap } from 'rxjs';
 import { Header, ShareButton } from '../shared/components';
 import {
   CivicActivity,
   CivicProfile,
+  FollowedChallenge,
   FollowingUpdate,
   ReputationEntry,
   UpdateCivicProfile
 } from '../shared/models/civic-profile';
 import { ApiService } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
+import { challengePath } from '../shared/utils/challenge-url';
 
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 type ProfileTab = 'activity' | 'contributions' | 'reputation' | 'following';
+const PROFILE_TABS: ProfileTab[] = ['activity', 'contributions', 'reputation', 'following']; // CHANGE: valid :tab URL values
 
 @Component({
   selector: 'app-profile',
-  imports: [DatePipe, FormsModule, Header, RouterLink, ShareButton],
+  imports: [TranslocoDirective, DatePipe, FormsModule, Header, RouterLink, ShareButton],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })
 export class Profile {
+  private readonly transloco = inject(TranslocoService);
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router); // CHANGE
   private readonly apiService = inject(ApiService);
   private readonly authService = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
@@ -47,6 +54,7 @@ export class Profile {
   readonly isFollowing = signal(false);
   readonly followBusy = signal(false);
   readonly followingUpdates = signal<FollowingUpdate[]>([]);
+  readonly followedChallenges = signal<FollowedChallenge[]>([]); // CHANGE
   readonly followingUpdatesSince = signal<string | null>(null);
   readonly followingUpdatesLoaded = signal(false);
 
@@ -56,6 +64,7 @@ export class Profile {
     location: null,
     websiteUrl: null
   };
+  editEmailNotifications = true;
 
   readonly initial = computed(() => {
     const identity = this.profile()?.identity;
@@ -74,10 +83,16 @@ export class Profile {
         const username = params.get('username') || this.authService.currentUser()?.username;
         if (!username) {
           this.loading.set(false);
-          this.error.set('Sign in to view your profile.');
+          this.error.set(this.transloco.translate('profile.signInToView'));
           return;
         }
 
+        // CHANGE: the tab comes from the URL (/profile/:username/:tab)
+        const tab = params.get('tab');
+        this.activeTab.set(PROFILE_TABS.includes(tab as ProfileTab) ? (tab as ProfileTab) : 'activity');
+
+        // Switching tabs only changes the URL; reload the profile just when the user changes
+        if (username === this.requestedUsername()) return;
         this.requestedUsername.set(username);
         this.loadProfile();
       });
@@ -110,25 +125,32 @@ export class Profile {
       },
       error: response => {
         this.notFound.set(response.status === 404);
-        this.error.set(response.status === 404 ? 'This civic profile does not exist.' : 'The civic profile could not be loaded.');
+        this.error.set(this.transloco.translate(response.status === 404 ? 'profile.notExist' : 'profile.loadFailed'));
         this.loading.set(false);
       }
     });
   }
 
+  // CHANGE: selecting a tab updates the URL, which in turn sets activeTab
   selectTab(tab: ProfileTab): void {
-    this.activeTab.set(tab);
+    const username = this.requestedUsername();
+    if (!username) {
+      this.activeTab.set(tab);
+      return;
+    }
+    void this.router.navigate(tab === 'activity' ? ['/profile', username] : ['/profile', username, tab]);
   }
 
   loadFollowingUpdates(): void {
     this.apiService.getFollowingUpdates().subscribe({
-      next: ({ since, items }) => {
+      next: ({ since, items, challenges }) => {
         this.followingUpdates.set(items);
+        this.followedChallenges.set(challenges ?? []); // CHANGE
         this.followingUpdatesSince.set(since);
         this.followingUpdatesLoaded.set(true);
       },
       error: () => {
-        this.error.set('Updates from people you follow could not be loaded.');
+        this.error.set(this.transloco.translate('profile.updatesFailed'));
         this.followingUpdatesLoaded.set(true);
       }
     });
@@ -149,7 +171,7 @@ export class Profile {
         this.followBusy.set(false);
       },
       error: response => {
-        this.error.set(response.error?.error || 'Follow status could not be updated.');
+        this.error.set(response.error?.error || this.transloco.translate('profile.followFailed'));
         this.followBusy.set(false);
       }
     });
@@ -160,16 +182,22 @@ export class Profile {
   }
 
   activityLabel(kind: CivicActivity['kind']): string {
-    return {
-      challenge: 'Challenge',
-      idea: 'Idea',
-      comment: 'Comment',
-      proposal: 'Merged contribution'
-    }[kind];
+    return this.transloco.translate(`profile.activity.${kind}`);
+  }
+
+  // Only a challenge item carries the challenge's own title; the others link by id and the page adds the slug
+  activityChallengePath(item: CivicActivity): string {
+    return challengePath(item.challengeId ?? '', item.kind === 'challenge' ? item.title : null);
+  }
+
+  // CHANGE: link to a followed challenge
+  followedChallengePath(challenge: FollowedChallenge): string {
+    return challengePath(challenge.id, challenge.title);
   }
 
   reputationLabel(entry: ReputationEntry): string {
-    return `${entry.amount > 0 ? 'Support received on' : 'Vote adjustment on'} ${entry.contentType} #${entry.contentId}`;
+    const type = this.transloco.translate(`profile.contentType.${entry.contentType}`);
+    return this.transloco.translate(entry.amount > 0 ? 'profile.supportReceived' : 'profile.voteAdjustment', { type, id: entry.contentId });
   }
 
   loadMoreActivity(): void {
@@ -184,7 +212,7 @@ export class Profile {
         this.loadingMore.set(false);
       },
       error: () => {
-        this.error.set('More activity could not be loaded.');
+        this.error.set(this.transloco.translate('profile.moreActivityFailed'));
         this.loadingMore.set(false);
       }
     });
@@ -202,7 +230,7 @@ export class Profile {
         this.loadingMore.set(false);
       },
       error: () => {
-        this.error.set('More reputation history could not be loaded.');
+        this.error.set(this.transloco.translate('profile.moreReputationFailed'));
         this.loadingMore.set(false);
       }
     });
@@ -218,6 +246,7 @@ export class Profile {
       location: identity.location,
       websiteUrl: identity.websiteUrl
     };
+    this.editEmailNotifications = identity.emailNotifications ?? true;
     this.editing.set(true);
   }
 
@@ -229,19 +258,35 @@ export class Profile {
     const profile = this.profile();
     if (!profile?.isOwner || this.saving()) return;
 
+    const emailNotifications = this.editEmailNotifications;
+    const notificationsChanged = profile.identity.emailNotifications !== undefined
+      && emailNotifications !== profile.identity.emailNotifications;
+    let failedStep = this.transloco.translate('profile.saveFailed');
+
     this.saving.set(true);
     this.error.set(null);
-    this.apiService.updateCivicProfile(this.editForm).subscribe({
-      next: ({ user }) => {
-        this.profile.update(current => current ? {
-          ...current,
-          identity: { ...current.identity, ...user }
-        } : current);
+    this.apiService.updateCivicProfile(this.editForm).pipe(
+      tap(({ user }) => this.profile.update(current => current ? {
+        ...current,
+        identity: { ...current.identity, ...user }
+      } : current)),
+      switchMap(() => {
+        if (!notificationsChanged) return of(null);
+        failedStep = this.transloco.translate('profile.notificationSaveFailed');
+        return this.apiService.updateNotificationSettings(emailNotifications).pipe(
+          tap(settings => this.profile.update(current => current ? {
+            ...current,
+            identity: { ...current.identity, emailNotifications: settings.emailNotifications }
+          } : current))
+        );
+      })
+    ).subscribe({
+      next: () => {
         this.editing.set(false);
         this.saving.set(false);
       },
       error: response => {
-        this.error.set(response.error?.error || 'Profile changes could not be saved.');
+        this.error.set(response.error?.error || failedStep);
         this.saving.set(false);
       }
     });

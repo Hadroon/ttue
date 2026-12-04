@@ -3,6 +3,7 @@ import { challenges, challengeActionVotes, challengeActions, users } from "../db
 import { eq, and, sql } from "drizzle-orm";
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { ACTION_KEYS, type ActionKey } from "../services/action-items";
+import { limitWrite } from "../utils/rate-limit";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -58,6 +59,8 @@ export async function handleGetChallengeActions(req: Request, challengeId: numbe
 export async function handleVoteChallengeAction(req: Request, challengeId: number, key: string): Promise<Response> {
   const auth = await authenticate(req);
   if (auth instanceof Response) return auth;
+  const limited = limitWrite(auth.user.userId, "vote");
+  if (limited) return limited;
   if (!isActionKey(key)) return json({ error: "Unknown action" }, 404);
 
   try {

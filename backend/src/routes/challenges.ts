@@ -4,6 +4,10 @@ import { eq, desc, asc, and, sql, or, getTableColumns, ilike, gte, lt, isNull, i
 import { authenticate, optionalAuth } from "../middleware/auth";
 import { applyReputationChange, getVoteDelta } from "../services/reputation";
 import { TEXT_LIMITS, checkTextLimits, checkTagList, lengthError } from "../utils/text-limits";
+import { limitWrite } from "../utils/rate-limit";
+import { challengeOrderBy, parseChallengeSort } from "../utils/challenge-sort";
+import { WORLDWIDE_COUNTRY_FILTER, canonicalCategory, CHALLENGE_CATEGORIES, parseChallengeLocation, parseCountryFilter, parseLanguageFilter } from "../utils/challenge-fields";
+import { autoFollowChallenge, notifyProposalResolved, notifyProposalSubmitted } from "../services/notifications";
 
 export const CHALLENGE_TYPES = ["challenge", "proposal"] as const;
 
@@ -38,6 +42,25 @@ export async function handleGetChallenges(req: Request): Promise<Response> {
     if (type && (CHALLENGE_TYPES as readonly string[]).includes(type)) {
       filters.push(eq(challenges.type, type));
     }
+    // Category is free text, so like `tag` an unknown value simply matches nothing
+    const category = url.searchParams.get('category')?.trim();
+    if (category) {
+      filters.push(sql`lower(${challenges.category}) = lower(${category})`);
+    }
+    // Like `category`, an unknown country or language simply matches nothing
+    const country = parseCountryFilter(url.searchParams.get('country'));
+    if (country) {
+      filters.push(country === WORLDWIDE_COUNTRY_FILTER ? isNull(challenges.countryCode) : eq(challenges.countryCode, country));
+    }
+    const language = parseLanguageFilter(url.searchParams.get('language'));
+    if (language) {
+      filters.push(eq(challenges.language, language));
+    }
+    // Civic domain is matched by slug; an unknown slug simply matches nothing
+    const domainSlug = url.searchParams.get('domain')?.trim();
+    if (domainSlug) {
+      filters.push(sql`${challenges.domainId} in (select ${domains.id} from ${domains} where ${domains.slug} = ${domainSlug})`);
+    }
     const where = filters.length ? and(...filters) : undefined;
 
     const [{ total }] = await db
@@ -52,6 +75,8 @@ export async function handleGetChallenges(req: Request): Promise<Response> {
         creatorUsername: users.username,
         type: challenges.type,
         category: challenges.category,
+        domainSlug: domains.slug,
+        domainName: domains.name,
         title: challenges.title,
         description: challenges.description,
         urgency: challenges.urgency,
@@ -61,13 +86,17 @@ export async function handleGetChallenges(req: Request): Promise<Response> {
         tags: challenges.tags,
         votes: challenges.votes,
         isMarked: challenges.isMarked,
+        countryCode: challenges.countryCode,
+        place: challenges.place,
+        language: challenges.language,
         createdAt: challenges.createdAt,
         updatedAt: challenges.updatedAt,
       })
       .from(challenges)
       .leftJoin(users, eq(challenges.creatorId, users.id))
+      .leftJoin(domains, eq(challenges.domainId, domains.id))
       .where(where)
-      .orderBy(desc(challenges.votes), desc(challenges.createdAt))
+      .orderBy(...challengeOrderBy(parseChallengeSort(url.searchParams.get('sort'))))
       .limit(limit)
       .offset(offset);
 
@@ -226,9 +255,11 @@ export async function handleGetChallengeTags(): Promise<Response> {
 export async function handleCreateChallenge(req: Request): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "challenge");
+  if (limited) return limited;
 
   try {
-    const { type = "challenge", category, domainSlug, title, description, urgency, rewardPool, deadline, tags: tagList } = await req.json();
+    const { type = "challenge", category, domainSlug, title, description, urgency, rewardPool, deadline, tags: tagList, countryCode, place, language } = await req.json();
 
     if (!(CHALLENGE_TYPES as readonly string[]).includes(type)) {
       return new Response(
@@ -238,20 +269,37 @@ export async function handleCreateChallenge(req: Request): Promise<Response> {
     }
 
     // Validate input
-    if (!category || !domainSlug || !title || !description || !urgency) {
+    // Topic and civic domain are optional: they default to "Other" / "general-civic"
+    if (!title || !description || !urgency) {
       return new Response(
-        JSON.stringify({ error: "Category, domain, title, description, and urgency are required" }),
+        JSON.stringify({ error: "Title, description, and urgency are required" }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
     const limitError = checkTextLimits({
-      Category: [category, TEXT_LIMITS.category],
+      Category: [category ?? "", TEXT_LIMITS.category],
       Title: [title, TEXT_LIMITS.title],
       Description: [description, TEXT_LIMITS.body],
       "Reward pool": [rewardPool, TEXT_LIMITS.rewardPool],
     }) ?? checkTagList(tagList);
     if (limitError) return lengthError(limitError);
+
+    const knownCategory = canonicalCategory(category || "Other");
+    if (!knownCategory) {
+      return new Response(
+        JSON.stringify({ error: `Invalid category. Must be one of: ${CHALLENGE_CATEGORIES.join(", ")}` }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const location = parseChallengeLocation({ countryCode, place, language });
+    if (!location.ok) {
+      return new Response(
+        JSON.stringify({ error: location.error }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
     // Validate urgency value
     const validUrgencies = ['Low', 'Medium', 'High', 'Critical'];
@@ -265,7 +313,7 @@ export async function handleCreateChallenge(req: Request): Promise<Response> {
     const [domain] = await db
       .select({ id: domains.id, slug: domains.slug, name: domains.name })
       .from(domains)
-      .where(eq(domains.slug, domainSlug))
+      .where(eq(domains.slug, domainSlug || "general-civic"))
       .limit(1);
 
     if (!domain) {
@@ -282,17 +330,19 @@ export async function handleCreateChallenge(req: Request): Promise<Response> {
         creatorId: authResult.user.userId,
         domainId: domain.id,
         type,
-        category,
+        category: knownCategory,
         title,
         description,
         urgency,
         rewardPool: rewardPool || null,
         deadline: deadline ? new Date(deadline) : null,
         tags: tagList || [],
+        ...location.value,
         participantCount: 0,
         votes: 0,
       })
       .returning();
+    await autoFollowChallenge(authResult.user.userId, newChallenge.id);
 
     return new Response(
       JSON.stringify({ ...newChallenge, domainSlug: domain.slug, domainName: domain.name }),
@@ -311,6 +361,8 @@ export async function handleCreateChallenge(req: Request): Promise<Response> {
 export async function handleVoteChallenge(req: Request): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "vote");
+  if (limited) return limited;
 
   try {
     const { challengeId } = await req.json();
@@ -410,11 +462,13 @@ export async function handleGetChallenge(req: Request, challengeId: number): Pro
   const userId = authResult instanceof Response ? null : (authResult.user?.userId ?? null);
 
   try {
-    const [challenge] = await db
-      .select()
+    const [row] = await db
+      .select({ challenge: challenges, domainSlug: domains.slug, domainName: domains.name })
       .from(challenges)
+      .leftJoin(domains, eq(challenges.domainId, domains.id))
       .where(eq(challenges.id, challengeId))
       .limit(1);
+    const challenge = row && { ...row.challenge, domainSlug: row.domainSlug, domainName: row.domainName };
 
     if (!challenge) {
       return new Response(
@@ -612,6 +666,8 @@ export async function handleGetFeaturedChallenge(req: Request): Promise<Response
 export async function handleCreateChallengeDraft(req: Request, challengeId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "draft");
+  if (limited) return limited;
 
   try {
     const { content } = await req.json();
@@ -737,6 +793,8 @@ export async function handleGetChallengeDraft(req: Request, challengeId: number)
 export async function handleUpdateChallengeDraft(req: Request, challengeId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "draft");
+  if (limited) return limited;
 
   try {
     const { content } = await req.json();
@@ -782,6 +840,7 @@ export async function handleUpdateChallengeDraft(req: Request, challengeId: numb
           content: content.trim(),
         })
         .returning();
+      notifyProposalSubmitted(proposal.id);
 
       // Get proposer username
       const proposer = await db
@@ -944,6 +1003,8 @@ export async function handleGetDraftProposals(req: Request, challengeId: number)
 export async function handleResolveDraftProposal(req: Request, challengeId: number, proposalId: number): Promise<Response> {
   const authResult = await authenticate(req);
   if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "draft");
+  if (limited) return limited;
 
   try {
     const { action, editedContent } = await req.json(); // 'accept' or 'reject', optional editedContent
@@ -1037,6 +1098,7 @@ export async function handleResolveDraftProposal(req: Request, challengeId: numb
       })
       .where(eq(challengeDraftProposals.id, proposalId))
       .returning();
+    notifyProposalResolved(resolved.id);
 
     // Get proposer username
     const proposer = await db

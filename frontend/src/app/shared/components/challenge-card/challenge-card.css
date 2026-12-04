@@ -146,8 +146,23 @@
 
 .challenge-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
+  min-width: 0;
+}
+
+.challenge-meta .chip {
+  align-self: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* A long place name must not push the share tools off the card */
+.challenge-meta .location-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .urgency-badge {
@@ -308,3 +323,13 @@
   }
 }
 
+
+.challenge-meta .chip-filter {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.challenge-meta .chip-filter:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}

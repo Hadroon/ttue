@@ -21,7 +21,6 @@ export class App {
   getHealth() {
     this.healthService.getHealth().subscribe({
       next: (response) => {
-        console.log('Health status:', response);
         this.healthStatus.set(response);
       },
       error: (error) => {
