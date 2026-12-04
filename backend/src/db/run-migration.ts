@@ -1,37 +1,41 @@
+/**
+ * Applies all pending Drizzle migrations from ./migrations.
+ *
+ * Uses drizzle-orm's runtime migrator (no drizzle-kit needed), tracking state in
+ * the same drizzle.__drizzle_migrations table that `drizzle-kit migrate` uses, so
+ * the two are interchangeable on an existing database.
+ *
+ * Env:
+ *   MIGRATION_DATABASE_URL  connection with DDL rights (e.g. doadmin); falls back to DATABASE_URL
+ *   APP_DB_USER             optional role the app connects as (e.g. ttue_app); if set, it is
+ *                           granted access to all tables and sequences in `public` afterwards
+ */
+import { drizzle } from "drizzle-orm/postgres-js";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
-import { readFileSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { join } from "path";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const databaseUrl =
+  process.env.MIGRATION_DATABASE_URL ||
+  process.env.DATABASE_URL ||
+  "postgresql://postgres:postgres@localhost:5432/ttue_dev";
+const appDbUser = process.env.APP_DB_USER;
 
-const databaseUrl = process.env.DATABASE_URL || "postgresql://postgres:postgres@localhost:5432/ttue_dev";
-const sql = postgres(databaseUrl);
+const sql = postgres(databaseUrl, { max: 1, onnotice: () => {} });
 
-async function runMigration() {
+async function runMigrations() {
   try {
-    console.log("Running migration 0006_add_draft_proposals.sql...");
-    
-    const migrationPath = join(__dirname, "migrations", "0006_add_draft_proposals.sql");
-    const migrationSQL = readFileSync(migrationPath, "utf8");
-    
-    // Remove comments and split by semicolons to get individual statements
-    const statements = migrationSQL
-      .split('\n')
-      .filter(line => !line.trim().startsWith('--') && line.trim() !== '')
-      .join('\n')
-      .split(';')
-      .map(s => s.trim())
-      .filter(s => s.length > 0);
-    
-    for (const statement of statements) {
-      if (statement.includes('--> statement-breakpoint')) continue;
-      console.log(`Executing: ${statement.substring(0, 50)}...`);
-      await sql.unsafe(statement);
+    console.log("Running pending migrations...");
+    await migrate(drizzle(sql), { migrationsFolder: join(import.meta.dir, "migrations") });
+    console.log("✅ Migrations up to date");
+
+    if (appDbUser) {
+      console.log(`Granting table and sequence access to ${appDbUser}...`);
+      await sql`GRANT SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON ALL TABLES IN SCHEMA public TO ${sql(appDbUser)}`;
+      await sql`GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ${sql(appDbUser)}`;
+      console.log("✅ Grants applied");
     }
-    
-    console.log("✅ Migration completed successfully");
+
     await sql.end();
     process.exit(0);
   } catch (error) {
@@ -41,4 +45,4 @@ async function runMigration() {
   }
 }
 
-runMigration();
+runMigrations();
