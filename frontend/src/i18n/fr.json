@@ -1389,5 +1389,33 @@
     "contactTitle": "Nous contacter",
     "contactText": "Une question, une idée ou une inquiétude ? Écris-nous à",
     "questionsBefore": "Beaucoup de questions courantes trouvent leur réponse dans les"
+  },
+  "ai": {
+    "button": "Demander à l'IA",
+    "buttonTitle": "Utilise ton propre assistant IA avec ce défi",
+    "providerLabel": "Assistant IA",
+    "tasks": {
+      "summarize": "Résumer ce défi",
+      "idea": "M'aider à écrire une idée",
+      "debate": "Arguments pour et contre",
+      "reviewDraft": "Relire le brouillon"
+    },
+    "prompts": {
+      "summarize": "Voici un défi publié sur Time to unite Earth, une plateforme civique ouverte. Résume le problème, les personnes concernées et les meilleures idées à ce jour. Indique ensuite ce qui reste flou ou manque.",
+      "idea": "Voici un défi publié sur Time to unite Earth, une plateforme civique ouverte. Je veux proposer une idée. Demande-moi d'abord ce que j'ai en tête. Aide-moi ensuite à en faire une idée claire : ce qui doit changer et qui fait quoi, pourquoi, appuyé par des preuves si possible, de manière constructive et neutre.",
+      "debate": "Voici un défi publié sur Time to unite Earth, une plateforme civique ouverte. Donne les arguments les plus solides et honnêtes pour et contre les principales idées, y compris des points de vue contestés. Reste équilibré et ne prends pas parti.",
+      "reviewDraft": "Voici un défi publié sur Time to unite Earth, une plateforme civique ouverte, avec son brouillon actuel. Relis le brouillon : signale les formulations floues, les preuves manquantes, les contradictions et les problèmes pratiques, et propose des demandes de modification concrètes."
+    },
+    "copy": "Copier pour l'IA",
+    "copied": "Copié pour l'IA",
+    "note": "S'ouvre dans ton propre compte d'IA. Rien n'est envoyé depuis ce site.",
+    "context": {
+      "description": "Description",
+      "ideas": "Meilleures idées",
+      "draft": "Brouillon actuel",
+      "tags": "Tags",
+      "votes": "{{ count }} votes",
+      "source": "Source"
+    }
   }
 }

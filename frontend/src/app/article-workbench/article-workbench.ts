@@ -3,7 +3,8 @@ import { AfterViewInit, Component, ElementRef, Inject, PLATFORM_ID, ViewChild, W
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
-import { Header, Footer } from '../shared/components';
+import { Header, Footer, AiAssist } from '../shared/components';
+import { AiContextInput } from '../shared/utils/ai-context';
 import { ApiService, Challenge, ChallengeDraft, ChallengeDraftRevision, ChallengeDraftProposal, ChallengeLink, DraftVoteSummary, Idea } from '../shared/services/api.service';
 import { AuthService } from '../shared/services/auth.service';
 import { AuthGuardService } from '../shared/services/auth-guard.service';
@@ -39,7 +40,7 @@ interface RevisionSnapshot {
 @Component({
   selector: 'app-article-workbench',
   standalone: true,
-  imports: [TranslocoDirective, CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, Actions, ChallengeLinks],
+  imports: [TranslocoDirective, CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, AiAssist, Actions, ChallengeLinks],
   templateUrl: './article-workbench.html',
   styleUrl: './article-workbench.css'
 })
@@ -104,6 +105,22 @@ export class ArticleWorkbench implements AfterViewInit {
   readonly challengeError: WritableSignal<string | null> = signal(null);
   readonly sharePath = computed(() => challengePath(this.challengeId() ?? '', this.challenge()?.title));
   // Clickable details under the title; each opens /challenges filtered by that value
+  /** What the "Ask AI" menu hands to the user's own assistant: the challenge, top ideas and draft. */
+  readonly aiContext = (): AiContextInput | null => {
+    const c = this.challenge();
+    if (!c) return null;
+    const typeLabel = this.transloco.translate(c.type === 'proposal' ? 'challengeCard.proposal' : 'challengeCard.challenge');
+    return {
+      title: c.title,
+      description: c.description,
+      meta: [typeLabel, c.place ?? '', ...this.detailChips().map(chip => chip.label)],
+      tags: c.tags ?? [],
+      url: typeof window === 'undefined' ? this.sharePath() : window.location.origin + this.sharePath(),
+      ideas: this.ideas().map(idea => ({ title: idea.title, description: idea.content ?? '', votes: idea.score ?? 0 })),
+      draft: this.backendDraft()?.content ?? '',
+    };
+  };
+
   readonly detailChips = computed(() => {
     const c = this.challenge();
     if (!c) return [];

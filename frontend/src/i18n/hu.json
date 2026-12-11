@@ -1389,5 +1389,33 @@
     "contactTitle": "Kapcsolat",
     "contactText": "Kérdésed, ötleted vagy aggályod van? Írj nekünk:",
     "questionsBefore": "Sok gyakori kérdésre itt találsz választ:"
+  },
+  "ai": {
+    "button": "Kérdezd az AI-t",
+    "buttonTitle": "Használd a saját AI-asszisztensedet ehhez a kihíváshoz",
+    "providerLabel": "AI-asszisztens",
+    "tasks": {
+      "summarize": "Kihívás összefoglalása",
+      "idea": "Segíts ötletet írni",
+      "debate": "Érvek mellette és ellene",
+      "reviewDraft": "Tervezet átnézése"
+    },
+    "prompts": {
+      "summarize": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Foglald össze a problémát, hogy kiket érint, és az eddigi legerősebb ötleteket. Utána jelezd, mi az, ami még tisztázatlan vagy hiányzik.",
+      "idea": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Ötletet szeretnék javasolni hozzá. Előbb kérdezd meg, mire gondolok. Aztán segíts világos ötletté formálni: mi változzon és ki mit tegyen, miért, lehetőleg bizonyítékokkal alátámasztva, építő és semleges hangon.",
+      "debate": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Gyűjtsd össze a fő ötletek melletti és elleni legerősebb, tisztességes érveket, azokat is, amelyekkel sokan nem értenének egyet. Maradj kiegyensúlyozott, és ne foglalj állást.",
+      "reviewDraft": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról a jelenlegi tervezetével együtt. Nézd át a tervezetet: jelezd a homályos megfogalmazásokat, a hiányzó bizonyítékokat, az ellentmondásokat és a gyakorlati problémákat, és javasolj konkrét módosítási kérelmeket."
+    },
+    "copy": "Másolás AI-hoz",
+    "copied": "Kimásolva AI-hoz",
+    "note": "A saját AI-fiókodban nyílik meg. Erről az oldalról semmit nem küldünk el.",
+    "context": {
+      "description": "Leírás",
+      "ideas": "Legjobb ötletek",
+      "draft": "Jelenlegi tervezet",
+      "tags": "Címkék",
+      "votes": "{{ count }} szavazat",
+      "source": "Forrás"
+    }
   }
 }

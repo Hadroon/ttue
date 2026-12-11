@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { buildRobotsTxt, buildSitemapXml, SITEMAP_MAX_URLS } from "./seo-documents";
+import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml, SITEMAP_MAX_URLS } from "./seo-documents";
 
 describe("buildRobotsTxt", () => {
   test("blocks private pages only and points to the sitemap", () => {
@@ -31,5 +31,14 @@ describe("buildSitemapXml", () => {
   test("caps the number of URLs", () => {
     const rows = Array.from({ length: SITEMAP_MAX_URLS + 10 }, (_, i) => ({ id: i + 1, title: "t", updatedAt: new Date(0) }));
     expect(buildSitemapXml("https://forum.example", rows).match(/<url>/g)!.length).toBe(SITEMAP_MAX_URLS);
+  });
+});
+
+describe("buildLlmsTxt", () => {
+  test("summarises the site and links its main pages", () => {
+    const text = buildLlmsTxt("https://timetounite.earth");
+    expect(text.startsWith("# Time to unite Earth\n\n> ")).toBe(true);
+    expect(text).toContain("- [How it works](https://timetounite.earth/how-it-works)");
+    expect(text).toContain("- [Sitemap](https://timetounite.earth/sitemap.xml)");
   });
 });

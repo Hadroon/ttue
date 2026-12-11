@@ -1389,5 +1389,33 @@
     "contactTitle": "Get in touch",
     "contactText": "Questions, ideas or concerns? Write to us at",
     "questionsBefore": "Many common questions are answered in"
+  },
+  "ai": {
+    "button": "Ask AI",
+    "buttonTitle": "Use your own AI assistant with this challenge",
+    "providerLabel": "AI assistant",
+    "tasks": {
+      "summarize": "Summarise this challenge",
+      "idea": "Help me write an idea",
+      "debate": "Show arguments for and against",
+      "reviewDraft": "Review the draft"
+    },
+    "prompts": {
+      "summarize": "Below is a challenge from Time to unite Earth, an open civic platform. Summarise the problem, who it affects and the strongest ideas so far. Then point out what is still unclear or missing.",
+      "idea": "Below is a challenge from Time to unite Earth, an open civic platform. I want to propose an idea for it. First ask me what I have in mind. Then help me shape it into a clear idea: say what should change and who does what, explain why, back it up with evidence where possible, and keep it constructive and neutral.",
+      "debate": "Below is a challenge from Time to unite Earth, an open civic platform. Give the strongest fair arguments for and against the main ideas, including views people might disagree with. Stay balanced and don't take sides.",
+      "reviewDraft": "Below is a challenge from Time to unite Earth, an open civic platform, with its current draft. Review the draft: point out unclear wording, missing evidence, contradictions and practical problems, and suggest concrete change requests."
+    },
+    "copy": "Copy for AI",
+    "copied": "Copied for AI",
+    "note": "Opens in your own AI account. Nothing is sent from this site.",
+    "context": {
+      "description": "Description",
+      "ideas": "Top ideas",
+      "draft": "Current draft",
+      "tags": "Tags",
+      "votes": "{{ count }} votes",
+      "source": "Source"
+    }
   }
 }

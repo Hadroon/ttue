@@ -1389,5 +1389,33 @@
     "contactTitle": "Contatti",
     "contactText": "Domande, idee o dubbi? Scrivici a",
     "questionsBefore": "Molte domande comuni trovano risposta nelle"
+  },
+  "ai": {
+    "button": "Chiedi all'IA",
+    "buttonTitle": "Usa il tuo assistente IA con questa sfida",
+    "providerLabel": "Assistente IA",
+    "tasks": {
+      "summarize": "Riassumi questa sfida",
+      "idea": "Aiutami a scrivere un'idea",
+      "debate": "Argomenti a favore e contro",
+      "reviewDraft": "Rivedi la bozza"
+    },
+    "prompts": {
+      "summarize": "Di seguito c'è una sfida di Time to unite Earth, una piattaforma civica aperta. Riassumi il problema, chi ne è colpito e le idee migliori finora. Poi indica cosa resta poco chiaro o manca.",
+      "idea": "Di seguito c'è una sfida di Time to unite Earth, una piattaforma civica aperta. Voglio proporre un'idea. Prima chiedimi cosa ho in mente. Poi aiutami a trasformarla in un'idea chiara: cosa deve cambiare e chi fa cosa, perché, con prove dove possibile, in modo costruttivo e neutrale.",
+      "debate": "Di seguito c'è una sfida di Time to unite Earth, una piattaforma civica aperta. Presenta gli argomenti più solidi e onesti a favore e contro le idee principali, comprese posizioni che molti non condividerebbero. Resta equilibrato e non prendere posizione.",
+      "reviewDraft": "Di seguito c'è una sfida di Time to unite Earth, una piattaforma civica aperta, con la sua bozza attuale. Rivedi la bozza: segnala formulazioni poco chiare, prove mancanti, contraddizioni e problemi pratici, e suggerisci richieste di modifica concrete."
+    },
+    "copy": "Copia per l'IA",
+    "copied": "Copiato per l'IA",
+    "note": "Si apre nel tuo account IA. Da questo sito non viene inviato nulla.",
+    "context": {
+      "description": "Descrizione",
+      "ideas": "Idee migliori",
+      "draft": "Bozza attuale",
+      "tags": "Tag",
+      "votes": "{{ count }} voti",
+      "source": "Fonte"
+    }
   }
 }

@@ -25,7 +25,7 @@ import { handleFollowUser, handleGetCivicProfile, handleGetDomains, handleGetFol
 import { handleGetPublicStats } from "./routes/stats";
 import { handleFollowChallenge, handleGetChallengeFollow, handleGetNotificationSettings, handleUnfollowChallenge, handleUnsubscribe, handleUpdateNotificationSettings } from "./routes/notifications";
 import { injectSocialMeta } from "./utils/social-meta";
-import { handleRobotsTxt, handleSitemapXml } from "./utils/seo";
+import { handleLlmsTxt, handleRobotsTxt, handleSitemapXml } from "./utils/seo";
 import { redirectLegacyChallengeUrl } from "./utils/legacy-challenge-redirect";
 import { localizeErrorResponse } from "./i18n/localize-error";
 
@@ -437,6 +437,9 @@ async function route(req: Request): Promise<Response> {
   }
   if (url.pathname === "/sitemap.xml") {
     return handleSitemapXml(req);
+  }
+  if (url.pathname === "/llms.txt") {
+    return handleLlmsTxt(req);
   }
 
   const legacyRedirect = await redirectLegacyChallengeUrl(req, url);

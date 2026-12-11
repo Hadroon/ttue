@@ -1389,5 +1389,33 @@
     "contactTitle": "Contacto",
     "contactText": "¿Preguntas, ideas o dudas? Escríbenos a",
     "questionsBefore": "Muchas preguntas habituales tienen respuesta en"
+  },
+  "ai": {
+    "button": "Preguntar a la IA",
+    "buttonTitle": "Usa tu propio asistente de IA con este desafío",
+    "providerLabel": "Asistente de IA",
+    "tasks": {
+      "summarize": "Resumir este desafío",
+      "idea": "Ayúdame a escribir una idea",
+      "debate": "Argumentos a favor y en contra",
+      "reviewDraft": "Revisar el borrador"
+    },
+    "prompts": {
+      "summarize": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Resume el problema, a quién afecta y las mejores ideas hasta ahora. Después señala qué sigue sin estar claro o falta.",
+      "idea": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Quiero proponer una idea. Primero pregúntame qué tengo en mente. Luego ayúdame a convertirla en una idea clara: qué debe cambiar y quién hace qué, por qué, con pruebas cuando sea posible, de forma constructiva y neutral.",
+      "debate": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Da los argumentos más sólidos y justos a favor y en contra de las ideas principales, incluidas posturas con las que mucha gente no estaría de acuerdo. Mantente equilibrado y no tomes partido.",
+      "reviewDraft": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta, con su borrador actual. Revisa el borrador: señala redacciones poco claras, pruebas que faltan, contradicciones y problemas prácticos, y sugiere solicitudes de cambio concretas."
+    },
+    "copy": "Copiar para la IA",
+    "copied": "Copiado para la IA",
+    "note": "Se abre en tu propia cuenta de IA. Desde este sitio no se envía nada.",
+    "context": {
+      "description": "Descripción",
+      "ideas": "Mejores ideas",
+      "draft": "Borrador actual",
+      "tags": "Etiquetas",
+      "votes": "{{ count }} votos",
+      "source": "Fuente"
+    }
   }
 }

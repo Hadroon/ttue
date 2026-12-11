@@ -1389,5 +1389,33 @@
     "contactTitle": "Kontakt",
     "contactText": "Fragen, Ideen oder Bedenken? Schreib uns an",
     "questionsBefore": "Viele häufige Fragen beantworten wir unter"
+  },
+  "ai": {
+    "button": "KI fragen",
+    "buttonTitle": "Nutze deinen eigenen KI-Assistenten für diese Herausforderung",
+    "providerLabel": "KI-Assistent",
+    "tasks": {
+      "summarize": "Herausforderung zusammenfassen",
+      "idea": "Hilf mir, eine Idee zu schreiben",
+      "debate": "Argumente dafür und dagegen",
+      "reviewDraft": "Entwurf prüfen"
+    },
+    "prompts": {
+      "summarize": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Fasse das Problem zusammen, wen es betrifft und die bisher stärksten Ideen. Zeig dann, was noch unklar ist oder fehlt.",
+      "idea": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Ich möchte eine Idee dazu vorschlagen. Frag mich zuerst, woran ich denke. Hilf mir dann, daraus eine klare Idee zu machen: was sich ändern soll und wer was tut, warum, wenn möglich mit Belegen, konstruktiv und neutral.",
+      "debate": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Nenne die stärksten fairen Argumente für und gegen die wichtigsten Ideen, auch Sichtweisen, denen viele widersprechen würden. Bleib ausgewogen und ergreif keine Partei.",
+      "reviewDraft": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung, mit ihrem aktuellen Entwurf. Prüfe den Entwurf: Zeig unklare Formulierungen, fehlende Belege, Widersprüche und praktische Probleme auf und schlage konkrete Änderungsanfragen vor."
+    },
+    "copy": "Für KI kopieren",
+    "copied": "Für KI kopiert",
+    "note": "Öffnet sich in deinem eigenen KI-Konto. Von dieser Seite wird nichts gesendet.",
+    "context": {
+      "description": "Beschreibung",
+      "ideas": "Top-Ideen",
+      "draft": "Aktueller Entwurf",
+      "tags": "Tags",
+      "votes": "{{ count }} Stimmen",
+      "source": "Quelle"
+    }
   }
 }

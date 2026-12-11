@@ -1,7 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import { db } from "../db";
 import { challenges } from "../db/schema";
-import { buildRobotsTxt, buildSitemapXml, SITEMAP_MAX_URLS, STATIC_PAGES } from "./seo-documents";
+import { buildLlmsTxt, buildRobotsTxt, buildSitemapXml, SITEMAP_MAX_URLS, STATIC_PAGES } from "./seo-documents";
 import { publicOrigin } from "./social-meta";
 
 const CACHE_CONTROL = "public, max-age=3600";
@@ -9,6 +9,13 @@ const CACHE_CONTROL = "public, max-age=3600";
 // GET /robots.txt
 export function handleRobotsTxt(req: Request): Response {
   return new Response(buildRobotsTxt(publicOrigin(req, new URL(req.url))), {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": CACHE_CONTROL },
+  });
+}
+
+// GET /llms.txt
+export function handleLlmsTxt(req: Request): Response {
+  return new Response(buildLlmsTxt(publicOrigin(req, new URL(req.url))), {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": CACHE_CONTROL },
   });
 }
