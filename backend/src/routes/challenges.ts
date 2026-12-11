@@ -993,7 +993,7 @@ export async function handleGetDraftProposals(req: Request, challengeId: number)
   } catch (error) {
     console.error("Error fetching draft proposals:", error);
     return new Response(
-      JSON.stringify({ error: "Failed to fetch proposals" }),
+      JSON.stringify({ error: "Failed to fetch change requests" }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }
@@ -1035,7 +1035,7 @@ export async function handleResolveDraftProposal(req: Request, challengeId: numb
 
     if (draft[0].creatorId !== authResult.user.userId) {
       return new Response(
-        JSON.stringify({ error: "Only the draft creator can resolve proposals" }),
+        JSON.stringify({ error: "Only the draft creator can resolve change requests" }),
         { status: 403, headers: { "Content-Type": "application/json" } }
       );
     }
@@ -1052,14 +1052,14 @@ export async function handleResolveDraftProposal(req: Request, challengeId: numb
 
     if (proposal.length === 0) {
       return new Response(
-        JSON.stringify({ error: "Proposal not found" }),
+        JSON.stringify({ error: "Change request not found" }),
         { status: 404, headers: { "Content-Type": "application/json" } }
       );
     }
 
     if (proposal[0].status !== 'pending') {
       return new Response(
-        JSON.stringify({ error: "Proposal has already been resolved" }),
+        JSON.stringify({ error: "Change request has already been resolved" }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
@@ -1117,7 +1117,7 @@ export async function handleResolveDraftProposal(req: Request, challengeId: numb
   } catch (error) {
     console.error("Error resolving draft proposal:", error);
     return new Response(
-      JSON.stringify({ error: "Failed to resolve proposal" }),
+      JSON.stringify({ error: "Failed to resolve change request" }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }

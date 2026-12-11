@@ -41,7 +41,8 @@
     "supportUs": "Nous soutenir",
     "terms": "Conditions",
     "privacy": "Confidentialité",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "À propos"
   },
   "cookieBanner": {
     "label": "Consentement aux cookies",
@@ -296,7 +297,8 @@
     "other2Link": "Participe à un défi",
     "other2Text": "avec des idées, des votes et des commentaires",
     "other3Link": "Envoie-nous un retour",
-    "other3Text": "sur ce qu'il faut améliorer"
+    "other3Text": "sur ce qu'il faut améliorer",
+    "earmarked": "Ce don soutient la plateforme elle-même. Pour financer une action en justice ou une mission précise, passe par la section « Actions » du défi concerné ; cet argent lui est réservé."
   },
   "howItWorks": {
     "titleBefore": "Du défi à l'action collective,",
@@ -305,7 +307,7 @@
     "joinChallenges": "Participer aux défis",
     "tryDemo": "Essayer la démo",
     "ctaTitle": "Envie de passer de l'idée à l'impact ?",
-    "ctaText": "Participe à un défi, apporte des faits, rédige une proposition et rassemble un soutien réfléchi.",
+    "ctaText": "Participe à un défi, apporte des faits, aide à rédiger un brouillon et rassemble un soutien réfléchi.",
     "addChallenge": "Ajouter un défi",
     "steps": {
       "challenge": {
@@ -318,7 +320,7 @@
       },
       "draft": {
         "title": "Rédiger ensemble",
-        "text": "Les meilleures idées sont intégrées dans un brouillon commun. Les modifications sont proposées, comparées mot à mot, puis fusionnées ou rejetées. Chaque révision est conservée."
+        "text": "Les meilleures idées sont intégrées dans un brouillon commun. Chacun peut envoyer une demande de modification ; elle est comparée mot à mot, puis fusionnée ou rejetée. Chaque révision est conservée."
       },
       "support": {
         "title": "Soutenir le brouillon",
@@ -356,7 +358,7 @@
       },
       "experts": {
         "q": "Des experts relisent-ils les brouillons ?",
-        "a": "Pas encore. Une relecture par des experts est prévue. D'ici là, les brouillons sont façonnés par les idées, les modifications proposées et les votes de la communauté."
+        "a": "Pas encore. Une relecture par des experts est prévue. D'ici là, les brouillons sont façonnés par les idées, les demandes de modification et les votes de la communauté."
       }
     }
   },
@@ -377,7 +379,7 @@
       },
       "draft": {
         "title": "Rédiger ensemble",
-        "hint": "Examine une modification proposée sous forme de comparaison, puis fusionne-la ou refuse-la."
+        "hint": "Examine une demande de modification sous forme de comparaison, puis fusionne-la ou refuse-la."
       },
       "support": {
         "title": "Soutenir le brouillon",
@@ -452,12 +454,12 @@
     "letCommunityVote": "Laisser voter la communauté",
     "voteTip": "Astuce : clique à nouveau sur ▲ pour retirer ton vote.",
     "draftLabel": "Brouillon · révision {{ revision }}",
-    "proposalBy": "Proposition de @maya",
+    "proposalBy": "Demande de modification de @maya",
     "proposalCites": "cite une étude de 2024 sur le bassin versant",
     "acceptMerge": "Accepter et fusionner",
     "reject": "Refuser",
     "merged": "Fusionné. Chaque révision est conservée pour que chacun puisse vérifier comment le texte a évolué.",
-    "rejected": "Refusé. La proposition reste consignée ; chacun peut proposer une meilleure modification.",
+    "rejected": "Refusée. La demande de modification reste consignée ; chacun peut en envoyer une meilleure.",
     "undo": "Annuler",
     "tallyLabel": "Pour ou contre",
     "supportCount": "pour",
@@ -491,8 +493,8 @@
       "upvoted": "Vote pour « {{ title }} » → +1 rép. pour @{{ author }}",
       "upvoteRemoved": "Vote retiré de « {{ title }} » → −1 rép. pour @{{ author }}",
       "communityVoted": "La communauté a voté : +{{ boost }} sur chacune des autres idées, la réputation revient aux personnes qui les ont proposées",
-      "merged": "Proposition de @maya fusionnée : une nouvelle révision du brouillon a été enregistrée",
-      "rejected": "Proposition de @maya refusée : le brouillon reste inchangé",
+      "merged": "Demande de modification de @maya fusionnée : une nouvelle révision du brouillon a été enregistrée",
+      "rejected": "Demande de modification de @maya refusée : le brouillon reste inchangé",
       "voteWithdrawn": "Ton vote sur le brouillon a été retiré",
       "youSupport": "Tu soutiens le brouillon",
       "youOppose": "Tu t'opposes au brouillon",
@@ -554,8 +556,9 @@
     "pageSelect": "Choisir la page des défis",
     "noMatches": "Aucun défi ne correspond à ces filtres.",
     "clearFilters": "Effacer les filtres",
-    "empty": "Aucun défi pour l'instant. Crée le premier !",
-    "loadingText": "Chargement des défis..."
+    "empty": "Aucun défi pour l'instant. Commence par un problème que tu connais bien ; le formulaire te guide.",
+    "loadingText": "Chargement des défis...",
+    "emptyCta": "Ajouter un défi"
   },
   "addChallenge": {
     "earth": "Terre",
@@ -612,7 +615,7 @@
     "nextTitle": "Et ensuite ?",
     "next1": "Ton défi est publié et ouvert aux idées de la communauté.",
     "next2": "Les contributeurs et contributrices ajoutent des faits, des preuves et des ébauches de solutions.",
-    "next3": "Les meilleures idées sont affinées en un brouillon grâce aux propositions de modification et aux votes.",
+    "next3": "Les meilleures idées sont affinées en un brouillon grâce aux demandes de modification et aux votes.",
     "signInRequired": "Connecte-toi pour créer un défi...",
     "topicHint": "Aide à parcourir et filtrer les défis."
   },
@@ -808,7 +811,8 @@
     "displayName": "Nom affiché",
     "bio": "Bio",
     "emailMe": "M'envoyer un e-mail pour les réponses et les défis que je suis",
-    "save": "Enregistrer le profil"
+    "save": "Enregistrer le profil",
+    "howReputationWorks": "Comment fonctionne la réputation"
   },
   "workbench": {
     "loadChallengeFailed": "Impossible de charger le défi",
@@ -818,8 +822,8 @@
     "createDraftFailed": "Impossible de créer le brouillon",
     "loadIdeasFailed": "Impossible de charger les idées",
     "loadLinksFailed": "Impossible de charger les liens",
-    "acceptFailed": "Impossible d'accepter la proposition",
-    "rejectFailed": "Impossible de refuser la proposition",
+    "acceptFailed": "Impossible d'accepter la demande de modification",
+    "rejectFailed": "Impossible de refuser la demande de modification",
     "voteFailed": "Impossible d'enregistrer ton vote.",
     "structuralChanges": "Brouillon envoyé avec des modifications de structure.",
     "followAriaOne": "Suivre ce défi ({{ count }} abonné·e)",
@@ -830,12 +834,12 @@
     "showChallenges": "Afficher les défis : {{ label }}",
     "inPageNav": "Navigation dans la page",
     "draftBill": "Brouillon",
-    "pendingOne": "{{ count }} proposition en attente",
-    "pendingOther": "{{ count }} propositions en attente",
+    "pendingOne": "{{ count }} demande de modification en attente",
+    "pendingOther": "{{ count }} demandes de modification en attente",
     "links": "Liens",
     "actions": "Actions",
     "loadingChallenge": "Chargement du défi...",
-    "emptyTitle": "Rédige des propositions détaillées avec précision.",
+    "emptyTitle": "Rédige des brouillons détaillés avec précision.",
     "emptyText": "Utilise l'atelier pour rédiger des brouillons riches en preuves et comparer les révisions avant qu'elles n'arrivent dans le fil de la communauté.",
     "editorPanel": "Panneau d'édition",
     "draftWorkspace": "Espace de rédaction",
@@ -855,7 +859,7 @@
     "articleEditor": "Éditeur du brouillon",
     "editorPlaceholder": "Commence à rédiger le brouillon...",
     "articlePreview": "Aperçu du brouillon",
-    "submitProposal": "Envoyer comme proposition",
+    "submitProposal": "Envoyer comme demande de modification",
     "saveChanges": "Enregistrer les modifications",
     "revert": "Revenir à l'instantané",
     "resetTemplate": "Réinitialiser le modèle",
@@ -863,18 +867,18 @@
     "diffPanel": "Panneau de comparaison",
     "liveDiff": "Comparaison en direct",
     "liveDiffText": "Vois en quoi le brouillon diffère du dernier instantané enregistré.",
-    "proposalBy": "Proposition de {{ name }}",
+    "proposalBy": "Demande de modification de {{ name }}",
     "backToDiff": "Retour à la comparaison",
     "additions": "Ajouts",
     "removals": "Suppressions",
     "unchanged": "Inchangé",
     "diffWords": "+{{ added }} / -{{ removed }} mots",
-    "editProposalAria": "Modifier la proposition avant de l'accepter",
-    "noProposalDiff": "Aucune différence entre la proposition et le brouillon actuel.",
+    "editProposalAria": "Modifier la demande avant de l'accepter",
+    "noProposalDiff": "Aucune différence entre la demande de modification et le brouillon actuel.",
     "previewDiff": "Aperçu de la comparaison",
     "editBeforeAccept": "Modifier avant d'accepter",
     "noDiff": "Aucune différence détectée. Modifie le brouillon pour voir les changements.",
-    "proposals": "Propositions",
+    "proposals": "Demandes de modification",
     "status": {
       "pending": "en attente",
       "accepted": "acceptée",
@@ -1356,5 +1360,34 @@
     "SCRIBE": "Scribe",
     "TRIBUNE": "Tribun",
     "ARCHON": "Archonte"
+  },
+  "about": {
+    "titleBefore": "Construire la solution ensemble,",
+    "titleHighlight": "au grand jour.",
+    "lead": "Nous pensons que celles et ceux qui vivent un problème doivent pouvoir façonner la solution, au grand jour et avec tout le monde. Cette page explique qui gère la plateforme, comment elle est financée et où elle en est.",
+    "whatTitle": "Ce que c'est",
+    "whatText": "Une plateforme civique open source où chacun peut nommer un problème, réunir des idées, rédiger un brouillon commun et choisir comment agir : action en justice, pression économique, action directe, travail politique, campagnes d'information ou manifestations.",
+    "whoTitle": "Qui la gère",
+    "whoText": "La plateforme est exploitée par Wnagru Ltd., une société enregistrée à Budapest, en Hongrie. La modération au quotidien est assurée par les administrateurs de la plateforme. Le code est open source : chacun peut vérifier son fonctionnement.",
+    "fundingTitle": "Comment elle est financée",
+    "fundingText": "Par des dons ponctuels de la communauté, traités par Stripe. Aucun sponsor ne fixe l'ordre du jour. L'argent donné pour une action en justice ou une mission précise est séparé et lui est réservé.",
+    "valuesTitle": "Ce que nous défendons",
+    "valuesText": "L'égalité, l'épanouissement personnel et le soin de notre planète. Chaque compte a une voix, les contributions comptent pour leur qualité plutôt que leur volume, et les règles et registres sont lisibles par tous.",
+    "statusTitle": "Où nous en sommes",
+    "statusText": "Time to unite Earth en est à ses débuts. Nous disons ouvertement ce qui fonctionne et ce qui ne fonctionne pas encore.",
+    "worksTitle": "Fonctionne déjà",
+    "works1": "Défis, propositions, idées, commentaires et votes",
+    "works2": "Brouillons communs avec demandes de modification et historique complet des révisions",
+    "works3": "Réputation par domaine civique, avec registre public",
+    "works4": "Suivi de personnes et de défis, avec notifications par e-mail",
+    "works5": "Premières versions des six outils d'action, et dons via Stripe",
+    "plannedTitle": "Pas encore disponible",
+    "planned1": "Relecture des brouillons par des experts",
+    "planned2": "Séquestre et versements automatiques pour les missions et actions en justice financées",
+    "planned3": "Vérification par les pairs des liens entre entreprises et marques",
+    "planned4": "Un canal sécurisé pour les lanceurs d'alerte",
+    "contactTitle": "Nous contacter",
+    "contactText": "Une question, une idée ou une inquiétude ? Écris-nous à",
+    "questionsBefore": "Beaucoup de questions courantes trouvent leur réponse dans les"
   }
 }

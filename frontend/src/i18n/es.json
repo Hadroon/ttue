@@ -41,7 +41,8 @@
     "supportUs": "Apóyanos",
     "terms": "Condiciones",
     "privacy": "Privacidad",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "about": "Acerca de"
   },
   "cookieBanner": {
     "label": "Consentimiento de cookies",
@@ -296,7 +297,8 @@
     "other2Link": "Participa en un desafío",
     "other2Text": "con ideas, votos y comentarios",
     "other3Link": "Envíanos tus comentarios",
-    "other3Text": "sobre qué mejorar"
+    "other3Text": "sobre qué mejorar",
+    "earmarked": "Esta donación apoya a la propia plataforma. Para financiar una acción legal o una tarea concreta, usa la sección «Acciones» de ese desafío; ese dinero se destina a ella."
   },
   "howItWorks": {
     "titleBefore": "Del desafío a la acción colectiva,",
@@ -305,7 +307,7 @@
     "joinChallenges": "Participar en desafíos",
     "tryDemo": "Probar la demo",
     "ctaTitle": "¿Te animas a pasar de la idea al impacto?",
-    "ctaText": "Únete a un desafío, aporta datos, redacta una propuesta y reúne un apoyo reflexivo.",
+    "ctaText": "Únete a un desafío, aporta datos, ayuda a redactar un borrador y reúne un apoyo reflexivo.",
     "addChallenge": "Añadir desafío",
     "steps": {
       "challenge": {
@@ -318,7 +320,7 @@
       },
       "draft": {
         "title": "Redactar en común",
-        "text": "Las mejores ideas se incorporan a un borrador común. Los cambios se proponen, se comparan palabra por palabra y luego se aceptan o se rechazan. Se guarda cada revisión."
+        "text": "Las mejores ideas se incorporan a un borrador común. Cualquiera puede enviar una solicitud de cambio; se compara palabra por palabra y luego se acepta o se rechaza. Se guarda cada revisión."
       },
       "support": {
         "title": "Apoyar el borrador",
@@ -356,7 +358,7 @@
       },
       "experts": {
         "q": "¿Revisan expertos los borradores?",
-        "a": "Todavía no. Está prevista una revisión por expertos. Hasta entonces, los borradores se forman con las ideas, las ediciones propuestas y los votos de la comunidad."
+        "a": "Todavía no. Está prevista una revisión por expertos. Hasta entonces, los borradores se forman con las ideas, las solicitudes de cambio y los votos de la comunidad."
       }
     }
   },
@@ -377,7 +379,7 @@
       },
       "draft": {
         "title": "Redactar en común",
-        "hint": "Revisa un cambio propuesto como comparación y luego incorpóralo o recházalo."
+        "hint": "Revisa una solicitud de cambio como comparación y luego incorpórala o recházala."
       },
       "support": {
         "title": "Apoyar el borrador",
@@ -452,12 +454,12 @@
     "letCommunityVote": "Dejar votar a la comunidad",
     "voteTip": "Consejo: pulsa ▲ otra vez para quitar tu voto.",
     "draftLabel": "Borrador · revisión {{ revision }}",
-    "proposalBy": "Propuesta de @maya",
+    "proposalBy": "Solicitud de cambio de @maya",
     "proposalCites": "cita un estudio de 2024 sobre la cuenca",
     "acceptMerge": "Aceptar e incorporar",
     "reject": "Rechazar",
     "merged": "Incorporado. Cada revisión se conserva para que cualquiera pueda comprobar cómo cambió el texto.",
-    "rejected": "Rechazado. La propuesta queda registrada; cualquiera puede proponer un cambio mejor.",
+    "rejected": "Rechazada. La solicitud de cambio queda registrada; cualquiera puede enviar una mejor.",
     "undo": "Deshacer",
     "tallyLabel": "A favor o en contra",
     "supportCount": "a favor",
@@ -491,8 +493,8 @@
       "upvoted": "Voto a favor de «{{ title }}» → +1 rep. para @{{ author }}",
       "upvoteRemoved": "Voto retirado de «{{ title }}» → −1 rep. para @{{ author }}",
       "communityVoted": "La comunidad ha votado: +{{ boost }} en cada una de las otras ideas; la reputación va a quienes las propusieron",
-      "merged": "Propuesta de @maya incorporada: se ha registrado una nueva revisión del borrador",
-      "rejected": "Propuesta de @maya rechazada: el borrador no cambia",
+      "merged": "Solicitud de cambio de @maya incorporada: se ha registrado una nueva revisión del borrador",
+      "rejected": "Solicitud de cambio de @maya rechazada: el borrador no cambia",
       "voteWithdrawn": "Se ha retirado tu voto sobre el borrador",
       "youSupport": "Apoyas el borrador",
       "youOppose": "Te opones al borrador",
@@ -554,8 +556,9 @@
     "pageSelect": "Elegir página de desafíos",
     "noMatches": "Ningún desafío coincide con estos filtros.",
     "clearFilters": "Borrar filtros",
-    "empty": "Todavía no hay desafíos. ¡Crea el primero!",
-    "loadingText": "Cargando desafíos..."
+    "empty": "Aún no hay desafíos. Empieza por un problema que conozcas bien; el formulario te guía.",
+    "loadingText": "Cargando desafíos...",
+    "emptyCta": "Añadir un desafío"
   },
   "addChallenge": {
     "earth": "Tierra",
@@ -612,7 +615,7 @@
     "nextTitle": "Qué pasa después",
     "next1": "Tu desafío se publica y queda abierto a las ideas de la comunidad.",
     "next2": "Quienes participan añaden datos, pruebas y borradores de soluciones.",
-    "next3": "Las mejores ideas se pulen en un borrador mediante propuestas de cambio y votaciones.",
+    "next3": "Las mejores ideas se pulen en un borrador mediante solicitudes de cambio y votaciones.",
     "signInRequired": "Inicia sesión para crear un desafío...",
     "topicHint": "Ayuda a explorar y filtrar los desafíos."
   },
@@ -808,7 +811,8 @@
     "displayName": "Nombre visible",
     "bio": "Biografía",
     "emailMe": "Enviarme correos sobre respuestas y desafíos que sigo",
-    "save": "Guardar perfil"
+    "save": "Guardar perfil",
+    "howReputationWorks": "Cómo funciona la reputación"
   },
   "workbench": {
     "loadChallengeFailed": "No se pudo cargar el desafío",
@@ -818,8 +822,8 @@
     "createDraftFailed": "No se pudo crear el borrador",
     "loadIdeasFailed": "No se pudieron cargar las ideas",
     "loadLinksFailed": "No se pudieron cargar los enlaces",
-    "acceptFailed": "No se pudo aceptar la propuesta",
-    "rejectFailed": "No se pudo rechazar la propuesta",
+    "acceptFailed": "No se pudo aceptar la solicitud de cambio",
+    "rejectFailed": "No se pudo rechazar la solicitud de cambio",
     "voteFailed": "No se pudo guardar tu voto.",
     "structuralChanges": "Borrador enviado con cambios de estructura.",
     "followAriaOne": "Seguir este desafío ({{ count }} seguidor)",
@@ -830,12 +834,12 @@
     "showChallenges": "Mostrar desafíos: {{ label }}",
     "inPageNav": "Navegación de la página",
     "draftBill": "Borrador",
-    "pendingOne": "{{ count }} propuesta pendiente",
-    "pendingOther": "{{ count }} propuestas pendientes",
+    "pendingOne": "{{ count }} solicitud de cambio pendiente",
+    "pendingOther": "{{ count }} solicitudes de cambio pendientes",
     "links": "Enlaces",
     "actions": "Acciones",
     "loadingChallenge": "Cargando el desafío...",
-    "emptyTitle": "Redacta propuestas extensas con precisión.",
+    "emptyTitle": "Redacta borradores extensos con precisión.",
     "emptyText": "Usa el taller para redactar borradores bien documentados y comparar revisiones antes de que lleguen al muro de la comunidad.",
     "editorPanel": "Panel del editor",
     "draftWorkspace": "Espacio de redacción",
@@ -855,7 +859,7 @@
     "articleEditor": "Editor del borrador",
     "editorPlaceholder": "Empieza a redactar el borrador...",
     "articlePreview": "Vista previa del borrador",
-    "submitProposal": "Enviar como propuesta",
+    "submitProposal": "Enviar como solicitud de cambio",
     "saveChanges": "Guardar cambios",
     "revert": "Volver a la instantánea",
     "resetTemplate": "Restablecer la plantilla",
@@ -863,18 +867,18 @@
     "diffPanel": "Panel de comparación",
     "liveDiff": "Comparación en directo",
     "liveDiffText": "Mira en qué se diferencia el borrador de la última instantánea guardada.",
-    "proposalBy": "Propuesta de {{ name }}",
+    "proposalBy": "Solicitud de cambio de {{ name }}",
     "backToDiff": "Volver a la comparación",
     "additions": "Añadidos",
     "removals": "Eliminados",
     "unchanged": "Sin cambios",
     "diffWords": "+{{ added }} / -{{ removed }} palabras",
-    "editProposalAria": "Editar la propuesta antes de aceptarla",
-    "noProposalDiff": "No hay diferencias entre la propuesta y el borrador actual.",
+    "editProposalAria": "Editar la solicitud de cambio antes de aceptarla",
+    "noProposalDiff": "No hay diferencias entre la solicitud de cambio y el borrador actual.",
     "previewDiff": "Vista previa de la comparación",
     "editBeforeAccept": "Editar antes de aceptar",
     "noDiff": "No se han detectado diferencias. Edita el borrador para ver los cambios.",
-    "proposals": "Propuestas",
+    "proposals": "Solicitudes de cambio",
     "status": {
       "pending": "pendiente",
       "accepted": "aceptada",
@@ -1356,5 +1360,34 @@
     "SCRIBE": "Escriba",
     "TRIBUNE": "Tribuno",
     "ARCHON": "Arconte"
+  },
+  "about": {
+    "titleBefore": "Construir la solución juntos,",
+    "titleHighlight": "a la vista de todos.",
+    "lead": "Creemos que quienes viven un problema deben poder dar forma a la solución, abiertamente y con todos los demás. Esta página explica quién gestiona la plataforma, cómo se financia y en qué punto está.",
+    "whatTitle": "Qué es",
+    "whatText": "Una plataforma cívica de código abierto donde cualquiera puede señalar un problema, reunir ideas, redactar un borrador común y decidir cómo actuar: acción legal, presión económica, acción directa, trabajo político, campañas de información o protestas.",
+    "whoTitle": "Quién la gestiona",
+    "whoText": "La plataforma la opera Wnagru Ltd., una empresa registrada en Budapest, Hungría. La moderación diaria la realizan los administradores de la plataforma. El código es abierto, así que cualquiera puede comprobar cómo funciona.",
+    "fundingTitle": "Cómo se financia",
+    "fundingText": "Con donaciones puntuales de la comunidad, procesadas por Stripe. No hay patrocinadores que marquen la agenda. El dinero para una acción legal o una tarea concreta se mantiene aparte y se destina a ella.",
+    "valuesTitle": "Qué defendemos",
+    "valuesText": "La igualdad, la superación personal y el cuidado de nuestro planeta. Cada cuenta tiene un voto, las aportaciones cuentan por su calidad y no por su cantidad, y las reglas y registros están abiertos a todos.",
+    "statusTitle": "Dónde estamos hoy",
+    "statusText": "Time to unite Earth está en una fase temprana. Decimos abiertamente qué funciona y qué todavía no.",
+    "worksTitle": "Ya funciona",
+    "works1": "Desafíos, propuestas, ideas, comentarios y votos",
+    "works2": "Borradores comunes con solicitudes de cambio e historial completo de revisiones",
+    "works3": "Reputación por ámbito cívico, con registro público",
+    "works4": "Seguir a personas y desafíos, con avisos por correo",
+    "works5": "Primeras versiones de las seis herramientas de acción y donaciones con Stripe",
+    "plannedTitle": "Aún no disponible",
+    "planned1": "Revisión de los borradores por expertos",
+    "planned2": "Depósito en garantía y pagos automáticos para tareas y acciones legales financiadas",
+    "planned3": "Verificación entre pares de los vínculos entre empresas y marcas",
+    "planned4": "Un canal seguro para denunciantes",
+    "contactTitle": "Contacto",
+    "contactText": "¿Preguntas, ideas o dudas? Escríbenos a",
+    "questionsBefore": "Muchas preguntas habituales tienen respuesta en"
   }
 }

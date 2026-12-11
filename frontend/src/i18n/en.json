@@ -41,7 +41,8 @@
     "supportUs": "Support us",
     "terms": "Terms",
     "privacy": "Privacy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About"
   },
   "cookieBanner": {
     "label": "Cookie consent",
@@ -296,7 +297,8 @@
     "other2Link": "Join a challenge",
     "other2Text": "with ideas, votes and comments",
     "other3Link": "Send us feedback",
-    "other3Text": "on what to improve"
+    "other3Text": "on what to improve",
+    "earmarked": "This donation supports the platform itself. To fund a specific legal case or bounty-board task, use the Actions section of that challenge; that money is earmarked for it."
   },
   "howItWorks": {
     "titleBefore": "From challenge to collective action,",
@@ -305,7 +307,7 @@
     "joinChallenges": "Join challenges",
     "tryDemo": "Try the demo",
     "ctaTitle": "Ready to move from idea to impact?",
-    "ctaText": "Join a challenge, contribute facts, draft a proposal, and rally thoughtful support.",
+    "ctaText": "Join a challenge, contribute facts, help write a draft, and rally thoughtful support.",
     "addChallenge": "Add a challenge",
     "steps": {
       "challenge": {
@@ -318,7 +320,7 @@
       },
       "draft": {
         "title": "Draft together",
-        "text": "The strongest ideas are written into a shared draft. Changes are suggested, compared word by word, then merged or rejected. Every revision is kept."
+        "text": "The strongest ideas are written into a shared draft. Anyone can send a change request; it is compared word by word, then merged or rejected. Every revision is kept."
       },
       "support": {
         "title": "Back the draft",
@@ -356,7 +358,7 @@
       },
       "experts": {
         "q": "Do experts review the drafts?",
-        "a": "Not yet. Expert review is planned. Until then, drafts are shaped by the community's ideas, suggested edits and votes."
+        "a": "Not yet. Expert review is planned. Until then, drafts are shaped by the community's ideas, change requests and votes."
       }
     }
   },
@@ -377,7 +379,7 @@
       },
       "draft": {
         "title": "Draft together",
-        "hint": "Review a proposed edit as a diff, then merge or reject it."
+        "hint": "Review a change request as a diff, then merge or reject it."
       },
       "support": {
         "title": "Back the draft",
@@ -452,12 +454,12 @@
     "letCommunityVote": "Let the community vote",
     "voteTip": "Tip: click ▲ again to take your upvote back.",
     "draftLabel": "Draft · revision {{ revision }}",
-    "proposalBy": "Proposal by @maya",
+    "proposalBy": "Change request by @maya",
     "proposalCites": "cites a 2024 watershed study",
     "acceptMerge": "Accept & merge",
     "reject": "Reject",
     "merged": "Merged. Every revision is kept so anyone can audit how the text evolved.",
-    "rejected": "Rejected. The proposal stays on record; anyone can propose a better edit.",
+    "rejected": "Rejected. The change request stays on record; anyone can send a better one.",
     "undo": "Undo",
     "tallyLabel": "Support versus oppose",
     "supportCount": "support",
@@ -491,8 +493,8 @@
       "upvoted": "Upvoted “{{ title }}” → +1 rep to @{{ author }}",
       "upvoteRemoved": "Upvote removed from “{{ title }}” → −1 rep to @{{ author }}",
       "communityVoted": "The community voted: +{{ boost }} on each of the other ideas, reputation flows to their authors",
-      "merged": "Proposal by @maya merged — a new draft revision was saved",
-      "rejected": "Proposal by @maya rejected — the draft stays as it was",
+      "merged": "Change request by @maya merged — a new draft revision was saved",
+      "rejected": "Change request by @maya rejected — the draft stays as it was",
       "voteWithdrawn": "Your vote on the draft was withdrawn",
       "youSupport": "You support the draft",
       "youOppose": "You oppose the draft",
@@ -554,8 +556,9 @@
     "pageSelect": "Select challenges page",
     "noMatches": "No challenges match these filters.",
     "clearFilters": "Clear filters",
-    "empty": "No challenges yet. Be the first to create one!",
-    "loadingText": "Loading challenges..."
+    "empty": "No challenges yet. Start with a problem you know well; the form guides you through it.",
+    "loadingText": "Loading challenges...",
+    "emptyCta": "Add a challenge"
   },
   "addChallenge": {
     "earth": "Earth",
@@ -612,7 +615,7 @@
     "nextTitle": "What happens next",
     "next1": "Your challenge goes live and is open for community ideas.",
     "next2": "Contributors add facts, evidence and draft solutions.",
-    "next3": "The strongest ideas are refined into a draft through change proposals and votes.",
+    "next3": "The strongest ideas are refined into a draft through change requests and votes.",
     "signInRequired": "Please sign in to create a challenge...",
     "topicHint": "Helps people browse and filter challenges."
   },
@@ -808,7 +811,8 @@
     "displayName": "Display name",
     "bio": "Bio",
     "emailMe": "Email me about replies and challenges I follow",
-    "save": "Save profile"
+    "save": "Save profile",
+    "howReputationWorks": "How reputation works"
   },
   "workbench": {
     "loadChallengeFailed": "Failed to load challenge",
@@ -818,8 +822,8 @@
     "createDraftFailed": "Failed to create draft",
     "loadIdeasFailed": "Failed to load ideas",
     "loadLinksFailed": "Failed to load links",
-    "acceptFailed": "Failed to accept proposal",
-    "rejectFailed": "Failed to reject proposal",
+    "acceptFailed": "Failed to accept change request",
+    "rejectFailed": "Failed to reject change request",
     "voteFailed": "Could not save your vote.",
     "structuralChanges": "Draft submitted with structural changes.",
     "followAriaOne": "Follow this challenge ({{ count }} follower)",
@@ -830,12 +834,12 @@
     "showChallenges": "Show challenges: {{ label }}",
     "inPageNav": "In-page navigation",
     "draftBill": "Draft",
-    "pendingOne": "{{ count }} pending proposal",
-    "pendingOther": "{{ count }} pending proposals",
+    "pendingOne": "{{ count }} pending change request",
+    "pendingOther": "{{ count }} pending change requests",
     "links": "Links",
     "actions": "Actions",
     "loadingChallenge": "Loading challenge...",
-    "emptyTitle": "Compose long-form proposals with precision.",
+    "emptyTitle": "Write long-form drafts with precision.",
     "emptyText": "Use the workbench to craft evidence-rich drafts and compare revisions before they reach the community feed.",
     "editorPanel": "Editor panel",
     "draftWorkspace": "Draft workspace",
@@ -855,7 +859,7 @@
     "articleEditor": "Draft editor",
     "editorPlaceholder": "Start writing the draft...",
     "articlePreview": "Draft preview",
-    "submitProposal": "Submit as proposal",
+    "submitProposal": "Submit as change request",
     "saveChanges": "Save changes",
     "revert": "Revert to snapshot",
     "resetTemplate": "Reset to template",
@@ -863,18 +867,18 @@
     "diffPanel": "Diff panel",
     "liveDiff": "Live diff",
     "liveDiffText": "Inspect how the draft diverges from the last saved snapshot.",
-    "proposalBy": "Proposal by {{ name }}",
+    "proposalBy": "Change request by {{ name }}",
     "backToDiff": "Back to diff",
     "additions": "Additions",
     "removals": "Removals",
     "unchanged": "Unchanged",
     "diffWords": "+{{ added }} / -{{ removed }} words",
-    "editProposalAria": "Edit proposal before accepting",
-    "noProposalDiff": "No differences between proposal and current draft.",
+    "editProposalAria": "Edit change request before accepting",
+    "noProposalDiff": "No differences between the change request and the current draft.",
     "previewDiff": "Preview diff",
     "editBeforeAccept": "Edit before accept",
     "noDiff": "No differences detected. Make edits in the draft to see changes.",
-    "proposals": "Proposals",
+    "proposals": "Change requests",
     "status": {
       "pending": "pending",
       "accepted": "accepted",
@@ -1356,5 +1360,34 @@
     "SCRIBE": "Scribe",
     "TRIBUNE": "Tribune",
     "ARCHON": "Archon"
+  },
+  "about": {
+    "titleBefore": "Shaping the fix together,",
+    "titleHighlight": "in the open.",
+    "lead": "We believe the people who live with a problem should be able to shape the fix, in the open, with everyone else. This page explains who runs the platform, how it is funded and where it stands.",
+    "whatTitle": "What it is",
+    "whatText": "An open-source civic platform where anyone can name a problem, gather ideas, write a shared draft and choose how to act on it: legal action, economic pressure, direct action, policy work, information campaigns or protests.",
+    "whoTitle": "Who runs it",
+    "whoText": "The platform is operated by Wnagru Ltd., a company registered in Budapest, Hungary. Day-to-day moderation is done by platform administrators. The code is open source, so anyone can check how it works.",
+    "fundingTitle": "How it is funded",
+    "fundingText": "Through one-time donations from the community, processed by Stripe. There are no sponsors deciding the agenda. Money given to a specific legal case or task is kept separate and earmarked for it.",
+    "valuesTitle": "What we stand for",
+    "valuesText": "Equality, self-improvement and care for our planet. Every account has one vote, contributions count for their quality rather than their volume, and the rules and records are open for anyone to read.",
+    "statusTitle": "Where we are today",
+    "statusText": "Time to unite Earth is at an early stage. We say openly what works and what doesn't yet.",
+    "worksTitle": "Working now",
+    "works1": "Challenges, proposals, ideas, comments and votes",
+    "works2": "Shared drafts with change requests and full revision history",
+    "works3": "Reputation by civic domain, with a public ledger",
+    "works4": "Following people and challenges, with email updates",
+    "works5": "Early versions of the six action tools, and donations through Stripe",
+    "plannedTitle": "Not live yet",
+    "planned1": "Expert review of drafts",
+    "planned2": "Escrow and automatic payouts for funded tasks and legal cases",
+    "planned3": "Peer verification of company and brand mappings",
+    "planned4": "A secure channel for whistleblowers",
+    "contactTitle": "Get in touch",
+    "contactText": "Questions, ideas or concerns? Write to us at",
+    "questionsBefore": "Many common questions are answered in"
   }
 }

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, afterNextRender, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Header, Footer } from '../shared/components';
 import { HowItWorksDemo } from './demo/demo';
 
@@ -24,6 +24,19 @@ export class HowItWorks {
   ];
 
   faqs = ['who', 'fair', 'reputation', 'moderation', 'money', 'experts'];
+
+  private route = inject(ActivatedRoute);
+
+  constructor() {
+    // Links like /how-it-works#faq-reputation open that answer and scroll to it.
+    afterNextRender(() => {
+      const fragment = this.route.snapshot.fragment;
+      if (!fragment) return;
+      const target = document.getElementById(fragment);
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target?.scrollIntoView();
+    });
+  }
 
   // Plain "#id" links resolve against <base href="/"> and would leave the page, so scroll in place.
   jumpTo(event: Event, id: string) {

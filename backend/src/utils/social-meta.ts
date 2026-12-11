@@ -5,8 +5,8 @@ import { challengePath, parseChallengePath } from "./challenge-url";
 import { escapeHtml, toPlainText } from "./html-text";
 import { injectSnapshot, renderChallengeListSnapshot, renderChallengeSnapshot, renderHomeSnapshot } from "./page-snapshot";
 
-const SITE_NAME = "Time to Unite Earth";
-const DEFAULT_DESCRIPTION = "Turn real-world problems into shared solutions: discuss challenges, propose ideas and draft bills together.";
+const SITE_NAME = "Time to unite Earth";
+const DEFAULT_DESCRIPTION = "Turn real-world problems into shared solutions: discuss challenges, propose ideas and write drafts together.";
 const MAX_DESCRIPTION = 200;
 const HOME_CHALLENGES = 20;
 const LIST_CHALLENGES = 50;
@@ -63,7 +63,7 @@ async function resolveChallengePage(url: URL, page: PageInfo): Promise<void> {
   const isDraft = url.searchParams.get("section") === "draft";
   page.canonicalPath = challengePath(id, challenge.title);
   page.meta = {
-    title: `${isDraft ? "Draft bill: " : ""}${challenge.title} | ${SITE_NAME}`,
+    title: `${isDraft ? "Draft: " : ""}${challenge.title} | ${SITE_NAME}`,
     description: toPlainText(challenge.description, MAX_DESCRIPTION) || DEFAULT_DESCRIPTION,
     type: "article",
   };

@@ -331,7 +331,7 @@ export const challengeDrafts =  pgTable("challenge_drafts", {
   creatorIdx: index("draft_creator_idx").on(table.creatorId),
 }));
 
-// Support (1) / oppose (-1) votes on a challenge's draft bill, one per user
+// Support (1) / oppose (-1) votes on a challenge's draft, one per user
 export const challengeDraftVotes = pgTable("challenge_draft_votes", {
   draftId: integer("draft_id").notNull().references(() => challengeDrafts.id, { onDelete: "cascade" }),
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),

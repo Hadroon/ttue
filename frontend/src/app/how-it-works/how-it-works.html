@@ -49,7 +49,7 @@
       <h2 id="faq-title">{{ t('howItWorks.faqTitle') }}</h2>
       <div class="faq">
         @for (key of faqs; track key) {
-          <details>
+          <details [id]="'faq-' + key">
             <summary>{{ t('howItWorks.faq.' + key + '.q') }}<span aria-hidden="true">+</span></summary>
             <p class="muted">{{ t('howItWorks.faq.' + key + '.a') }}</p>
           </details>

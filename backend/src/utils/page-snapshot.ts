@@ -106,7 +106,7 @@ export function renderChallengeSnapshot(challenge: SnapshotChallenge, ideas: Sna
     location ? `<p style="${MUTED_STYLE}"${labelLang}>${escapeHtml(`Location: ${location}`)}</p>` : "",
     paragraphs(challenge.description, MAX_LONG_TEXT),
     ideaSections.length ? `<h2${labelLang}>Top ideas</h2>${ideaSections.join("")}` : "",
-    draftText ? `<h2${labelLang}>Draft bill</h2>${draftText}` : "",
+    draftText ? `<h2${labelLang}>Draft</h2>${draftText}` : "",
     "</article>",
     `<p>${link("/challenges", "Browse all challenges")}</p>`,
   ]);

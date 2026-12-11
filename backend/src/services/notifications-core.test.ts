@@ -155,7 +155,7 @@ describe("buildNotificationEmail", () => {
   test("wording follows the recipient's reason", () => {
     const resolved = context({ type: "proposal_resolved", accepted: false, proposerName: "Bob" });
     expect(buildNotificationEmail(resolved, { user: user(2), reason: "proposer" }, urls).subject)
-      .toBe(`Your change proposal on "Clean water" was rejected`);
+      .toBe(`Your change request on "Clean water" was rejected`);
     const comment = context({ type: "comment", target: "idea", isReply: false, commentId: 1, ideaId: 5, ideaTitle: "Filters" });
     expect(buildNotificationEmail(comment, { user: user(2), reason: "idea_author" }, urls).text).toContain("because you posted this idea");
     expect(buildNotificationEmail(comment, { user: user(3), reason: "follower" }, urls).text).toContain("because you follow this challenge");
@@ -171,16 +171,16 @@ describe("buildNotificationEmail", () => {
 
     const accepted = context({ type: "proposal_resolved", accepted: true, proposerName: "Bob" });
     expect(buildNotificationEmail(accepted, { user: hungarian, reason: "follower" }, urls).text)
-      .toContain("Ada elfogadta Bob módosítását a törvénytervezetben itt: „Clean water”. A szöveg most így kezdődik:");
+      .toContain("Ada elfogadta Bob módosítási kérelmét a tervezetben itt: „Clean water”. A szöveg most így kezdődik:");
 
     const german = buildNotificationEmail(accepted, { user: user(4, { displayName: "Jonas", language: "de" }), reason: "follower" }, urls);
-    expect(german.subject).toBe("Der Gesetzentwurf zu „Clean water“ wurde aktualisiert");
+    expect(german.subject).toBe("Der Entwurf zu „Clean water“ wurde aktualisiert");
     expect(german.text).toStartWith("Hallo Jonas,\n\n");
     expect(german.text).toContain("Du bekommst diese E-Mail, weil du dieser Herausforderung folgst.");
 
     for (const language of [null, "xx"]) {
       const email = buildNotificationEmail(accepted, { user: user(3, { language }), reason: "follower" }, urls);
-      expect(email.subject).toBe(`The draft bill for "Clean water" was updated`);
+      expect(email.subject).toBe(`The draft for "Clean water" was updated`);
     }
   });
 

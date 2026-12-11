@@ -41,7 +41,8 @@
     "supportUs": "Sostienici",
     "terms": "Termini",
     "privacy": "Privacy",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "about": "Chi siamo"
   },
   "cookieBanner": {
     "label": "Consenso ai cookie",
@@ -296,7 +297,8 @@
     "other2Link": "Partecipa a una sfida",
     "other2Text": "con idee, voti e commenti",
     "other3Link": "Inviaci un feedback",
-    "other3Text": "su cosa migliorare"
+    "other3Text": "su cosa migliorare",
+    "earmarked": "Questa donazione sostiene la piattaforma stessa. Per finanziare un'azione legale o un compito specifico, usa la sezione «Azioni» di quella sfida; quei fondi sono destinati a quello scopo."
   },
   "howItWorks": {
     "titleBefore": "Dalla sfida all'azione collettiva,",
@@ -305,7 +307,7 @@
     "joinChallenges": "Partecipa alle sfide",
     "tryDemo": "Prova la demo",
     "ctaTitle": "Vuoi passare dall'idea all'impatto?",
-    "ctaText": "Partecipa a una sfida, porta dei fatti, scrivi una proposta e raccogli un sostegno ponderato.",
+    "ctaText": "Partecipa a una sfida, porta dei fatti, aiuta a scrivere una bozza e raccogli un sostegno ponderato.",
     "addChallenge": "Aggiungi una sfida",
     "steps": {
       "challenge": {
@@ -318,7 +320,7 @@
       },
       "draft": {
         "title": "Scrivete insieme",
-        "text": "Le idee migliori confluiscono in una bozza comune. Le modifiche vengono proposte, confrontate parola per parola, poi accettate o respinte. Ogni revisione viene conservata."
+        "text": "Le idee migliori confluiscono in una bozza comune. Chiunque può inviare una richiesta di modifica; viene confrontata parola per parola, poi accettata o respinta. Ogni revisione viene conservata."
       },
       "support": {
         "title": "Sostieni la bozza",
@@ -356,7 +358,7 @@
       },
       "experts": {
         "q": "Gli esperti rivedono le bozze?",
-        "a": "Non ancora. È prevista una revisione da parte di esperti. Fino ad allora, le bozze prendono forma da idee, modifiche proposte e voti della comunità."
+        "a": "Non ancora. È prevista una revisione da parte di esperti. Fino ad allora, le bozze prendono forma da idee, richieste di modifica e voti della comunità."
       }
     }
   },
@@ -377,7 +379,7 @@
       },
       "draft": {
         "title": "Scrivete insieme",
-        "hint": "Esamina una modifica proposta come confronto, poi uniscila o respingila."
+        "hint": "Esamina una richiesta di modifica come confronto, poi uniscila o respingila."
       },
       "support": {
         "title": "Sostieni la bozza",
@@ -452,12 +454,12 @@
     "letCommunityVote": "Fai votare la comunità",
     "voteTip": "Suggerimento: clicca di nuovo su ▲ per ritirare il voto.",
     "draftLabel": "Bozza · revisione {{ revision }}",
-    "proposalBy": "Proposta di @maya",
+    "proposalBy": "Richiesta di modifica di @maya",
     "proposalCites": "cita uno studio del 2024 sul bacino idrografico",
     "acceptMerge": "Accetta e unisci",
     "reject": "Respingi",
     "merged": "Unita. Ogni revisione viene conservata, così chiunque può verificare come si è evoluto il testo.",
-    "rejected": "Respinta. La proposta resta agli atti; chiunque può proporre una modifica migliore.",
+    "rejected": "Respinta. La richiesta di modifica resta agli atti; chiunque può inviarne una migliore.",
     "undo": "Annulla",
     "tallyLabel": "Favorevoli contro contrari",
     "supportCount": "a favore",
@@ -491,8 +493,8 @@
       "upvoted": "Voto a «{{ title }}» → +1 rep. a @{{ author }}",
       "upvoteRemoved": "Voto ritirato da «{{ title }}» → −1 rep. a @{{ author }}",
       "communityVoted": "La comunità ha votato: +{{ boost }} a ciascuna delle altre idee, la reputazione va a chi le ha proposte",
-      "merged": "Proposta di @maya unita: è stata salvata una nuova revisione della bozza",
-      "rejected": "Proposta di @maya respinta: la bozza resta com'era",
+      "merged": "Richiesta di modifica di @maya unita: è stata salvata una nuova revisione della bozza",
+      "rejected": "Richiesta di modifica di @maya respinta: la bozza resta com'era",
       "voteWithdrawn": "Il tuo voto sulla bozza è stato ritirato",
       "youSupport": "Sostieni la bozza",
       "youOppose": "Voti contro la bozza",
@@ -554,8 +556,9 @@
     "pageSelect": "Scegli la pagina delle sfide",
     "noMatches": "Nessuna sfida corrisponde a questi filtri.",
     "clearFilters": "Cancella filtri",
-    "empty": "Nessuna sfida ancora. Crea la prima!",
-    "loadingText": "Caricamento delle sfide..."
+    "empty": "Ancora nessuna sfida. Parti da un problema che conosci bene; il modulo ti guida.",
+    "loadingText": "Caricamento delle sfide...",
+    "emptyCta": "Aggiungi una sfida"
   },
   "addChallenge": {
     "earth": "Terra",
@@ -612,7 +615,7 @@
     "nextTitle": "Cosa succede dopo",
     "next1": "La tua sfida viene pubblicata ed è aperta alle idee della comunità.",
     "next2": "Chi partecipa aggiunge fatti, prove e bozze di soluzioni.",
-    "next3": "Le idee migliori vengono trasformate in una bozza tramite proposte di modifica e voti.",
+    "next3": "Le idee migliori vengono trasformate in una bozza tramite richieste di modifica e voti.",
     "signInRequired": "Accedi per creare una sfida...",
     "topicHint": "Aiuta a sfogliare e filtrare le sfide."
   },
@@ -808,7 +811,8 @@
     "displayName": "Nome visualizzato",
     "bio": "Bio",
     "emailMe": "Inviami email su risposte e sfide che seguo",
-    "save": "Salva il profilo"
+    "save": "Salva il profilo",
+    "howReputationWorks": "Come funziona la reputazione"
   },
   "workbench": {
     "loadChallengeFailed": "Impossibile caricare la sfida",
@@ -818,8 +822,8 @@
     "createDraftFailed": "Impossibile creare la bozza",
     "loadIdeasFailed": "Impossibile caricare le idee",
     "loadLinksFailed": "Impossibile caricare i link",
-    "acceptFailed": "Impossibile accettare la proposta",
-    "rejectFailed": "Impossibile respingere la proposta",
+    "acceptFailed": "Impossibile accettare la richiesta di modifica",
+    "rejectFailed": "Impossibile respingere la richiesta di modifica",
     "voteFailed": "Impossibile salvare il tuo voto.",
     "structuralChanges": "Bozza inviata con modifiche strutturali.",
     "followAriaOne": "Segui questa sfida ({{ count }} follower)",
@@ -830,12 +834,12 @@
     "showChallenges": "Mostra le sfide: {{ label }}",
     "inPageNav": "Navigazione nella pagina",
     "draftBill": "Bozza",
-    "pendingOne": "{{ count }} proposta in attesa",
-    "pendingOther": "{{ count }} proposte in attesa",
+    "pendingOne": "{{ count }} richiesta di modifica in attesa",
+    "pendingOther": "{{ count }} richieste di modifica in attesa",
     "links": "Link",
     "actions": "Azioni",
     "loadingChallenge": "Caricamento della sfida...",
-    "emptyTitle": "Scrivi proposte articolate con precisione.",
+    "emptyTitle": "Scrivi bozze articolate con precisione.",
     "emptyText": "Usa il laboratorio per costruire bozze ricche di prove e confrontare le revisioni prima che arrivino alla comunità.",
     "editorPanel": "Pannello dell'editor",
     "draftWorkspace": "Spazio di lavoro della bozza",
@@ -855,7 +859,7 @@
     "articleEditor": "Editor della bozza",
     "editorPlaceholder": "Inizia a scrivere la bozza...",
     "articlePreview": "Anteprima della bozza",
-    "submitProposal": "Invia come proposta",
+    "submitProposal": "Invia come richiesta di modifica",
     "saveChanges": "Salva le modifiche",
     "revert": "Torna all'istantanea",
     "resetTemplate": "Ripristina il modello",
@@ -863,18 +867,18 @@
     "diffPanel": "Pannello del confronto",
     "liveDiff": "Confronto in tempo reale",
     "liveDiffText": "Controlla in cosa la bozza si discosta dall'ultima istantanea salvata.",
-    "proposalBy": "Proposta di {{ name }}",
+    "proposalBy": "Richiesta di modifica di {{ name }}",
     "backToDiff": "Torna al confronto",
     "additions": "Aggiunte",
     "removals": "Rimozioni",
     "unchanged": "Invariato",
     "diffWords": "+{{ added }} / -{{ removed }} parole",
-    "editProposalAria": "Modifica la proposta prima di accettarla",
-    "noProposalDiff": "Nessuna differenza tra la proposta e la bozza attuale.",
+    "editProposalAria": "Modifica la richiesta prima di accettarla",
+    "noProposalDiff": "Nessuna differenza tra la richiesta di modifica e la bozza attuale.",
     "previewDiff": "Anteprima del confronto",
     "editBeforeAccept": "Modifica prima di accettare",
     "noDiff": "Nessuna differenza rilevata. Modifica la bozza per vedere i cambiamenti.",
-    "proposals": "Proposte",
+    "proposals": "Richieste di modifica",
     "status": {
       "pending": "in attesa",
       "accepted": "accettata",
@@ -1356,5 +1360,34 @@
     "SCRIBE": "Scriba",
     "TRIBUNE": "Tribuno",
     "ARCHON": "Arconte"
+  },
+  "about": {
+    "titleBefore": "Costruire la soluzione insieme,",
+    "titleHighlight": "alla luce del sole.",
+    "lead": "Crediamo che chi vive un problema debba poter dare forma alla soluzione, apertamente e insieme a tutti gli altri. Questa pagina spiega chi gestisce la piattaforma, come si finanzia e a che punto è.",
+    "whatTitle": "Cos'è",
+    "whatText": "Una piattaforma civica open source dove chiunque può indicare un problema, raccogliere idee, scrivere una bozza comune e decidere come agire: azione legale, pressione economica, azione diretta, lavoro politico, campagne di informazione o proteste.",
+    "whoTitle": "Chi la gestisce",
+    "whoText": "La piattaforma è gestita da Wnagru Ltd., società registrata a Budapest, in Ungheria. La moderazione quotidiana è affidata agli amministratori della piattaforma. Il codice è open source, quindi chiunque può verificare come funziona.",
+    "fundingTitle": "Come si finanzia",
+    "fundingText": "Con donazioni una tantum della comunità, gestite da Stripe. Nessuno sponsor detta l'agenda. Il denaro per un'azione legale o un compito specifico è tenuto separato e destinato a quello scopo.",
+    "valuesTitle": "In cosa crediamo",
+    "valuesText": "Uguaglianza, crescita personale e cura del pianeta. Ogni account ha un voto, i contributi contano per qualità e non per quantità, e regole e registri sono leggibili da tutti.",
+    "statusTitle": "A che punto siamo",
+    "statusText": "Time to unite Earth è in una fase iniziale. Diciamo apertamente cosa funziona e cosa non ancora.",
+    "worksTitle": "Funziona già",
+    "works1": "Sfide, proposte, idee, commenti e voti",
+    "works2": "Bozze comuni con richieste di modifica e cronologia completa delle revisioni",
+    "works3": "Reputazione per ambito civico, con registro pubblico",
+    "works4": "Seguire persone e sfide, con aggiornamenti via email",
+    "works5": "Prime versioni dei sei strumenti d'azione e donazioni tramite Stripe",
+    "plannedTitle": "Non ancora attivo",
+    "planned1": "Revisione delle bozze da parte di esperti",
+    "planned2": "Deposito a garanzia e pagamenti automatici per compiti e azioni legali finanziati",
+    "planned3": "Verifica tra pari dei collegamenti tra aziende e marchi",
+    "planned4": "Un canale sicuro per chi segnala illeciti",
+    "contactTitle": "Contatti",
+    "contactText": "Domande, idee o dubbi? Scrivici a",
+    "questionsBefore": "Molte domande comuni trovano risposta nelle"
   }
 }
