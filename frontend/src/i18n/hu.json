@@ -1416,6 +1416,8 @@
       "tags": "Címkék",
       "votes": "{{ count }} szavazat",
       "source": "Forrás"
-    }
+    },
+    "pasteNote": "A Gemini linkből nem tud promptot fogadni, ezért kimásoljuk neked. Utána illeszd be a Geminibe.",
+    "pasteDone": "Prompt kimásolva. Illeszd be a Geminibe."
   }
 }

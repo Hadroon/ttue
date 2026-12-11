@@ -9,15 +9,26 @@
   @if (isOpen()) {
     <div class="ai-dropdown" role="menu" [attr.aria-label]="t('ai.button')">
       <div class="ai-provider" role="group" [attr.aria-label]="t('ai.providerLabel')">
-        <button type="button" [class.active]="provider() === 'claude'" [attr.aria-pressed]="provider() === 'claude'"
-          (click)="chooseProvider('claude', $event)">Claude</button>
-        <button type="button" [class.active]="provider() === 'chatgpt'" [attr.aria-pressed]="provider() === 'chatgpt'"
-          (click)="chooseProvider('chatgpt', $event)">ChatGPT</button>
+        @for (p of providers; track p.id) {
+          <button type="button" [class.active]="provider() === p.id" [attr.aria-pressed]="provider() === p.id"
+            (click)="chooseProvider(p.id, $event)">{{ p.name }}</button>
+        }
       </div>
+      @if (!takesPromptInUrl(provider())) {
+        <p class="ai-paste-note" [class.done]="pasteHint()" role="status">
+          {{ pasteHint() ? '✓ ' + t('ai.pasteDone') : t('ai.pasteNote') }}
+        </p>
+      }
       @for (task of tasks(); track task.key) {
-        <a class="ai-item" role="menuitem" [href]="task.href" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">
-          {{ t('ai.tasks.' + task.key) }}
-        </a>
+        @if (takesPromptInUrl(provider())) {
+          <a class="ai-item" role="menuitem" [href]="task.href" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">
+            {{ t('ai.tasks.' + task.key) }}
+          </a>
+        } @else {
+          <button type="button" class="ai-item" role="menuitem" (click)="copyAndOpen(task, $event)">
+            {{ t('ai.tasks.' + task.key) }}
+          </button>
+        }
       }
       <div class="ai-divider" role="separator"></div>
       <button type="button" class="ai-item" role="menuitem" (click)="copyForAi($event)">

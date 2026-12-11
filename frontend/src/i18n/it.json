@@ -1416,6 +1416,8 @@
       "tags": "Tag",
       "votes": "{{ count }} voti",
       "source": "Fonte"
-    }
+    },
+    "pasteNote": "Gemini non può ricevere un prompt da un link, quindi lo copiamo per te. Poi incollalo in Gemini.",
+    "pasteDone": "Prompt copiato. Incollalo in Gemini."
   }
 }

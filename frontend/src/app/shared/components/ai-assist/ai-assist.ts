@@ -2,11 +2,13 @@ import { Component, ElementRef, HostListener, PLATFORM_ID, inject, input, signal
 import { isPlatformBrowser } from '@angular/common';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import {
-  AiContextInput, AiContextLabels, AiProvider, CLIPBOARD_LIMITS, LINK_LIMITS,
-  aiChatUrl, buildAiContext, buildAiPrompt
+  AI_PROVIDERS, AiContextInput, AiContextLabels, AiProvider, CLIPBOARD_LIMITS, LINK_LIMITS,
+  aiChatUrl, buildAiContext, buildAiPrompt, providerTakesPromptInUrl
 } from '../../utils/ai-context';
 
 interface AiTask { key: string; href: string; }
+
+const PROVIDER_NAMES: Record<AiProvider, string> = { claude: 'Claude', chatgpt: 'ChatGPT', gemini: 'Gemini' };
 
 const PROVIDER_STORAGE_KEY = 'ttue.aiProvider';
 
@@ -29,6 +31,10 @@ export class AiAssist {
   readonly copied = signal(false);
   readonly provider = signal<AiProvider>('claude');
   readonly tasks = signal<AiTask[]>([]);
+  /** Set after a prompt was copied for a provider that cannot take it from a link */
+  readonly pasteHint = signal(false);
+  readonly providers = AI_PROVIDERS.map(id => ({ id, name: PROVIDER_NAMES[id] }));
+  readonly takesPromptInUrl = providerTakesPromptInUrl;
 
   private context: AiContextInput | null = null;
   private readonly transloco = inject(TranslocoService);
@@ -39,7 +45,7 @@ export class AiAssist {
   constructor() {
     if (this.isBrowser) {
       const saved = localStorage.getItem(PROVIDER_STORAGE_KEY);
-      if (saved === 'claude' || saved === 'chatgpt') this.provider.set(saved);
+      if (AI_PROVIDERS.includes(saved as AiProvider)) this.provider.set(saved as AiProvider);
     }
   }
 
@@ -51,6 +57,7 @@ export class AiAssist {
     }
     this.context = this.resolveContext()();
     this.copied.set(false);
+    this.pasteHint.set(false);
     this.rebuildTasks();
     this.isOpen.set(true);
   }
@@ -58,22 +65,29 @@ export class AiAssist {
   chooseProvider(provider: AiProvider, event: MouseEvent): void {
     event.stopPropagation();
     this.provider.set(provider);
+    this.pasteHint.set(false);
     if (this.isBrowser) localStorage.setItem(PROVIDER_STORAGE_KEY, provider);
     this.rebuildTasks();
+  }
+
+  /** For providers that cannot take a prompt from a link: copy the full prompt, then open the provider. */
+  async copyAndOpen(task: AiTask, event: MouseEvent): Promise<void> {
+    event.stopPropagation();
+    if (!this.context) return;
+    const prompt = buildAiPrompt(
+      this.transloco.translate(`ai.prompts.${task.key}`),
+      buildAiContext(this.context, this.labels(), CLIPBOARD_LIMITS)
+    );
+    // Copy before opening the tab: the clipboard needs this page to have focus
+    if (await this.writeClipboard(prompt)) this.pasteHint.set(true);
+    window.open(task.href, '_blank', 'noopener,noreferrer');
   }
 
   async copyForAi(event: MouseEvent): Promise<void> {
     event.stopPropagation();
     if (!this.context) return;
     const text = buildAiContext(this.context, this.labels(), CLIPBOARD_LIMITS);
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch {
-      ok = this.legacyCopy(text);
-    }
-    if (ok) {
+    if (await this.writeClipboard(text)) {
       this.copied.set(true);
       clearTimeout(this.copiedTimer);
       this.copiedTimer = setTimeout(() => this.copied.set(false), 2000);
@@ -114,6 +128,15 @@ export class AiAssist {
       description: t('description'), ideas: t('ideas'), draft: t('draft'), tags: t('tags'), source: t('source'),
       votes: (count: number) => this.transloco.translate('ai.context.votes', { count })
     };
+  }
+
+  private async writeClipboard(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return this.legacyCopy(text);
+    }
   }
 
   private legacyCopy(text: string): boolean {

@@ -1,4 +1,4 @@
-import { aiChatUrl, buildAiContext, buildAiPrompt, htmlToText, LINK_LIMITS, CLIPBOARD_LIMITS, truncate } from './ai-context';
+import { aiChatUrl, providerTakesPromptInUrl, buildAiContext, buildAiPrompt, htmlToText, LINK_LIMITS, CLIPBOARD_LIMITS, truncate } from './ai-context';
 
 const labels = { description: 'Problem', ideas: 'Top ideas', draft: 'Current draft', tags: 'Tags', votes: (n: number) => `${n} votes`, source: 'Source' };
 
@@ -46,6 +46,9 @@ describe('ai-context', () => {
   it('builds provider links with the prompt encoded', () => {
     expect(aiChatUrl('claude', 'a b&c')).toBe('https://claude.ai/new?q=a%20b%26c');
     expect(aiChatUrl('chatgpt', 'a b')).toBe('https://chatgpt.com/?q=a%20b');
+    expect(aiChatUrl('gemini', 'a b')).toBe('https://gemini.google.com/app');
+    expect(providerTakesPromptInUrl('gemini')).toBeFalse();
+    expect(providerTakesPromptInUrl('claude')).toBeTrue();
     expect(buildAiPrompt(' Do it. ', 'CTX')).toBe('Do it.\n\n---\n\nCTX');
   });
 });

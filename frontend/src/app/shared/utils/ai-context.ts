@@ -1,7 +1,8 @@
 // Builds the text a user hands to their own AI assistant (Claude, ChatGPT) about a challenge.
 // Nothing is sent from this site: the text goes to the clipboard or into a link the user opens.
 
-export type AiProvider = 'claude' | 'chatgpt';
+export type AiProvider = 'claude' | 'chatgpt' | 'gemini';
+export const AI_PROVIDERS: AiProvider[] = ['claude', 'chatgpt', 'gemini'];
 
 export interface AiContextLabels {
   description: string;
@@ -86,7 +87,16 @@ export function buildAiPrompt(instruction: string, context: string): string {
   return `${instruction.trim()}\n\n---\n\n${context}`;
 }
 
+/** Gemini has no documented way to receive a prompt from a link, so its prompt goes via the clipboard. */
+export function providerTakesPromptInUrl(provider: AiProvider): boolean {
+  return provider !== 'gemini';
+}
+
 export function aiChatUrl(provider: AiProvider, prompt: string): string {
   const q = encodeURIComponent(prompt);
-  return provider === 'claude' ? `https://claude.ai/new?q=${q}` : `https://chatgpt.com/?q=${q}`;
+  switch (provider) {
+    case 'claude': return `https://claude.ai/new?q=${q}`;
+    case 'chatgpt': return `https://chatgpt.com/?q=${q}`;
+    case 'gemini': return 'https://gemini.google.com/app';
+  }
 }
