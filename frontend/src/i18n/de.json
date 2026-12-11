@@ -79,7 +79,8 @@
     "termsAfter": " zu.",
     "signInFailed": "Anmeldung fehlgeschlagen",
     "confirmationEmailFailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden",
-    "resetEmailFailed": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden"
+    "resetEmailFailed": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden",
+    "benefit": "Kostenlos und schnell. Mit einem Konto kannst du Herausforderungen und Ideen posten, abstimmen, kommentieren und verfolgen, was dir wichtig ist."
   },
   "feedback": {
     "title": "Hilf uns, Time to unite Earth zu verbessern",
@@ -300,12 +301,64 @@
   "howItWorks": {
     "titleBefore": "Von der Herausforderung zum gemeinsamen Handeln,",
     "titleHighlight": "in fünf Schritten",
-    "lead": "Beginne mit einem echten Problem. Geh über Ideen, gemeinsames Entwerfen und Abstimmungen der Gemeinschaft – bis ein Bauplan bereit ist, den die Welt übernehmen kann. Eine Prüfung durch Fachleute ist geplant.",
+    "lead": "Beginne mit einem echten Problem. Geh über Ideen, gemeinsames Entwerfen und Abstimmungen der Gemeinschaft – bis ein Bauplan bereit ist, den die Welt übernehmen kann.",
     "joinChallenges": "Bei Herausforderungen mitmachen",
     "tryDemo": "Demo ausprobieren",
     "ctaTitle": "Bereit, von der Idee zur Wirkung zu kommen?",
     "ctaText": "Mach bei einer Herausforderung mit, trage Fakten bei, entwirf einen Vorschlag und gewinne durchdachte Unterstützung.",
-    "addChallenge": "Herausforderung hinzufügen"
+    "addChallenge": "Herausforderung hinzufügen",
+    "steps": {
+      "challenge": {
+        "title": "Herausforderung stellen",
+        "text": "Beschreibe ein echtes Problem oder mach einen konkreten Vorschlag. Gib Thema, Ort, Sprache und Tags an, damit die richtigen Leute es finden."
+      },
+      "ideas": {
+        "title": "Über Ideen abstimmen",
+        "text": "Alle Angemeldeten können Ideen beitragen und darüber abstimmen. Die Stimmen bestimmen die Reihenfolge und bringen den Urheber:innen Reputation."
+      },
+      "draft": {
+        "title": "Gemeinsam entwerfen",
+        "text": "Die stärksten Ideen fließen in einen gemeinsamen Entwurf. Änderungen werden vorgeschlagen, Wort für Wort verglichen und dann übernommen oder abgelehnt. Jede Version bleibt erhalten."
+      },
+      "support": {
+        "title": "Den Entwurf unterstützen",
+        "text": "Die Gemeinschaft zeigt, ob sie den Entwurf unterstützt oder ablehnt, sodass alle sehen, wie viel Rückhalt er hat."
+      },
+      "action": {
+        "title": "Aktiv werden",
+        "text": "Mitglieder empfehlen, wie die Änderung in die Welt kommt. Sobald ein Admin eine Aktion freigibt, werden ihre Werkzeuge in der Herausforderung aktiv."
+      }
+    },
+    "jumpTo": "Zu einem Schritt springen",
+    "stepsTitle": "Die fünf Schritte",
+    "stepLabel": "Schritt {{ step }}",
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "who": {
+        "q": "Wer kann mitmachen?",
+        "a": "Lesen kann jede:r. Zum Posten, Kommentieren, Abstimmen und Folgen brauchst du ein kostenloses Konto und musst mindestens 16 Jahre alt sein. Jede Person darf ein Konto haben."
+      },
+      "fair": {
+        "q": "Wie bleibt die Abstimmung fair?",
+        "a": "Jedes Konto hat eine Stimme pro Beitrag, und über eigene Inhalte kannst du nicht abstimmen. Stimmen mit weiteren Konten zu manipulieren verstößt gegen die Nutzungsbedingungen. Wir bestätigen E-Mail-Adressen, prüfen aber keine Identität."
+      },
+      "reputation": {
+        "q": "Was ist Reputation, und was bedeuten die Ränge?",
+        "a": "Reputation erhältst du, wenn andere deine Herausforderungen, Ideen und Kommentare positiv bewerten. Sie wird pro Bürgerbereich erfasst und zeigt so, wo du dich einbringst. Deine Gesamtpunktzahl bestimmt deinen Rang: Bürger ab 0 Punkten, Schreiber ab 100, Tribun ab 500 und Archon ab 2.000. Ränge geben keine zusätzlichen Rechte. Jede Änderung steht in deinem öffentlichen Reputationsprotokoll; wer abgestimmt hat, bleibt privat."
+      },
+      "moderation": {
+        "q": "Wer moderiert, und was geben Admins frei?",
+        "a": "Administrator:innen der Plattform prüfen gemeldete Inhalte; diese bleiben bis zur Prüfung sichtbar. Admins geben auch frei, welche Aktion eine Herausforderung nutzt, und prüfen neue Rechtsfälle und Aufgaben der Bürger-Aufgabenbörse, bevor sie Spenden erhalten können. Eine Freigabe ist eine betriebliche Prüfung, keine Empfehlung."
+      },
+      "money": {
+        "q": "Wohin gehen Spenden?",
+        "a": "Spenden über die Seite „Unterstütze uns“ finanzieren den Betrieb der Plattform: Server, Entwicklung und Unabhängigkeit. Die Finanzierung eines Rechtsfalls oder einer Aufgabe ist davon getrennt und für genau diesen Fall oder diese Aufgabe zweckgebunden. Alle Zahlungen laufen über Stripe. Die Auszahlung an Anwält:innen oder an die Menschen, die die Arbeit erledigen, ist noch nicht automatisiert."
+      },
+      "experts": {
+        "q": "Prüfen Fachleute die Entwürfe?",
+        "a": "Noch nicht. Eine Prüfung durch Fachleute ist geplant. Bis dahin prägen die Ideen, Änderungsvorschläge und Stimmen der Gemeinschaft die Entwürfe."
+      }
+    }
   },
   "demo": {
     "kicker": "Interaktive Demo",
@@ -560,7 +613,8 @@
     "next1": "Deine Herausforderung wird veröffentlicht und ist offen für Ideen der Gemeinschaft.",
     "next2": "Mitwirkende ergänzen Fakten, Belege und Lösungsentwürfe.",
     "next3": "Die stärksten Ideen werden über Änderungsvorschläge und Abstimmungen zu einem Entwurf ausgearbeitet.",
-    "signInRequired": "Bitte melde dich an, um eine Herausforderung zu erstellen..."
+    "signInRequired": "Bitte melde dich an, um eine Herausforderung zu erstellen...",
+    "topicHint": "Hilft beim Durchsuchen und Filtern von Herausforderungen."
   },
   "addIdea": {
     "submitFailed": "Die Idee konnte nicht eingereicht werden",
@@ -694,7 +748,7 @@
     "moreReputationFailed": "Weiterer Reputationsverlauf konnte nicht geladen werden.",
     "saveFailed": "Die Profiländerungen konnten nicht gespeichert werden.",
     "notificationSaveFailed": "Deine E-Mail-Benachrichtigungseinstellung konnte nicht gespeichert werden.",
-    "loading": "Bürgerausweis wird geladen",
+    "loading": "Profil wird geladen",
     "notFound": "Profil nicht gefunden",
     "connectionError": "Verbindungsfehler",
     "tryAgain": "Erneut versuchen",
@@ -750,7 +804,7 @@
     "loadingUpdates": "Neuigkeiten werden geladen...",
     "privateDetail": "Private Kontoangabe",
     "onlyYou": "Nur du kannst diese E-Mail-Adresse sehen.",
-    "civicIdentity": "Bürgeridentität",
+    "civicIdentity": "Öffentliches Profil",
     "displayName": "Anzeigename",
     "bio": "Über mich",
     "emailMe": "Schick mir E-Mails zu Antworten und zu Herausforderungen, denen ich folge",
@@ -1298,9 +1352,9 @@
     "donationCheckFailed": "Wir konnten deine Zahlung noch nicht prüfen. Sie wird erfasst, sobald Stripe sie bestätigt."
   },
   "ranks": {
-    "CITIZEN": "BÜRGER",
-    "SCRIBE": "SCHREIBER",
-    "TRIBUNE": "TRIBUN",
-    "ARCHON": "ARCHON"
+    "CITIZEN": "Bürger",
+    "SCRIBE": "Schreiber",
+    "TRIBUNE": "Tribun",
+    "ARCHON": "Archon"
   }
 }

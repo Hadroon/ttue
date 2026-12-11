@@ -79,7 +79,8 @@
     "termsAfter": ".",
     "signInFailed": "Échec de la connexion",
     "confirmationEmailFailed": "Impossible d'envoyer l'e-mail de confirmation",
-    "resetEmailFailed": "Impossible d'envoyer l'e-mail de réinitialisation"
+    "resetEmailFailed": "Impossible d'envoyer l'e-mail de réinitialisation",
+    "benefit": "Gratuit et rapide. Avec un compte, tu peux publier des défis et des idées, voter, commenter et suivre ce qui compte pour toi."
   },
   "feedback": {
     "title": "Aide-nous à améliorer Time to unite Earth",
@@ -300,12 +301,64 @@
   "howItWorks": {
     "titleBefore": "Du défi à l'action collective,",
     "titleHighlight": "en cinq étapes",
-    "lead": "Pars d'un problème concret. Passe par les idées, la rédaction collaborative et les votes de la communauté, jusqu'à ce qu'un plan soit prêt à être adopté par le monde. Une relecture par des experts est prévue.",
+    "lead": "Pars d'un problème concret. Passe par les idées, la rédaction collaborative et les votes de la communauté, jusqu'à ce qu'un plan soit prêt à être adopté par le monde.",
     "joinChallenges": "Participer aux défis",
     "tryDemo": "Essayer la démo",
     "ctaTitle": "Envie de passer de l'idée à l'impact ?",
     "ctaText": "Participe à un défi, apporte des faits, rédige une proposition et rassemble un soutien réfléchi.",
-    "addChallenge": "Ajouter un défi"
+    "addChallenge": "Ajouter un défi",
+    "steps": {
+      "challenge": {
+        "title": "Lancer un défi",
+        "text": "Décris un problème réel ou avance une proposition concrète. Ajoute un thème, un lieu, une langue et des tags pour que les bonnes personnes le trouvent."
+      },
+      "ideas": {
+        "title": "Voter sur les idées",
+        "text": "Toute personne connectée peut ajouter des idées et voter. Les votes classent les idées et apportent de la réputation à leurs auteurs."
+      },
+      "draft": {
+        "title": "Rédiger ensemble",
+        "text": "Les meilleures idées sont intégrées dans un brouillon commun. Les modifications sont proposées, comparées mot à mot, puis fusionnées ou rejetées. Chaque révision est conservée."
+      },
+      "support": {
+        "title": "Soutenir le brouillon",
+        "text": "La communauté indique si elle soutient ou rejette le brouillon, pour que chacun voie le soutien qu'il recueille."
+      },
+      "action": {
+        "title": "Passer à l'action",
+        "text": "Les membres recommandent comment faire passer le changement dans le monde réel. Dès qu'un admin approuve une action, ses outils s'activent sur le défi."
+      }
+    },
+    "jumpTo": "Aller à une étape",
+    "stepsTitle": "Les cinq étapes",
+    "stepLabel": "Étape {{ step }}",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "who": {
+        "q": "Qui peut participer ?",
+        "a": "Tout le monde peut lire la plateforme. Pour publier, commenter, voter ou suivre, il faut un compte gratuit et avoir au moins 16 ans. Chaque personne peut avoir un seul compte."
+      },
+      "fair": {
+        "q": "Comment le vote reste-t-il équitable ?",
+        "a": "Chaque compte dispose d'une voix par élément, et tu ne peux pas voter pour ton propre contenu. Utiliser d'autres comptes pour manipuler les votes enfreint les Conditions. Nous confirmons les adresses e-mail, mais nous ne vérifions pas l'identité."
+      },
+      "reputation": {
+        "q": "Qu’est-ce que la réputation, et que signifient les rangs ?",
+        "a": "Tu gagnes de la réputation quand d'autres votent pour tes défis, idées et commentaires. Elle est suivie par domaine civique et montre où tu contribues. Ton total fixe ton rang : Citoyen dès 0 point, Scribe dès 100, Tribun dès 500 et Archonte dès 2 000. Les rangs ne donnent aucun pouvoir supplémentaire. Chaque changement figure dans ton registre public de réputation ; l'identité des votants reste privée."
+      },
+      "moderation": {
+        "q": "Qui modère, et que valident les admins ?",
+        "a": "Les administrateurs de la plateforme examinent les contenus signalés, qui restent visibles jusqu'à l'examen. Les admins valident aussi l'action utilisée par un défi, et vérifient les nouvelles actions en justice et les missions du tableau des missions citoyennes avant qu'elles puissent recevoir des dons. Cette validation est un contrôle opérationnel, pas une approbation."
+      },
+      "money": {
+        "q": "Où vont les dons ?",
+        "a": "Les dons faits sur la page « Nous soutenir » financent le fonctionnement de la plateforme : serveurs, développement et indépendance. Financer une action en justice ou une mission est distinct et réservé à cette action ou mission. Tous les paiements passent par Stripe. Le versement des fonds aux avocats ou aux personnes qui font le travail n'est pas encore automatisé."
+      },
+      "experts": {
+        "q": "Des experts relisent-ils les brouillons ?",
+        "a": "Pas encore. Une relecture par des experts est prévue. D'ici là, les brouillons sont façonnés par les idées, les modifications proposées et les votes de la communauté."
+      }
+    }
   },
   "demo": {
     "kicker": "Démo interactive",
@@ -560,7 +613,8 @@
     "next1": "Ton défi est publié et ouvert aux idées de la communauté.",
     "next2": "Les contributeurs et contributrices ajoutent des faits, des preuves et des ébauches de solutions.",
     "next3": "Les meilleures idées sont affinées en un brouillon grâce aux propositions de modification et aux votes.",
-    "signInRequired": "Connecte-toi pour créer un défi..."
+    "signInRequired": "Connecte-toi pour créer un défi...",
+    "topicHint": "Aide à parcourir et filtrer les défis."
   },
   "addIdea": {
     "submitFailed": "Impossible d'envoyer l'idée",
@@ -694,7 +748,7 @@
     "moreReputationFailed": "Impossible de charger plus d'historique de réputation.",
     "saveFailed": "Impossible d'enregistrer les modifications du profil.",
     "notificationSaveFailed": "Impossible d'enregistrer ton réglage de notifications par e-mail.",
-    "loading": "Chargement du passeport civique",
+    "loading": "Chargement du profil",
     "notFound": "Profil introuvable",
     "connectionError": "Erreur de connexion",
     "tryAgain": "Réessayer",
@@ -750,7 +804,7 @@
     "loadingUpdates": "Chargement des nouveautés...",
     "privateDetail": "Information privée du compte",
     "onlyYou": "Toi seul·e peux voir cette adresse e-mail.",
-    "civicIdentity": "Identité civique",
+    "civicIdentity": "Profil public",
     "displayName": "Nom affiché",
     "bio": "Bio",
     "emailMe": "M'envoyer un e-mail pour les réponses et les défis que je suis",
@@ -1298,9 +1352,9 @@
     "donationCheckFailed": "Nous n'avons pas encore pu vérifier ton paiement. Il sera enregistré dès que Stripe l'aura confirmé."
   },
   "ranks": {
-    "CITIZEN": "CITOYEN",
-    "SCRIBE": "SCRIBE",
-    "TRIBUNE": "TRIBUN",
-    "ARCHON": "ARCHONTE"
+    "CITIZEN": "Citoyen",
+    "SCRIBE": "Scribe",
+    "TRIBUNE": "Tribun",
+    "ARCHON": "Archonte"
   }
 }

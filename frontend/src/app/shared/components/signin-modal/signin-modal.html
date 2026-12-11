@@ -5,6 +5,9 @@
   @if (mode() === 'signin' && data && data.message) {
     <p class="modal-message">{{ data.message }}</p>
   }
+  @if (mode() === 'signin') {
+    <p class="modal-benefit">{{ t('signin.benefit') }}</p>
+  }
 
   @if (mode() !== 'forgot') {
     <div class="app-google-signin-button-cont">

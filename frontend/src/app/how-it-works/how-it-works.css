@@ -21,6 +21,10 @@ h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
 .idx { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .steps-section { padding: 24px 0 72px; }
+.section-title { font-size: 28px; margin: 0 0 20px; letter-spacing: -.01em; }
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.steps-grid .step { padding: 24px 20px 20px; }
+.step h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
 .main-grid { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 32px; align-items: start; }
 .timeline { display: grid; gap: 20px; }
 .step { padding: 28px 24px 24px; scroll-margin-top: 84px; }
@@ -33,7 +37,7 @@ h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
 .step:nth-child(even) .badge { border-color: #dbeafe; background: #eff6ff; color: #1d4ed8; }
 .chip { margin-left: auto; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
 .step h2 { margin: 0 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
-.step-desc { color: #475569; font-size: 16px; line-height: 1.625; max-width: 64ch; margin: 0 0 20px; }
+.step-desc { color: #475569; font-size: 15px; line-height: 1.6; max-width: 64ch; margin: 0; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 0; }
 .fact { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
 .fact dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #0f766e; margin-bottom: 6px; }

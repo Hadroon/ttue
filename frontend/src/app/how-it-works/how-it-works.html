@@ -7,79 +7,56 @@
       <div>
         <div class="kicker">{{ t('header.howItWorks') }}</div>
         <h1>{{ t('howItWorks.titleBefore') }} <span class="gradient-text">{{ t('howItWorks.titleHighlight') }}</span></h1>
-                <p class="lead">{{ t('howItWorks.lead') }}</p>
+        <p class="lead">{{ t('howItWorks.lead') }}</p>
         <div class="hero-actions">
           <a class="btn primary lg" routerLink="/challenges">{{ t('howItWorks.joinChallenges') }}</a>
           <a class="btn secondary lg" href="#demo" (click)="jumpTo($event, 'demo')">▶ {{ t('howItWorks.tryDemo') }}</a>
         </div>
       </div>
-      <!-- <nav class="step-index card" aria-label="Steps">
+      <nav class="step-index card" [attr.aria-label]="t('howItWorks.stepsTitle')">
         <div class="card-accent" aria-hidden="true"></div>
-        <div class="index-title">Jump to a step</div>
+        <div class="index-title">{{ t('howItWorks.jumpTo') }}</div>
         @for (s of steps; track s.id; let i = $index) {
-          <a [href]="'#' + s.id" (click)="jumpTo($event, s.id)"><span class="idx">{{ i + 1 }}</span>{{ s.title }}<i aria-hidden="true">{{ s.icon }}</i></a>
+          <a [href]="'#' + s.id" (click)="jumpTo($event, s.id)"><span class="idx">{{ i + 1 }}</span>{{ t('howItWorks.steps.' + s.key + '.title') }}<i aria-hidden="true">{{ s.icon }}</i></a>
         }
-      </nav> -->
+      </nav>
+    </div>
+  </section>
+
+  <section class="steps-section" aria-labelledby="steps-title">
+    <div class="container">
+      <h2 id="steps-title" class="section-title">{{ t('howItWorks.stepsTitle') }}</h2>
+      <ol class="steps-grid">
+        @for (s of steps; track s.id; let i = $index) {
+          <li class="step card" [id]="s.id">
+            <div class="card-accent" aria-hidden="true"></div>
+            <div class="step-top">
+              <div class="icon-box" aria-hidden="true">{{ s.icon }}</div>
+              <span class="badge">{{ t('howItWorks.stepLabel', { step: i + 1 }) }}</span>
+            </div>
+            <h3>{{ t('howItWorks.steps.' + s.key + '.title') }}</h3>
+            <p class="step-desc">{{ t('howItWorks.steps.' + s.key + '.text') }}</p>
+          </li>
+        }
+      </ol>
     </div>
   </section>
 
   <app-how-it-works-demo id="demo" />
-<!-- 
-  <section class="steps-section">
-    <div class="container main-grid">
-      <div class="timeline">
-        @for (s of steps; track s.id; let i = $index) {
-          <article class="step card" [id]="s.id">
-            <div class="card-accent" aria-hidden="true"></div>
-            <div class="step-top">
-              <div class="icon-box" aria-hidden="true">{{ s.icon }}</div>
-              <span class="badge">Step {{ i + 1 }}</span>
-              @if (s.duration) { <span class="chip">{{ s.duration }}</span> }
-            </div>
-            <h2>{{ s.title }}</h2>
-            <p class="step-desc">{{ s.desc }}</p>
-            <dl class="facts">
-              @for (r of s.rows; track r.k) {
-                <div class="fact"><dt>{{ r.k }}</dt><dd>{{ r.v }}</dd></div>
-              }
-            </dl>
-          </article>
-        }
-      </div>
 
-      <aside class="rail card" aria-label="Eligibility and safeguards">
-        <div class="card-accent" aria-hidden="true"></div>
-        <h3>Eligibility</h3>
-        <ul class="list">
-          <li>Verified citizen account</li>
-          <li>Evidence links for factual claims</li>
-          <li>Disclosure for affiliations</li>
-        </ul>
-        <h3>Safeguards</h3>
-        <ul class="list">
-          <li>AI-assisted moderation</li>
-          <li>Conflict-of-interest flags</li>
-          <li>Public changelog</li>
-          <li>Reputation &amp; civility tools</li>
-        </ul>
-        <a class="btn primary block" routerLink="/challenges">Browse challenges</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="faq-section">
+  <section class="faq-section" aria-labelledby="faq-title">
     <div class="container narrow">
-      <h2>Quick answers</h2>
+      <h2 id="faq-title">{{ t('howItWorks.faqTitle') }}</h2>
       <div class="faq">
-        @for (f of faqs; track f.q) {
+        @for (key of faqs; track key) {
           <details>
-            <summary>{{ f.q }}<span aria-hidden="true">+</span></summary>
-            <p class="muted">{{ f.a }}</p>
+            <summary>{{ t('howItWorks.faq.' + key + '.q') }}<span aria-hidden="true">+</span></summary>
+            <p class="muted">{{ t('howItWorks.faq.' + key + '.a') }}</p>
           </details>
         }
       </div>
     </div>
-  </section> -->
+  </section>
 
   <section class="cta">
     <div class="container">

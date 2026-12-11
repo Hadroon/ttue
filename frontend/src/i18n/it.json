@@ -79,7 +79,8 @@
     "termsAfter": ".",
     "signInFailed": "Accesso non riuscito",
     "confirmationEmailFailed": "Impossibile inviare l'email di conferma",
-    "resetEmailFailed": "Impossibile inviare l'email di ripristino"
+    "resetEmailFailed": "Impossibile inviare l'email di ripristino",
+    "benefit": "Gratis e veloce. Con un account puoi pubblicare sfide e idee, votare, commentare e seguire ciò che ti sta a cuore."
   },
   "feedback": {
     "title": "Aiutaci a migliorare Time to unite Earth",
@@ -300,12 +301,64 @@
   "howItWorks": {
     "titleBefore": "Dalla sfida all'azione collettiva,",
     "titleHighlight": "in cinque passi",
-    "lead": "Parti da un problema reale. Passa per le idee, la scrittura collaborativa e i voti della comunità, finché un progetto non è pronto per essere adottato dal mondo. È prevista una revisione da parte di esperti.",
+    "lead": "Parti da un problema reale. Passa per le idee, la scrittura collaborativa e i voti della comunità, finché un progetto non è pronto per essere adottato dal mondo.",
     "joinChallenges": "Partecipa alle sfide",
     "tryDemo": "Prova la demo",
     "ctaTitle": "Vuoi passare dall'idea all'impatto?",
     "ctaText": "Partecipa a una sfida, porta dei fatti, scrivi una proposta e raccogli un sostegno ponderato.",
-    "addChallenge": "Aggiungi una sfida"
+    "addChallenge": "Aggiungi una sfida",
+    "steps": {
+      "challenge": {
+        "title": "Lancia una sfida",
+        "text": "Descrivi un problema reale o avanza una proposta concreta. Aggiungi tema, luogo, lingua e tag perché le persone giuste lo trovino."
+      },
+      "ideas": {
+        "title": "Vota le idee",
+        "text": "Chiunque abbia effettuato l'accesso può aggiungere idee e votarle. I voti ordinano le idee e danno reputazione a chi le propone."
+      },
+      "draft": {
+        "title": "Scrivete insieme",
+        "text": "Le idee migliori confluiscono in una bozza comune. Le modifiche vengono proposte, confrontate parola per parola, poi accettate o respinte. Ogni revisione viene conservata."
+      },
+      "support": {
+        "title": "Sostieni la bozza",
+        "text": "La comunità indica se sostiene o respinge la bozza, così tutti vedono quanto sostegno ha."
+      },
+      "action": {
+        "title": "Passa all'azione",
+        "text": "I membri raccomandano come portare il cambiamento nel mondo reale. Quando un admin approva un'azione, i suoi strumenti si attivano sulla sfida."
+      }
+    },
+    "jumpTo": "Vai a un passo",
+    "stepsTitle": "I cinque passi",
+    "stepLabel": "Passo {{ step }}",
+    "faqTitle": "Domande frequenti",
+    "faq": {
+      "who": {
+        "q": "Chi può partecipare?",
+        "a": "Chiunque può leggere la piattaforma. Per pubblicare, commentare, votare o seguire serve un account gratuito e almeno 16 anni. Ogni persona può avere un solo account."
+      },
+      "fair": {
+        "q": "Come resta equo il voto?",
+        "a": "Ogni account ha un voto per elemento e non puoi votare i tuoi contenuti. Usare altri account per manipolare i voti viola i Termini. Confermiamo gli indirizzi email, ma non verifichiamo l’identità."
+      },
+      "reputation": {
+        "q": "Cos’è la reputazione e cosa significano i ranghi?",
+        "a": "Guadagni reputazione quando altri votano a favore delle tue sfide, idee e commenti. Viene registrata per ambito civico, quindi mostra dove contribuisci. Il totale determina il tuo rango: Cittadino da 0 punti, Scriba da 100, Tribuno da 500 e Arconte da 2.000. I ranghi non danno poteri aggiuntivi. Ogni variazione compare nel tuo registro pubblico della reputazione; chi ha votato resta privato."
+      },
+      "moderation": {
+        "q": "Chi modera e cosa approvano gli admin?",
+        "a": "Gli amministratori della piattaforma esaminano i contenuti segnalati, che restano visibili fino all'esame. Gli admin approvano anche quale azione usa una sfida e controllano le nuove azioni legali e i compiti della bacheca dei compiti civici prima che possano ricevere donazioni. L'approvazione è un controllo operativo, non un sostegno."
+      },
+      "money": {
+        "q": "Dove vanno le donazioni?",
+        "a": "Le donazioni dalla pagina «Sostienici» coprono il funzionamento della piattaforma: server, sviluppo e indipendenza. Finanziare un'azione legale o un compito è separato e destinato a quell'azione o compito. Tutti i pagamenti passano da Stripe. Il versamento dei fondi agli avvocati o a chi svolge il lavoro non è ancora automatizzato."
+      },
+      "experts": {
+        "q": "Gli esperti rivedono le bozze?",
+        "a": "Non ancora. È prevista una revisione da parte di esperti. Fino ad allora, le bozze prendono forma da idee, modifiche proposte e voti della comunità."
+      }
+    }
   },
   "demo": {
     "kicker": "Demo interattiva",
@@ -560,7 +613,8 @@
     "next1": "La tua sfida viene pubblicata ed è aperta alle idee della comunità.",
     "next2": "Chi partecipa aggiunge fatti, prove e bozze di soluzioni.",
     "next3": "Le idee migliori vengono trasformate in una bozza tramite proposte di modifica e voti.",
-    "signInRequired": "Accedi per creare una sfida..."
+    "signInRequired": "Accedi per creare una sfida...",
+    "topicHint": "Aiuta a sfogliare e filtrare le sfide."
   },
   "addIdea": {
     "submitFailed": "Impossibile inviare l'idea",
@@ -694,7 +748,7 @@
     "moreReputationFailed": "Impossibile caricare altro storico della reputazione.",
     "saveFailed": "Impossibile salvare le modifiche al profilo.",
     "notificationSaveFailed": "Impossibile salvare l'impostazione delle notifiche email.",
-    "loading": "Caricamento del passaporto civico",
+    "loading": "Caricamento del profilo",
     "notFound": "Profilo non trovato",
     "connectionError": "Errore di connessione",
     "tryAgain": "Riprova",
@@ -750,7 +804,7 @@
     "loadingUpdates": "Caricamento delle novità...",
     "privateDetail": "Dato privato dell'account",
     "onlyYou": "Solo tu puoi vedere questo indirizzo email.",
-    "civicIdentity": "Identità civica",
+    "civicIdentity": "Profilo pubblico",
     "displayName": "Nome visualizzato",
     "bio": "Bio",
     "emailMe": "Inviami email su risposte e sfide che seguo",
@@ -1298,9 +1352,9 @@
     "donationCheckFailed": "Non siamo ancora riusciti a verificare il tuo pagamento. Verrà registrato non appena Stripe lo conferma."
   },
   "ranks": {
-    "CITIZEN": "CITTADINO",
-    "SCRIBE": "SCRIBA",
-    "TRIBUNE": "TRIBUNO",
-    "ARCHON": "ARCONTE"
+    "CITIZEN": "Cittadino",
+    "SCRIBE": "Scriba",
+    "TRIBUNE": "Tribuno",
+    "ARCHON": "Arconte"
   }
 }

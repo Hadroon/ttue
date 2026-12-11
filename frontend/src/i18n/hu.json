@@ -79,7 +79,8 @@
     "termsAfter": ".",
     "signInFailed": "A bejelentkezés nem sikerült",
     "confirmationEmailFailed": "Nem sikerült elküldeni a megerősítő e-mailt",
-    "resetEmailFailed": "Nem sikerült elküldeni a visszaállító e-mailt"
+    "resetEmailFailed": "Nem sikerült elküldeni a visszaállító e-mailt",
+    "benefit": "Ingyenes és gyors. Fiókkal kihívásokat és ötleteket tehetsz közzé, szavazhatsz, hozzászólhatsz, és követheted, ami fontos neked."
   },
   "feedback": {
     "title": "Segíts jobbá tenni a Time to unite Earth oldalt",
@@ -300,12 +301,64 @@
   "howItWorks": {
     "titleBefore": "A kihívástól a közös cselekvésig,",
     "titleHighlight": "öt lépésben",
-    "lead": "Indulj ki egy valós problémából. Haladj végig az ötleteken, a közös szövegezésen és a közösségi szavazásokon – amíg el nem készül egy tervrajz, amelyet a világ átvehet. A szakértői értékelés tervben van.",
+    "lead": "Indulj ki egy valós problémából. Haladj végig az ötleteken, a közös szövegezésen és a közösségi szavazásokon – amíg el nem készül egy tervrajz, amelyet a világ átvehet.",
     "joinChallenges": "Csatlakozz a kihívásokhoz",
     "tryDemo": "Próbáld ki a demót",
     "ctaTitle": "Készen állsz, hogy az ötletből hatás legyen?",
     "ctaText": "Csatlakozz egy kihíváshoz, tegyél hozzá tényeket, írj javaslatot, és gyűjts megfontolt támogatást.",
-    "addChallenge": "Kihívás hozzáadása"
+    "addChallenge": "Kihívás hozzáadása",
+    "steps": {
+      "challenge": {
+        "title": "Kihívás felvetése",
+        "text": "Írj le egy valós problémát, vagy tegyél konkrét javaslatot. Adj meg témát, helyszínt, nyelvet és címkéket, hogy a megfelelő emberek rátaláljanak."
+      },
+      "ideas": {
+        "title": "Szavazás az ötletekre",
+        "text": "Bejelentkezve bárki ötletet adhat hozzá és szavazhat. A szavazatok rangsorolják az ötleteket, és hírnevet hoznak a szerzőiknek."
+      },
+      "draft": {
+        "title": "Közös szövegezés",
+        "text": "A legerősebb ötletekből közös tervezet készül. A módosításokat javasolni lehet, szóról szóra összevetni, majd elfogadni vagy elutasítani. Minden változat megmarad."
+      },
+      "support": {
+        "title": "A tervezet támogatása",
+        "text": "A közösség jelzi, hogy támogatja vagy ellenzi a tervezetet, így mindenki látja, mekkora mögötte a támogatás."
+      },
+      "action": {
+        "title": "Cselekvés",
+        "text": "A tagok javasolják, hogyan vigyük át a változást a valóságba. Ha egy adminisztrátor jóváhagy egy cselekvési formát, az eszközei elérhetővé válnak a kihíváson."
+      }
+    },
+    "jumpTo": "Ugrás egy lépéshez",
+    "stepsTitle": "Az öt lépés",
+    "stepLabel": "{{ step }}. lépés",
+    "faqTitle": "Gyakori kérdések",
+    "faq": {
+      "who": {
+        "q": "Ki vehet részt?",
+        "a": "A platformot bárki olvashatja. Közzétételhez, hozzászóláshoz, szavazáshoz és követéshez ingyenes fiók kell, és legalább 16 évesnek kell lenned. Mindenkinek egy fiókja lehet."
+      },
+      "fair": {
+        "q": "Hogyan marad tisztességes a szavazás?",
+        "a": "Minden fiók egy elemre egyszer szavazhat, és a saját tartalmadra nem szavazhatsz. A szavazatok több fiókkal való manipulálása sérti a Felhasználási feltételeket. Az e-mail-címet megerősítjük, a személyazonosságot nem ellenőrizzük."
+      },
+      "reputation": {
+        "q": "Mi a hírnév, és mit jelentenek a rangok?",
+        "a": "Hírnevet akkor szerzel, ha mások pozitívan szavaznak a kihívásaidra, ötleteidre és hozzászólásaidra. Civil területenként tartjuk nyilván, így látszik, hol teszel hozzá a legtöbbet. Az összesített pontszámod határozza meg a rangodat: Polgár 0 ponttól, Írnok 100-tól, Néptribun 500-tól, Arkhón 2000-től. A rangok nem adnak extra jogokat. Minden változás szerepel a nyilvános hírnévnaplódban, a szavazók kiléte viszont rejtve marad."
+      },
+      "moderation": {
+        "q": "Ki moderál, és mit hagynak jóvá az adminisztrátorok?",
+        "a": "A jelentett tartalmakat a platform adminisztrátorai nézik át; a tartalom addig látható marad. Az adminisztrátorok hagyják jóvá azt is, milyen cselekvési formát használ egy kihívás, és ellenőrzik az új jogi ügyeket és feladattábla-feladatokat, mielőtt adományt fogadhatnának. A jóváhagyás működési ellenőrzés, nem támogatói állásfoglalás."
+      },
+      "money": {
+        "q": "Hová kerülnek az adományok?",
+        "a": "A Támogatás oldalon adott adományok a platform működését fedezik: szervereket, fejlesztést és a függetlenség megőrzését. Egy jogi ügy vagy egy feladattábla-feladat finanszírozása ettől független, és kifejezetten arra az ügyre vagy feladatra szól. Minden fizetés a Stripe-on keresztül történik. A pénz kifizetése az ügyvédeknek vagy a munkát végzőknek még nincs automatizálva."
+      },
+      "experts": {
+        "q": "Átnézik szakértők a tervezeteket?",
+        "a": "Még nem. A szakértői értékelés tervben van. Addig a tervezeteket a közösség ötletei, módosítási javaslatai és szavazatai alakítják."
+      }
+    }
   },
   "demo": {
     "kicker": "Interaktív demó",
@@ -560,7 +613,8 @@
     "next1": "A kihívásod megjelenik, és nyitott lesz a közösség ötletei előtt.",
     "next2": "A résztvevők tényeket, bizonyítékokat és megoldástervezeteket adnak hozzá.",
     "next3": "A legerősebb ötletek módosítási javaslatokon és szavazásokon keresztül tervezetté finomodnak.",
-    "signInRequired": "A kihívás létrehozásához jelentkezz be..."
+    "signInRequired": "A kihívás létrehozásához jelentkezz be...",
+    "topicHint": "Segít böngészni és szűrni a kihívások között."
   },
   "addIdea": {
     "submitFailed": "Nem sikerült beküldeni az ötletet",
@@ -694,7 +748,7 @@
     "moreReputationFailed": "Nem sikerült további hírnév-előzményeket betölteni.",
     "saveFailed": "Nem sikerült menteni a profil módosításait.",
     "notificationSaveFailed": "Nem sikerült menteni az e-mail-értesítési beállításodat.",
-    "loading": "Civil útlevél betöltése",
+    "loading": "Profil betöltése",
     "notFound": "A profil nem található",
     "connectionError": "Kapcsolódási hiba",
     "tryAgain": "Próbáld újra",
@@ -750,7 +804,7 @@
     "loadingUpdates": "Frissítések betöltése...",
     "privateDetail": "Privát fiókadat",
     "onlyYou": "Ezt az e-mail-címet csak te látod.",
-    "civicIdentity": "Civil identitás",
+    "civicIdentity": "Nyilvános profil",
     "displayName": "Megjelenített név",
     "bio": "Bemutatkozás",
     "emailMe": "Kérek e-mailt a válaszokról és a követett kihívásokról",
@@ -1298,9 +1352,9 @@
     "donationCheckFailed": "Még nem tudtuk ellenőrizni a fizetésedet. Amint a Stripe visszaigazolja, rögzítjük."
   },
   "ranks": {
-    "CITIZEN": "POLGÁR",
-    "SCRIBE": "ÍRNOK",
-    "TRIBUNE": "NÉPTRIBUN",
-    "ARCHON": "ARKHÓN"
+    "CITIZEN": "Polgár",
+    "SCRIBE": "Írnok",
+    "TRIBUNE": "Néptribun",
+    "ARCHON": "Arkhón"
   }
 }
