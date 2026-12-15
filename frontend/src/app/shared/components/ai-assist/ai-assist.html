@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+<div class="ai-wrapper">
+  <button type="button" class="ai-trigger" (click)="toggle($event)"
+    [attr.aria-expanded]="isOpen()" aria-haspopup="menu" [title]="t('ai.buttonTitle')">
+    <span aria-hidden="true">✨</span>
+    <span>{{ t('ai.button') }}</span>
+  </button>
+
+  @if (isOpen()) {
+    <div class="ai-dropdown" role="menu" [attr.aria-label]="t('ai.button')">
+      <div class="ai-provider" role="group" [attr.aria-label]="t('ai.providerLabel')">
+        @for (p of providers; track p.id) {
+          <button type="button" [class.active]="provider() === p.id" [attr.aria-pressed]="provider() === p.id"
+            (click)="chooseProvider(p.id, $event)">{{ p.name }}</button>
+        }
+      </div>
+      @if (!takesPromptInUrl(provider())) {
+        <p class="ai-paste-note" [class.done]="pasteHint()" role="status">
+          {{ pasteHint() ? '✓ ' + t('ai.pasteDone') : t('ai.pasteNote') }}
+        </p>
+      }
+      @for (task of tasks(); track task.key) {
+        @if (takesPromptInUrl(provider())) {
+          <a class="ai-item" role="menuitem" [href]="task.href" target="_blank" rel="noopener noreferrer" (click)="closeMenu()">
+            {{ t('ai.tasks.' + task.key) }}
+          </a>
+        } @else {
+          <button type="button" class="ai-item" role="menuitem" (click)="copyAndOpen(task, $event)">
+            {{ t('ai.tasks.' + task.key) }}
+          </button>
+        }
+      }
+      <div class="ai-divider" role="separator"></div>
+      <button type="button" class="ai-item" role="menuitem" (click)="copyForAi($event)">
+        {{ copied() ? '✓ ' + t('ai.copied') : t('ai.copy') }}
+      </button>
+      <p class="ai-note">{{ t('ai.note') }}</p>
+    </div>
+  }
+</div>
+</ng-container>

@@ -9,3 +9,4 @@ export { GoogleSigninButtonComponent } from './google-signin-button/google-signi
 export { DemoCard } from './demo-card/demo-card';
 export { RichTextEditor } from './rich-text-editor/rich-text-editor';
 export { ShareButton } from './share-button/share-button';
+export { AiAssist } from './ai-assist/ai-assist';

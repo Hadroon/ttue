@@ -41,7 +41,8 @@
     "supportUs": "Támogass minket",
     "terms": "Felhasználási feltételek",
     "privacy": "Adatvédelem",
-    "contact": "Kapcsolat"
+    "contact": "Kapcsolat",
+    "about": "Rólunk"
   },
   "cookieBanner": {
     "label": "Sütik elfogadása",
@@ -79,10 +80,11 @@
     "termsAfter": ".",
     "signInFailed": "A bejelentkezés nem sikerült",
     "confirmationEmailFailed": "Nem sikerült elküldeni a megerősítő e-mailt",
-    "resetEmailFailed": "Nem sikerült elküldeni a visszaállító e-mailt"
+    "resetEmailFailed": "Nem sikerült elküldeni a visszaállító e-mailt",
+    "benefit": "Ingyenes és gyors. Fiókkal kihívásokat és ötleteket tehetsz közzé, szavazhatsz, hozzászólhatsz, és követheted, ami fontos neked."
   },
   "feedback": {
-    "title": "Segíts jobbá tenni a timetounite.earth oldalt",
+    "title": "Segíts jobbá tenni a Time to unite Earth oldalt",
     "thanks": "Köszönjük!",
     "sentText": "A visszajelzésed egyenesen a csapatunkhoz került.",
     "description": "Milyen funkciók vagy dizájnváltozások tennék jobbá számodra ezt a platformot?",
@@ -235,7 +237,7 @@
   "home": {
     "titleLine1": "Formáljuk a jövőnket",
     "titleLine2": "együtt és közvetlenül.",
-    "leadHtml": "Hogy társadalmunk túllépjen az elavult politikai rendszerek és a szűk vállalati érdekek okozta súrlódásokon, és belépjen a <strong>közös cselekvés átlátható korszakába</strong>. A timetounite.earth egy <strong>nyílt forráskódú platform</strong>, ahol <strong>minden hangnak</strong> helye van. A zárt ajtók mögötti vitákat <strong>nyílt ötletekre</strong> cseréljük, hogy egy jobb világ felé vezető utat – amely az <strong>egyenlőségen, az önfejlesztésen és bolygónk védelmén</strong> alapul – mindannyian együtt építsük. Közös otthon, közös út, és az erő, hogy <strong>közvetlenül formáljuk a jövőnket</strong>.",
+    "leadHtml": "A Time to unite Earth egy <strong>nyílt forráskódú platform</strong>, ahol bárki megnevezhet egy problémát, másokkal együtt kidolgozhat rá megoldást, és cselekvéssé alakíthatja. Az ötleteket a szavazatok rangsorolják, a tervezetek nyilvánosan készülnek, és minden változtatás nyomon követhető. <strong>Nincsenek zárt ajtók, és nem szponzorok szabják meg a napirendet.</strong> Alapja az egyenlőség, az önfejlesztés és bolygónk védelme.",
     "exploreChallenges": "Kihívások böngészése",
     "statsLabel": "Platformstatisztika",
     "statChallenges": "kihívás és javaslat",
@@ -252,7 +254,7 @@
     "feedbackBadge": "Visszajelzés",
     "feedbackText": "Milyen funkciók vagy dizájnváltozások tennék jobbá számodra ezt a platformot? Küldd el a visszajelzésed közvetlenül a csapatunknak, és alakítsd a következő fejlesztéseket.",
     "howTitle": "A problémától a tervrajzig, öt lépésben",
-    "howText": "Oszd meg a kihívást, dolgozzatok ki közösen megoldásokat, és finomítsátok őket nyilvánosan – amíg el nem készül egy döntéshozók elé vihető terv. A szakértői értékelés tervben van.",
+    "howText": "Oszd meg a kihívást, dolgozzatok ki közösen megoldásokat, és finomítsátok őket nyilvánosan – amíg el nem készül egy döntéshozók elé vihető terv.",
     "howButton": "Nézd meg, hogyan működik",
     "getInvolved": "Kapcsolódj be",
     "challengesIdeas": "Kihívások és ötletek",
@@ -260,15 +262,10 @@
     "seeAll": "Összes",
     "trust": "Bizalom",
     "safeguards": "Minőség és biztosítékok",
-    "badge1": "Nyíltan kiérdemelt bizalom",
     "badge2": "Nyílt forráskód, bárki ellenőrizheti",
-    "badge3": "Alapértelmezetten átlátható",
     "badge4": "Bárki számára olvasható szabályok és nyilvántartások",
     "badge5": "Semmi rejtett, semmit nem adunk el",
-    "badge6": "Egy bolygó, egy beszélgetés",
-    "badge7": "Közös jövő, együtt építve",
     "badge8": "Egy fiók, egy szavazat",
-    "badge9": "Minden hang egyenrangú",
     "fineprint": "A megfontolt hozzájárulásokat emeljük ki – nem a mennyiséget.",
     "ctaTitle": "Készen állsz valami jobbat javasolni?",
     "ctaText": "Írj meg egy kihívást percek alatt, egyszerű útmutatással."
@@ -300,17 +297,70 @@
     "other2Link": "Csatlakozz egy kihíváshoz",
     "other2Text": "ötletekkel, szavazatokkal és hozzászólásokkal",
     "other3Link": "Küldj visszajelzést",
-    "other3Text": "arról, min javítsunk"
+    "other3Text": "arról, min javítsunk",
+    "earmarked": "Ez az adomány magát a platformot támogatja. Ha egy konkrét jogi ügyet vagy feladattábla-feladatot finanszíroznál, használd az adott kihívás „Akciók” részét; az a pénz kifejezetten arra szól."
   },
   "howItWorks": {
     "titleBefore": "A kihívástól a közös cselekvésig,",
     "titleHighlight": "öt lépésben",
-    "lead": "Indulj ki egy valós problémából. Haladj végig az ötleteken, a közös szövegezésen és a közösségi szavazásokon – amíg el nem készül egy tervrajz, amelyet a világ átvehet. A szakértői értékelés tervben van.",
+    "lead": "Indulj ki egy valós problémából. Haladj végig az ötleteken, a közös szövegezésen és a közösségi szavazásokon – amíg el nem készül egy tervrajz, amelyet a világ átvehet.",
     "joinChallenges": "Csatlakozz a kihívásokhoz",
     "tryDemo": "Próbáld ki a demót",
     "ctaTitle": "Készen állsz, hogy az ötletből hatás legyen?",
-    "ctaText": "Csatlakozz egy kihíváshoz, tegyél hozzá tényeket, írj javaslatot, és gyűjts megfontolt támogatást.",
-    "addChallenge": "Kihívás hozzáadása"
+    "ctaText": "Csatlakozz egy kihíváshoz, tegyél hozzá tényeket, segíts megírni a tervezetet, és gyűjts megfontolt támogatást.",
+    "addChallenge": "Kihívás hozzáadása",
+    "steps": {
+      "challenge": {
+        "title": "Kihívás felvetése",
+        "text": "Írj le egy valós problémát, vagy tegyél konkrét javaslatot. Adj meg témát, helyszínt, nyelvet és címkéket, hogy a megfelelő emberek rátaláljanak."
+      },
+      "ideas": {
+        "title": "Szavazás az ötletekre",
+        "text": "Bejelentkezve bárki ötletet adhat hozzá és szavazhat. A szavazatok rangsorolják az ötleteket, és hírnevet hoznak a szerzőiknek."
+      },
+      "draft": {
+        "title": "Közös szövegezés",
+        "text": "A legerősebb ötletekből közös tervezet készül. Bárki küldhet módosítási kérelmet, amelyet szóról szóra össze lehet vetni, majd elfogadni vagy elutasítani. Minden változat megmarad."
+      },
+      "support": {
+        "title": "A tervezet támogatása",
+        "text": "A közösség jelzi, hogy támogatja vagy ellenzi a tervezetet, így mindenki látja, mekkora mögötte a támogatás."
+      },
+      "action": {
+        "title": "Cselekvés",
+        "text": "A tagok javasolják, hogyan vigyük át a változást a valóságba. Ha egy adminisztrátor jóváhagy egy cselekvési formát, az eszközei elérhetővé válnak a kihíváson."
+      }
+    },
+    "jumpTo": "Ugrás egy lépéshez",
+    "stepsTitle": "Az öt lépés",
+    "stepLabel": "{{ step }}. lépés",
+    "faqTitle": "Gyakori kérdések",
+    "faq": {
+      "who": {
+        "q": "Ki vehet részt?",
+        "a": "A platformot bárki olvashatja. Közzétételhez, hozzászóláshoz, szavazáshoz és követéshez ingyenes fiók kell, és legalább 16 évesnek kell lenned. Mindenkinek egy fiókja lehet."
+      },
+      "fair": {
+        "q": "Hogyan marad tisztességes a szavazás?",
+        "a": "Minden fiók egy elemre egyszer szavazhat, és a saját tartalmadra nem szavazhatsz. A szavazatok több fiókkal való manipulálása sérti a Felhasználási feltételeket. Az e-mail-címet megerősítjük, a személyazonosságot nem ellenőrizzük."
+      },
+      "reputation": {
+        "q": "Mi a hírnév, és mit jelentenek a rangok?",
+        "a": "Hírnevet akkor szerzel, ha mások pozitívan szavaznak a kihívásaidra, ötleteidre és hozzászólásaidra. Civil területenként tartjuk nyilván, így látszik, hol teszel hozzá a legtöbbet. Az összesített pontszámod határozza meg a rangodat: Polgár 0 ponttól, Írnok 100-tól, Néptribun 500-tól, Arkhón 2000-től. A rangok nem adnak extra jogokat. Minden változás szerepel a nyilvános hírnévnaplódban, a szavazók kiléte viszont rejtve marad."
+      },
+      "moderation": {
+        "q": "Ki moderál, és mit hagynak jóvá az adminisztrátorok?",
+        "a": "A jelentett tartalmakat a platform adminisztrátorai nézik át; a tartalom addig látható marad. Az adminisztrátorok hagyják jóvá azt is, milyen cselekvési formát használ egy kihívás, és ellenőrzik az új jogi ügyeket és feladattábla-feladatokat, mielőtt adományt fogadhatnának. A jóváhagyás működési ellenőrzés, nem támogatói állásfoglalás."
+      },
+      "money": {
+        "q": "Hová kerülnek az adományok?",
+        "a": "A Támogatás oldalon adott adományok a platform működését fedezik: szervereket, fejlesztést és a függetlenség megőrzését. Egy jogi ügy vagy egy feladattábla-feladat finanszírozása ettől független, és kifejezetten arra az ügyre vagy feladatra szól. Minden fizetés a Stripe-on keresztül történik. A pénz kifizetése az ügyvédeknek vagy a munkát végzőknek még nincs automatizálva."
+      },
+      "experts": {
+        "q": "Átnézik szakértők a tervezeteket?",
+        "a": "Még nem. A szakértői értékelés tervben van. Addig a tervezeteket a közösség ötletei, módosítási kérelmei és szavazatai alakítják."
+      }
+    }
   },
   "demo": {
     "kicker": "Interaktív demó",
@@ -329,11 +379,11 @@
       },
       "draft": {
         "title": "Közös szövegezés",
-        "hint": "Nézd át a javasolt módosítást, aztán olvaszd be vagy utasítsd el."
+        "hint": "Nézd át a módosítási kérelmet, aztán olvaszd be vagy utasítsd el."
       },
       "support": {
         "title": "A tervezet támogatása",
-        "hint": "Támogasd vagy ellenezd a megfogalmazott cikket."
+        "hint": "Támogasd vagy ellenezd a tervezetet."
       },
       "actions": {
         "title": "Cselekvés",
@@ -403,13 +453,13 @@
     "communityVoted": "A közösség szavazott",
     "letCommunityVote": "Szavazzon a közösség",
     "voteTip": "Tipp: kattints újra a ▲ gombra, hogy visszavond a szavazatod.",
-    "draftLabel": "Cikktervezet · {{ revision }}. változat",
-    "proposalBy": "@maya javaslata",
+    "draftLabel": "Tervezet · {{ revision }}. változat",
+    "proposalBy": "@maya módosítási kérelme",
     "proposalCites": "egy 2024-es vízgyűjtő-tanulmányra hivatkozik",
     "acceptMerge": "Elfogadás és beolvasztás",
     "reject": "Elutasítás",
     "merged": "Beolvasztva. Minden változat megmarad, így bárki ellenőrizheti, hogyan alakult a szöveg.",
-    "rejected": "Elutasítva. A javaslat megmarad a nyilvántartásban; bárki javasolhat jobb módosítást.",
+    "rejected": "Elutasítva. A módosítási kérelem megmarad a nyilvántartásban; bárki küldhet jobbat.",
     "undo": "Visszavonás",
     "tallyLabel": "Támogatók és ellenzők",
     "supportCount": "támogató",
@@ -443,11 +493,11 @@
       "upvoted": "Szavaztál erre: „{{ title }}” → +1 hírnév @{{ author }} számára",
       "upvoteRemoved": "Szavazat visszavonva erről: „{{ title }}” → −1 hírnév @{{ author }} számára",
       "communityVoted": "A közösség szavazott: +{{ boost }} a többi ötlet mindegyikére, a hírnév a szerzőkhöz kerül",
-      "merged": "@maya javaslata beolvasztva – új tervezetváltozat mentve",
-      "rejected": "@maya javaslata elutasítva – a tervezet változatlan marad",
+      "merged": "@maya módosítási kérelme beolvasztva – új tervezetváltozat mentve",
+      "rejected": "@maya módosítási kérelme elutasítva – a tervezet változatlan marad",
       "voteWithdrawn": "Visszavontad a szavazatod a tervezetről",
-      "youSupport": "Támogatod a megfogalmazott cikket",
-      "youOppose": "Ellenzed a megfogalmazott cikket",
+      "youSupport": "Támogatod a tervezetet",
+      "youOppose": "Ellenzed a tervezetet",
       "recommended": "Ajánlottad: {{ title }}",
       "recommendationRemoved": "Ajánlás visszavonva: {{ title }}",
       "approved": "Egy adminisztrátor jóváhagyta: {{ title }} – az eszközei mostantól élnek a kihíváson",
@@ -506,8 +556,9 @@
     "pageSelect": "Oldal kiválasztása",
     "noMatches": "Egy kihívás sem felel meg ezeknek a szűrőknek.",
     "clearFilters": "Szűrők törlése",
-    "empty": "Még nincs kihívás. Hozd létre te az elsőt!",
-    "loadingText": "Kihívások betöltése..."
+    "empty": "Még nincsenek kihívások. Kezdd egy olyan problémával, amelyet jól ismersz; az űrlap végigvezet.",
+    "loadingText": "Kihívások betöltése...",
+    "emptyCta": "Kihívás hozzáadása"
   },
   "addChallenge": {
     "earth": "Föld",
@@ -522,7 +573,7 @@
     "kicker": "Új kihívás",
     "titleBefore": "Nevezz meg egy problémát.",
     "titleHighlight": "Oldjuk meg együtt.",
-    "leadHtml": "Minden tervrajz egy világosan leírt problémával kezdődik. Mondd el a közösségnek, mi a baj, kiket érint, és miért fontos – aztán nyisd meg <strong>ötletek, bizonyítékok és szavazatok</strong> előtt. A szakértői értékelés tervben van.",
+    "leadHtml": "Minden tervrajz egy világosan leírt problémával kezdődik. Mondd el a közösségnek, mi a baj, kiket érint, és miért fontos – aztán nyisd meg <strong>ötletek, bizonyítékok és szavazatok</strong> előtt.",
     "basics": "Alapok",
     "basicsHint": "A legfontosabbak, amelyeket elsőként látnak a kihívások listájában.",
     "type": "Típus",
@@ -564,8 +615,9 @@
     "nextTitle": "Mi történik ezután",
     "next1": "A kihívásod megjelenik, és nyitott lesz a közösség ötletei előtt.",
     "next2": "A résztvevők tényeket, bizonyítékokat és megoldástervezeteket adnak hozzá.",
-    "next3": "A legerősebb ötletek módosítási javaslatokon és szavazásokon keresztül tervezetté finomodnak. A szakértői értékelés tervben van.",
-    "signInRequired": "A kihívás létrehozásához jelentkezz be..."
+    "next3": "A legerősebb ötletek módosítási kérelmeken és szavazásokon keresztül tervezetté finomodnak.",
+    "signInRequired": "A kihívás létrehozásához jelentkezz be...",
+    "topicHint": "Segít böngészni és szűrni a kihívások között."
   },
   "addIdea": {
     "submitFailed": "Nem sikerült beküldeni az ötletet",
@@ -597,7 +649,7 @@
     "tip4Text": "A kihívásra építs, ne mások ellen.",
     "next1": "Az ötleted megjelenik a kihíváson, mindenki számára láthatóan.",
     "next2": "A közösség hozzászól, bizonyítékokat tesz hozzá, és javításokat javasol.",
-    "next3": "A legerősebb ötletek bekerülnek a kihívás tervezetébe. A szakértői értékelés tervben van.",
+    "next3": "A legerősebb ötletek bekerülnek a kihívás tervezetébe.",
     "signInRequired": "Az ötlet beküldéséhez jelentkezz be..."
   },
   "authRequired": {
@@ -699,7 +751,7 @@
     "moreReputationFailed": "Nem sikerült további hírnév-előzményeket betölteni.",
     "saveFailed": "Nem sikerült menteni a profil módosításait.",
     "notificationSaveFailed": "Nem sikerült menteni az e-mail-értesítési beállításodat.",
-    "loading": "Civil útlevél betöltése",
+    "loading": "Profil betöltése",
     "notFound": "A profil nem található",
     "connectionError": "Kapcsolódási hiba",
     "tryAgain": "Próbáld újra",
@@ -755,11 +807,12 @@
     "loadingUpdates": "Frissítések betöltése...",
     "privateDetail": "Privát fiókadat",
     "onlyYou": "Ezt az e-mail-címet csak te látod.",
-    "civicIdentity": "Civil identitás",
+    "civicIdentity": "Nyilvános profil",
     "displayName": "Megjelenített név",
     "bio": "Bemutatkozás",
     "emailMe": "Kérek e-mailt a válaszokról és a követett kihívásokról",
-    "save": "Profil mentése"
+    "save": "Profil mentése",
+    "howReputationWorks": "Így működik a hírnév"
   },
   "workbench": {
     "loadChallengeFailed": "Nem sikerült betölteni a kihívást",
@@ -769,8 +822,8 @@
     "createDraftFailed": "Nem sikerült létrehozni a tervezetet",
     "loadIdeasFailed": "Nem sikerült betölteni az ötleteket",
     "loadLinksFailed": "Nem sikerült betölteni a linkeket",
-    "acceptFailed": "Nem sikerült elfogadni a javaslatot",
-    "rejectFailed": "Nem sikerült elutasítani a javaslatot",
+    "acceptFailed": "Nem sikerült elfogadni a módosítási kérelmet",
+    "rejectFailed": "Nem sikerült elutasítani a módosítási kérelmet",
     "voteFailed": "Nem sikerült menteni a szavazatodat.",
     "structuralChanges": "Szerkezeti változtatásokkal beküldött tervezet.",
     "followAriaOne": "Kihívás követése ({{ count }} követő)",
@@ -780,20 +833,20 @@
     "details": "A kihívás adatai",
     "showChallenges": "Kihívások: {{ label }}",
     "inPageNav": "Navigáció az oldalon",
-    "draftBill": "Törvénytervezet",
-    "pendingOne": "{{ count }} függő javaslat",
-    "pendingOther": "{{ count }} függő javaslat",
+    "draftBill": "Tervezet",
+    "pendingOne": "{{ count }} függő módosítási kérelem",
+    "pendingOther": "{{ count }} függő módosítási kérelem",
     "links": "Linkek",
     "actions": "Akciók",
     "loadingChallenge": "Kihívás betöltése...",
-    "emptyTitle": "Írj hosszú javaslatokat precízen.",
-    "emptyText": "A műhelyben bizonyítékokkal alátámasztott tervezeteket írhatsz, és összevetheted a változatokat, mielőtt a közösség elé kerülnének. A szakértői értékelés tervben van.",
+    "emptyTitle": "Írj hosszú tervezeteket precízen.",
+    "emptyText": "A műhelyben bizonyítékokkal alátámasztott tervezeteket írhatsz, és összevetheted a változatokat, mielőtt a közösség elé kerülnének.",
     "editorPanel": "Szerkesztőpanel",
     "draftWorkspace": "Tervezet-munkaterület",
     "draftWorkspaceText": "Formázd a tartalmat, hivatkozz bizonyítékokra, és csiszold a szöveget a közzétételhez.",
     "draftMeta": "Létrehozta: {{ creator }} • Utoljára frissítve: {{ date }}",
-    "draftShareTitle": "Törvénytervezet: {{ title }}",
-    "shareDraft": "Törvénytervezet megosztása",
+    "draftShareTitle": "Tervezet: {{ title }}",
+    "shareDraft": "Tervezet megosztása",
     "doneEditing": "Szerkesztés kész",
     "edit": "Szerkesztés",
     "paragraph": "Bekezdés",
@@ -803,10 +856,10 @@
     "noDraftHintHtml": "Kattints a <strong>Szerkesztés</strong> gombra az első tervezet megírásához, vagy a <strong>Mentés</strong> gombra a munkád rögzítéséhez.",
     "formattingControls": "Formázási eszközök",
     "clear": "Törlés",
-    "articleEditor": "Cikkszerkesztő",
-    "editorPlaceholder": "Kezdd el írni a cikket...",
-    "articlePreview": "Cikk előnézete",
-    "submitProposal": "Beküldés javaslatként",
+    "articleEditor": "Tervezetszerkesztő",
+    "editorPlaceholder": "Kezdd el írni a tervezetet...",
+    "articlePreview": "Tervezet előnézete",
+    "submitProposal": "Beküldés módosítási kérelemként",
     "saveChanges": "Változások mentése",
     "revert": "Vissza a mentett változatra",
     "resetTemplate": "Vissza a sablonhoz",
@@ -814,18 +867,18 @@
     "diffPanel": "Eltéréspanel",
     "liveDiff": "Élő eltérések",
     "liveDiffText": "Nézd meg, miben tér el a tervezet a legutóbb mentett változattól.",
-    "proposalBy": "{{ name }} javaslata",
+    "proposalBy": "{{ name }} módosítási kérelme",
     "backToDiff": "Vissza az eltérésekhez",
     "additions": "Hozzáadva",
     "removals": "Törölve",
     "unchanged": "Változatlan",
     "diffWords": "+{{ added }} / -{{ removed }} szó",
-    "editProposalAria": "Javaslat szerkesztése elfogadás előtt",
-    "noProposalDiff": "Nincs eltérés a javaslat és a jelenlegi tervezet között.",
+    "editProposalAria": "Módosítási kérelem szerkesztése elfogadás előtt",
+    "noProposalDiff": "Nincs eltérés a módosítási kérelem és a jelenlegi tervezet között.",
     "previewDiff": "Eltérések megtekintése",
     "editBeforeAccept": "Szerkesztés elfogadás előtt",
     "noDiff": "Nincs eltérés. Módosítsd a tervezetet, hogy lásd a változásokat.",
-    "proposals": "Javaslatok",
+    "proposals": "Módosítási kérelmek",
     "status": {
       "pending": "függőben",
       "accepted": "elfogadva",
@@ -838,7 +891,7 @@
     "loadingIdeas": "Ötletek betöltése...",
     "communityMood": "Közösségi hangulat",
     "communityPreview": "Közösségi előnézet",
-    "wouldSupport": "Támogatnád ezt a cikket?",
+    "wouldSupport": "Támogatnád ezt a tervezetet?",
     "voteDescription": "Szavazz, hogy jelezd, készen áll-e a nyilvános vitára. A közzétételig bármikor meggondolhatod magad.",
     "voteFooter": "A szerkesztési joggal rendelkezők valós időben látják a szavazatok alakulását.",
     "draftDiff": "Tervezet eltérései"
@@ -1303,9 +1356,68 @@
     "donationCheckFailed": "Még nem tudtuk ellenőrizni a fizetésedet. Amint a Stripe visszaigazolja, rögzítjük."
   },
   "ranks": {
-    "CITIZEN": "POLGÁR",
-    "SCRIBE": "ÍRNOK",
-    "TRIBUNE": "NÉPTRIBUN",
-    "ARCHON": "ARKHÓN"
+    "CITIZEN": "Polgár",
+    "SCRIBE": "Írnok",
+    "TRIBUNE": "Néptribun",
+    "ARCHON": "Arkhón"
+  },
+  "about": {
+    "titleBefore": "A megoldást közösen,",
+    "titleHighlight": "nyíltan formáljuk.",
+    "lead": "Hiszünk abban, hogy akik együtt élnek egy problémával, azok is formálhassák a megoldást – nyíltan, mindenki mással együtt. Ez az oldal elmondja, ki üzemelteti a platformot, miből működik, és hol tart most.",
+    "whatTitle": "Mi ez?",
+    "whatText": "Egy nyílt forráskódú civil platform, ahol bárki megnevezhet egy problémát, ötleteket gyűjthet, közös tervezetet írhat, és eldöntheti, hogyan lépjen: jogi úton, gazdasági nyomással, közvetlen cselekvéssel, szakpolitikai munkával, tájékoztató kampánnyal vagy tüntetéssel.",
+    "whoTitle": "Ki üzemelteti?",
+    "whoText": "A platformot a Wnagru Ltd. üzemelteti, egy Budapesten bejegyzett cég. A napi moderálást a platform adminisztrátorai végzik. A kód nyílt forráskódú, így bárki ellenőrizheti, hogyan működik.",
+    "fundingTitle": "Miből működik?",
+    "fundingText": "A közösség egyszeri adományaiból, amelyeket a Stripe dolgoz fel. Nincsenek szponzorok, akik megszabnák a napirendet. Az egy konkrét jogi ügyre vagy feladatra adott pénz elkülönül, és kifejezetten arra szól.",
+    "valuesTitle": "Mit képviselünk?",
+    "valuesText": "Egyenlőséget, önfejlesztést és bolygónk védelmét. Minden fióknak egy szavazata van, a hozzájárulások a minőségük és nem a mennyiségük miatt számítanak, a szabályok és a nyilvántartások pedig bárki számára olvashatók.",
+    "statusTitle": "Hol tartunk most?",
+    "statusText": "A Time to unite Earth korai szakaszban van. Nyíltan elmondjuk, mi működik már, és mi még nem.",
+    "worksTitle": "Már működik",
+    "works1": "Kihívások, javaslatok, ötletek, hozzászólások és szavazatok",
+    "works2": "Közös tervezetek módosítási kérelmekkel és teljes változattörténettel",
+    "works3": "Civil területenkénti hírnév nyilvános naplóval",
+    "works4": "Emberek és kihívások követése e-mailes értesítésekkel",
+    "works5": "A hat cselekvési eszköz korai változata és adományozás a Stripe-on keresztül",
+    "plannedTitle": "Még nem él",
+    "planned1": "A tervezetek szakértői értékelése",
+    "planned2": "Letéti kezelés és automatikus kifizetés a finanszírozott feladatoknál és jogi ügyeknél",
+    "planned3": "Cégek és márkák összerendelésének közösségi ellenőrzése",
+    "planned4": "Biztonságos csatorna bejelentőknek",
+    "contactTitle": "Kapcsolat",
+    "contactText": "Kérdésed, ötleted vagy aggályod van? Írj nekünk:",
+    "questionsBefore": "Sok gyakori kérdésre itt találsz választ:"
+  },
+  "ai": {
+    "button": "Kérdezd az AI-t",
+    "buttonTitle": "Használd a saját AI-asszisztensedet ehhez a kihíváshoz",
+    "providerLabel": "AI-asszisztens",
+    "tasks": {
+      "summarize": "Kihívás összefoglalása",
+      "idea": "Segíts ötletet írni",
+      "debate": "Érvek mellette és ellene",
+      "reviewDraft": "Tervezet átnézése"
+    },
+    "prompts": {
+      "summarize": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Foglald össze a problémát, hogy kiket érint, és az eddigi legerősebb ötleteket. Utána jelezd, mi az, ami még tisztázatlan vagy hiányzik.",
+      "idea": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Ötletet szeretnék javasolni hozzá. Előbb kérdezd meg, mire gondolok. Aztán segíts világos ötletté formálni: mi változzon és ki mit tegyen, miért, lehetőleg bizonyítékokkal alátámasztva, építő és semleges hangon.",
+      "debate": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról. Gyűjtsd össze a fő ötletek melletti és elleni legerősebb, tisztességes érveket, azokat is, amelyekkel sokan nem értenének egyet. Maradj kiegyensúlyozott, és ne foglalj állást.",
+      "reviewDraft": "Alább egy kihívás olvasható a Time to unite Earth nyílt civil platformról a jelenlegi tervezetével együtt. Nézd át a tervezetet: jelezd a homályos megfogalmazásokat, a hiányzó bizonyítékokat, az ellentmondásokat és a gyakorlati problémákat, és javasolj konkrét módosítási kérelmeket."
+    },
+    "copy": "Másolás AI-hoz",
+    "copied": "Kimásolva AI-hoz",
+    "note": "A saját AI-fiókodban nyílik meg. Erről az oldalról semmit nem küldünk el.",
+    "context": {
+      "description": "Leírás",
+      "ideas": "Legjobb ötletek",
+      "draft": "Jelenlegi tervezet",
+      "tags": "Címkék",
+      "votes": "{{ count }} szavazat",
+      "source": "Forrás"
+    },
+    "pasteNote": "A Gemini linkből nem tud promptot fogadni, ezért kimásoljuk neked. Utána illeszd be a Geminibe.",
+    "pasteDone": "Prompt kimásolva. Illeszd be a Geminibe."
   }
 }

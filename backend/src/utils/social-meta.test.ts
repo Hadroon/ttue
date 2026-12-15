@@ -34,8 +34,8 @@ describe("injectSocialMeta", () => {
 
   test("adds default tags, large share image and canonical for ordinary pages", async () => {
     const out = await render("/terms?ref=x");
-    expect(out).toContain("<title>Time to Unite Earth</title>");
-    expect(out).toContain('<meta property="og:title" content="Time to Unite Earth">');
+    expect(out).toContain("<title>Time to unite Earth</title>");
+    expect(out).toContain('<meta property="og:title" content="Time to unite Earth">');
     expect(out).toContain('<meta property="og:url" content="https://forum.example/terms?ref=x">');
     expect(out).toContain('<meta property="og:image" content="https://forum.example/og-image.png">');
     expect(out).toContain('<meta property="og:image:width" content="1200">');
@@ -50,7 +50,7 @@ describe("injectSocialMeta", () => {
   test("uses the challenge title, plain-text description and a canonical without section", async () => {
     results = [[challengeRow({ title: 'Clean "water"', description: "<p>Rivers are <b>polluted</b> &amp; dying.</p>" })], [], []];
     const out = await render("/c/7-clean-water?section=ideas");
-    expect(out).toContain('<meta property="og:title" content="Clean &quot;water&quot; | Time to Unite Earth">');
+    expect(out).toContain('<meta property="og:title" content="Clean &quot;water&quot; | Time to unite Earth">');
     expect(out).toContain('<meta property="og:description" content="Rivers are polluted &amp; dying.">');
     expect(out).toContain('<meta property="og:url" content="https://forum.example/c/7-clean-water?section=ideas">');
     expect(out).toContain('<meta property="og:type" content="article">');
@@ -72,17 +72,17 @@ describe("injectSocialMeta", () => {
     expect(snapshot).toContain('<a href="/challenges">');
   });
 
-  test("labels draft bill links", async () => {
+  test("labels draft links", async () => {
     results = [[challengeRow()]];
     const out = await render("/c/7?section=draft");
-    expect(out).toContain('content="Draft bill: Clean water | Time to Unite Earth"');
+    expect(out).toContain('content="Draft: Clean water | Time to unite Earth"');
   });
 
   test("points the canonical at the correct slug when the request slug is wrong or missing", async () => {
     results = [[challengeRow({ title: "Fertiliser runoff is polluting our river" })]];
     const wrong = await render("/c/12-old-title?section=draft");
     expect(wrong).toContain('<link rel="canonical" href="https://forum.example/c/12-fertiliser-runoff-is-polluting-our-river">');
-    expect(wrong).toContain('content="Draft bill: Fertiliser runoff is polluting our river | Time to Unite Earth"');
+    expect(wrong).toContain('content="Draft: Fertiliser runoff is polluting our river | Time to unite Earth"');
 
     results = [[challengeRow()]];
     expect(await render("/c/7")).toContain('<link rel="canonical" href="https://forum.example/c/7-clean-water">');
@@ -91,7 +91,7 @@ describe("injectSocialMeta", () => {
   test("still resolves a legacy challenge URL", async () => {
     results = [[challengeRow()]];
     const out = await render("/article-workbench?challengeId=7&section=draft");
-    expect(out).toContain('content="Draft bill: Clean water | Time to Unite Earth"');
+    expect(out).toContain('content="Draft: Clean water | Time to unite Earth"');
     expect(out).toContain('<link rel="canonical" href="https://forum.example/c/7-clean-water">');
   });
 
@@ -104,18 +104,18 @@ describe("injectSocialMeta", () => {
 
   test("falls back to defaults for an unknown challenge or invalid id", async () => {
     const unknown = await render("/c/999-gone");
-    expect(unknown).toContain('og:title" content="Time to Unite Earth"');
+    expect(unknown).toContain('og:title" content="Time to unite Earth"');
     expect(unknown).toContain('<link rel="canonical" href="https://forum.example/c/999">');
     expect(appRoot(unknown)).toBe("");
     const invalid = await render("/article-workbench?challengeId=abc");
-    expect(invalid).toContain('og:title" content="Time to Unite Earth"');
+    expect(invalid).toContain('og:title" content="Time to unite Earth"');
     expect(invalid).toContain('<link rel="canonical" href="https://forum.example/article-workbench">');
   });
 
   test("lists top challenges on the home and challenges pages", async () => {
     results = [[{ id: 3, title: "Clean water" }]];
     const home = appRoot(await render("/"));
-    expect(home).toContain("<h1>Time to Unite Earth</h1>");
+    expect(home).toContain("<h1>Time to unite Earth</h1>");
     expect(home).toContain('<a href="/c/3-clean-water">Clean water</a>');
 
     results = [[{ id: 3, title: "Clean water", description: "<p>Rivers</p>" }]];
@@ -126,7 +126,7 @@ describe("injectSocialMeta", () => {
   test("uses the profile bio for profile links", async () => {
     results = [[{ username: "ada", displayName: "Ada L.", bio: "Civic hacker" }]];
     const out = await render("/profile/ada");
-    expect(out).toContain('og:title" content="Ada L. on Time to Unite Earth"');
+    expect(out).toContain('og:title" content="Ada L. on Time to unite Earth"');
     expect(out).toContain('og:description" content="Civic hacker"');
   });
 

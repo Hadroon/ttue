@@ -219,7 +219,7 @@ async function loadProposal(proposalId: number) {
   return proposal;
 }
 
-/** A change proposal on a draft notifies the draft's creator. */
+/** A change request on a draft notifies the draft's creator. */
 export function notifyProposalSubmitted(proposalId: number): void {
   runInBackground("proposal", async () => {
     const proposal = await loadProposal(proposalId);

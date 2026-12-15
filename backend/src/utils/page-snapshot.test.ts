@@ -52,7 +52,7 @@ describe("renderChallengeSnapshot", () => {
     expect(html).toContain("<h2>Top ideas</h2><section><h3>Sand filters</h3>");
     expect(html).toContain("by @bob");
     expect(html).toContain("<p>Cheap &amp; simple</p>");
-    expect(html).toContain("<h2>Draft bill</h2><p>Section 1</p><p>Every town shall test its water.</p>");
+    expect(html).toContain("<h2>Draft</h2><p>Section 1</p><p>Every town shall test its water.</p>");
     expect(html).toContain('<a href="/challenges">');
     expect(html).toContain('style="max-width:760px;');
   });
@@ -60,7 +60,7 @@ describe("renderChallengeSnapshot", () => {
   test("omits empty idea and draft sections and caps long text", () => {
     const html = renderChallengeSnapshot(challenge({ description: "x".repeat(6000), tags: null }), [], null);
     expect(html).not.toContain("Top ideas");
-    expect(html).not.toContain("Draft bill");
+    expect(html).not.toContain("<h2>Draft</h2>");
     expect(html).not.toContain("Tags:");
     expect(html).toContain(`${"x".repeat(4999)}…`);
     expect(html).not.toContain("x".repeat(5000));
@@ -85,7 +85,7 @@ describe("renderChallengeSnapshot", () => {
     expect(html).toContain('<article lang="hu"><h1>Clean water</h1>');
     expect(html).toContain('<p style="color:#57606a" lang="en">Location: Budapest, Hungary</p>');
     expect(html).toContain('<h2 lang="en">Top ideas</h2>');
-    expect(html).toContain('<h2 lang="en">Draft bill</h2>');
+    expect(html).toContain('<h2 lang="en">Draft</h2>');
   });
 
   test("defaults to English, omits a worldwide location and escapes the place", () => {

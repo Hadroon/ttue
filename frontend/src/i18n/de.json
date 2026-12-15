@@ -41,7 +41,8 @@
     "supportUs": "Unterstütze uns",
     "terms": "Nutzungsbedingungen",
     "privacy": "Datenschutz",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "about": "Über uns"
   },
   "cookieBanner": {
     "label": "Cookie-Einwilligung",
@@ -79,10 +80,11 @@
     "termsAfter": " zu.",
     "signInFailed": "Anmeldung fehlgeschlagen",
     "confirmationEmailFailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden",
-    "resetEmailFailed": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden"
+    "resetEmailFailed": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden",
+    "benefit": "Kostenlos und schnell. Mit einem Konto kannst du Herausforderungen und Ideen posten, abstimmen, kommentieren und verfolgen, was dir wichtig ist."
   },
   "feedback": {
-    "title": "Hilf uns, timetounite.earth zu verbessern",
+    "title": "Hilf uns, Time to unite Earth zu verbessern",
     "thanks": "Danke!",
     "sentText": "Dein Feedback ist direkt bei unserem Kernteam angekommen.",
     "description": "Welche Funktionen oder Designänderungen würden diese Plattform für dich besser machen?",
@@ -235,7 +237,7 @@
   "home": {
     "titleLine1": "Unsere Zukunft gestalten,",
     "titleLine2": "gemeinsam und direkt.",
-    "leadHtml": "Damit unsere Gesellschaft die Reibungen überholter politischer Systeme und enger Unternehmensinteressen hinter sich lässt und in eine <strong>transparente Ära gemeinsamen Handelns</strong> eintritt. timetounite.earth ist eine <strong>Open-Source-Plattform</strong>, auf der <strong>jede Stimme</strong> ihren Platz hat. Statt Debatten hinter verschlossenen Türen setzen wir auf <strong>offene Ideen</strong> – damit der Weg zu einer besseren Welt, gegründet auf <strong>Gleichheit, Selbstentfaltung und den Schutz unseres Planeten</strong>, von uns allen gemeinsam gebaut wird. Ein gemeinsames Zuhause, ein gemeinsamer Weg und die Kraft, <strong>unsere Zukunft direkt zu gestalten</strong>.",
+    "leadHtml": "Time to unite Earth ist eine <strong>Open-Source-Plattform</strong>, auf der alle ein Problem benennen, gemeinsam mit anderen eine Lösung entwickeln und sie in die Tat umsetzen können. Ideen werden per Abstimmung gewichtet, Entwürfe entstehen öffentlich, und jede Änderung wird festgehalten. <strong>Keine verschlossenen Türen, keine Sponsoren, die die Agenda bestimmen.</strong> Getragen von Gleichheit, Selbstentfaltung und dem Schutz unseres Planeten.",
     "exploreChallenges": "Herausforderungen entdecken",
     "statsLabel": "Plattformstatistik",
     "statChallenges": "Herausforderungen & Vorschläge",
@@ -252,7 +254,7 @@
     "feedbackBadge": "Feedback",
     "feedbackText": "Welche Funktionen oder Designänderungen würden diese Plattform für dich besser machen? Schick dein Feedback direkt an unser Kernteam und gestalte unsere nächsten Updates mit.",
     "howTitle": "Vom Problem zum Bauplan, in fünf Schritten",
-    "howText": "Teile eine Herausforderung, entwickelt gemeinsam Lösungen und verfeinert sie öffentlich – bis ein Plan bereit ist, Entscheidungsträgern vorgelegt zu werden. Eine Prüfung durch Fachleute ist geplant.",
+    "howText": "Teile eine Herausforderung, entwickelt gemeinsam Lösungen und verfeinert sie öffentlich – bis ein Plan bereit ist, Entscheidungsträgern vorgelegt zu werden.",
     "howButton": "So funktioniert’s",
     "getInvolved": "Mach mit",
     "challengesIdeas": "Herausforderungen & Ideen",
@@ -260,15 +262,10 @@
     "seeAll": "Alle ansehen",
     "trust": "Vertrauen",
     "safeguards": "Qualität & Schutzmechanismen",
-    "badge1": "Vertrauen, offen verdient",
     "badge2": "Open Source, offen für Prüfung",
-    "badge3": "Standardmäßig transparent",
     "badge4": "Regeln und Protokolle, die alle lesen können",
     "badge5": "Nichts versteckt, nichts verkauft",
-    "badge6": "Ein Planet, ein Gespräch",
-    "badge7": "Eine gemeinsame Zukunft, gemeinsam gebaut",
     "badge8": "Ein Konto, eine Stimme",
-    "badge9": "Jede Stimme zählt gleich",
     "fineprint": "Gemacht, um durchdachte Beiträge hervorzuheben – nicht Masse.",
     "ctaTitle": "Bereit, etwas Besseres vorzuschlagen?",
     "ctaText": "Entwirf eine Herausforderung in wenigen Minuten, mit einfacher Anleitung."
@@ -300,17 +297,70 @@
     "other2Link": "Mach bei einer Herausforderung mit",
     "other2Text": "mit Ideen, Stimmen und Kommentaren",
     "other3Link": "Schick uns Feedback",
-    "other3Text": "dazu, was wir verbessern können"
+    "other3Text": "dazu, was wir verbessern können",
+    "earmarked": "Diese Spende unterstützt die Plattform selbst. Um einen bestimmten Rechtsfall oder eine Aufgabe zu finanzieren, nutze den Bereich „Aktionen“ der jeweiligen Herausforderung; dieses Geld ist dafür zweckgebunden."
   },
   "howItWorks": {
     "titleBefore": "Von der Herausforderung zum gemeinsamen Handeln,",
     "titleHighlight": "in fünf Schritten",
-    "lead": "Beginne mit einem echten Problem. Geh über Ideen, gemeinsames Entwerfen und Abstimmungen der Gemeinschaft – bis ein Bauplan bereit ist, den die Welt übernehmen kann. Eine Prüfung durch Fachleute ist geplant.",
+    "lead": "Beginne mit einem echten Problem. Geh über Ideen, gemeinsames Entwerfen und Abstimmungen der Gemeinschaft – bis ein Bauplan bereit ist, den die Welt übernehmen kann.",
     "joinChallenges": "Bei Herausforderungen mitmachen",
     "tryDemo": "Demo ausprobieren",
     "ctaTitle": "Bereit, von der Idee zur Wirkung zu kommen?",
-    "ctaText": "Mach bei einer Herausforderung mit, trage Fakten bei, entwirf einen Vorschlag und gewinne durchdachte Unterstützung.",
-    "addChallenge": "Herausforderung hinzufügen"
+    "ctaText": "Mach bei einer Herausforderung mit, trage Fakten bei, schreib am Entwurf mit und gewinne durchdachte Unterstützung.",
+    "addChallenge": "Herausforderung hinzufügen",
+    "steps": {
+      "challenge": {
+        "title": "Herausforderung stellen",
+        "text": "Beschreibe ein echtes Problem oder mach einen konkreten Vorschlag. Gib Thema, Ort, Sprache und Tags an, damit die richtigen Leute es finden."
+      },
+      "ideas": {
+        "title": "Über Ideen abstimmen",
+        "text": "Alle Angemeldeten können Ideen beitragen und darüber abstimmen. Die Stimmen bestimmen die Reihenfolge und bringen den Urheber:innen Reputation."
+      },
+      "draft": {
+        "title": "Gemeinsam entwerfen",
+        "text": "Die stärksten Ideen fließen in einen gemeinsamen Entwurf. Alle können eine Änderungsanfrage stellen; sie wird Wort für Wort verglichen und dann übernommen oder abgelehnt. Jede Version bleibt erhalten."
+      },
+      "support": {
+        "title": "Den Entwurf unterstützen",
+        "text": "Die Gemeinschaft zeigt, ob sie den Entwurf unterstützt oder ablehnt, sodass alle sehen, wie viel Rückhalt er hat."
+      },
+      "action": {
+        "title": "Aktiv werden",
+        "text": "Mitglieder empfehlen, wie die Änderung in die Welt kommt. Sobald ein Admin eine Aktion freigibt, werden ihre Werkzeuge in der Herausforderung aktiv."
+      }
+    },
+    "jumpTo": "Zu einem Schritt springen",
+    "stepsTitle": "Die fünf Schritte",
+    "stepLabel": "Schritt {{ step }}",
+    "faqTitle": "Häufige Fragen",
+    "faq": {
+      "who": {
+        "q": "Wer kann mitmachen?",
+        "a": "Lesen kann jede:r. Zum Posten, Kommentieren, Abstimmen und Folgen brauchst du ein kostenloses Konto und musst mindestens 16 Jahre alt sein. Jede Person darf ein Konto haben."
+      },
+      "fair": {
+        "q": "Wie bleibt die Abstimmung fair?",
+        "a": "Jedes Konto hat eine Stimme pro Beitrag, und über eigene Inhalte kannst du nicht abstimmen. Stimmen mit weiteren Konten zu manipulieren verstößt gegen die Nutzungsbedingungen. Wir bestätigen E-Mail-Adressen, prüfen aber keine Identität."
+      },
+      "reputation": {
+        "q": "Was ist Reputation, und was bedeuten die Ränge?",
+        "a": "Reputation erhältst du, wenn andere deine Herausforderungen, Ideen und Kommentare positiv bewerten. Sie wird pro Bürgerbereich erfasst und zeigt so, wo du dich einbringst. Deine Gesamtpunktzahl bestimmt deinen Rang: Bürger ab 0 Punkten, Schreiber ab 100, Tribun ab 500 und Archon ab 2.000. Ränge geben keine zusätzlichen Rechte. Jede Änderung steht in deinem öffentlichen Reputationsprotokoll; wer abgestimmt hat, bleibt privat."
+      },
+      "moderation": {
+        "q": "Wer moderiert, und was geben Admins frei?",
+        "a": "Administrator:innen der Plattform prüfen gemeldete Inhalte; diese bleiben bis zur Prüfung sichtbar. Admins geben auch frei, welche Aktion eine Herausforderung nutzt, und prüfen neue Rechtsfälle und Aufgaben der Bürger-Aufgabenbörse, bevor sie Spenden erhalten können. Eine Freigabe ist eine betriebliche Prüfung, keine Empfehlung."
+      },
+      "money": {
+        "q": "Wohin gehen Spenden?",
+        "a": "Spenden über die Seite „Unterstütze uns“ finanzieren den Betrieb der Plattform: Server, Entwicklung und Unabhängigkeit. Die Finanzierung eines Rechtsfalls oder einer Aufgabe ist davon getrennt und für genau diesen Fall oder diese Aufgabe zweckgebunden. Alle Zahlungen laufen über Stripe. Die Auszahlung an Anwält:innen oder an die Menschen, die die Arbeit erledigen, ist noch nicht automatisiert."
+      },
+      "experts": {
+        "q": "Prüfen Fachleute die Entwürfe?",
+        "a": "Noch nicht. Eine Prüfung durch Fachleute ist geplant. Bis dahin prägen die Ideen, Änderungsanfragen und Stimmen der Gemeinschaft die Entwürfe."
+      }
+    }
   },
   "demo": {
     "kicker": "Interaktive Demo",
@@ -329,11 +379,11 @@
       },
       "draft": {
         "title": "Gemeinsam entwerfen",
-        "hint": "Prüfe eine vorgeschlagene Änderung als Vergleich und übernimm oder verwirf sie."
+        "hint": "Prüfe eine Änderungsanfrage als Vergleich und übernimm oder verwirf sie."
       },
       "support": {
         "title": "Den Entwurf unterstützen",
-        "hint": "Unterstütze den entworfenen Artikel oder lehne ihn ab."
+        "hint": "Unterstütze den Entwurf oder lehne ihn ab."
       },
       "actions": {
         "title": "Aktiv werden",
@@ -403,13 +453,13 @@
     "communityVoted": "Die Gemeinschaft hat abgestimmt",
     "letCommunityVote": "Die Gemeinschaft abstimmen lassen",
     "voteTip": "Tipp: Klick noch einmal auf ▲, um deine Stimme zurückzunehmen.",
-    "draftLabel": "Artikelentwurf · Version {{ revision }}",
-    "proposalBy": "Vorschlag von @maya",
+    "draftLabel": "Entwurf · Version {{ revision }}",
+    "proposalBy": "Änderungsanfrage von @maya",
     "proposalCites": "zitiert eine Studie zum Wassereinzugsgebiet von 2024",
     "acceptMerge": "Annehmen & übernehmen",
     "reject": "Ablehnen",
     "merged": "Übernommen. Jede Version wird aufbewahrt, damit alle nachvollziehen können, wie sich der Text entwickelt hat.",
-    "rejected": "Abgelehnt. Der Vorschlag bleibt dokumentiert; alle können eine bessere Änderung vorschlagen.",
+    "rejected": "Abgelehnt. Die Änderungsanfrage bleibt dokumentiert; alle können eine bessere stellen.",
     "undo": "Rückgängig",
     "tallyLabel": "Unterstützung gegen Ablehnung",
     "supportCount": "dafür",
@@ -443,11 +493,11 @@
       "upvoted": "Stimme für „{{ title }}“ → +1 Rep. für @{{ author }}",
       "upvoteRemoved": "Stimme für „{{ title }}“ zurückgenommen → −1 Rep. für @{{ author }}",
       "communityVoted": "Die Gemeinschaft hat abgestimmt: +{{ boost }} für jede der anderen Ideen, die Reputation geht an die Personen, die sie eingereicht haben",
-      "merged": "Vorschlag von @maya übernommen – eine neue Version des Entwurfs wurde gespeichert",
-      "rejected": "Vorschlag von @maya abgelehnt – der Entwurf bleibt, wie er war",
+      "merged": "Änderungsanfrage von @maya übernommen – eine neue Version des Entwurfs wurde gespeichert",
+      "rejected": "Änderungsanfrage von @maya abgelehnt – der Entwurf bleibt, wie er war",
       "voteWithdrawn": "Deine Stimme zum Entwurf wurde zurückgenommen",
-      "youSupport": "Du unterstützt den entworfenen Artikel",
-      "youOppose": "Du lehnst den entworfenen Artikel ab",
+      "youSupport": "Du unterstützt den Entwurf",
+      "youOppose": "Du lehnst den Entwurf ab",
       "recommended": "Du hast empfohlen: {{ title }}",
       "recommendationRemoved": "Empfehlung zurückgenommen: {{ title }}",
       "approved": "Ein Admin hat freigegeben: {{ title }} – die Werkzeuge sind jetzt bei der Herausforderung verfügbar",
@@ -506,8 +556,9 @@
     "pageSelect": "Seite der Herausforderungen wählen",
     "noMatches": "Keine Herausforderung passt zu diesen Filtern.",
     "clearFilters": "Filter löschen",
-    "empty": "Noch keine Herausforderungen. Erstelle die erste!",
-    "loadingText": "Herausforderungen werden geladen..."
+    "empty": "Noch keine Herausforderungen. Fang mit einem Problem an, das du gut kennst; das Formular führt dich durch.",
+    "loadingText": "Herausforderungen werden geladen...",
+    "emptyCta": "Herausforderung hinzufügen"
   },
   "addChallenge": {
     "earth": "Erde",
@@ -522,7 +573,7 @@
     "kicker": "Neue Herausforderung",
     "titleBefore": "Benenne ein Problem.",
     "titleHighlight": "Lass es alle gemeinsam lösen.",
-    "leadHtml": "Jeder Bauplan beginnt mit einem klar beschriebenen Problem. Erzähl der Gemeinschaft, was schiefläuft, wen es betrifft und warum es wichtig ist – und öffne es dann für <strong>Ideen, Belege und Abstimmungen</strong>. Eine Prüfung durch Fachleute ist geplant.",
+    "leadHtml": "Jeder Bauplan beginnt mit einem klar beschriebenen Problem. Erzähl der Gemeinschaft, was schiefläuft, wen es betrifft und warum es wichtig ist – und öffne es dann für <strong>Ideen, Belege und Abstimmungen</strong>.",
     "basics": "Grundlagen",
     "basicsHint": "Das Wichtigste, das man zuerst in der Liste der Herausforderungen sieht.",
     "type": "Typ",
@@ -564,8 +615,9 @@
     "nextTitle": "Wie es weitergeht",
     "next1": "Deine Herausforderung wird veröffentlicht und ist offen für Ideen der Gemeinschaft.",
     "next2": "Mitwirkende ergänzen Fakten, Belege und Lösungsentwürfe.",
-    "next3": "Die stärksten Ideen werden über Änderungsvorschläge und Abstimmungen zu einem Entwurf ausgearbeitet. Eine Prüfung durch Fachleute ist geplant.",
-    "signInRequired": "Bitte melde dich an, um eine Herausforderung zu erstellen..."
+    "next3": "Die stärksten Ideen werden über Änderungsanfragen und Abstimmungen zu einem Entwurf ausgearbeitet.",
+    "signInRequired": "Bitte melde dich an, um eine Herausforderung zu erstellen...",
+    "topicHint": "Hilft beim Durchsuchen und Filtern von Herausforderungen."
   },
   "addIdea": {
     "submitFailed": "Die Idee konnte nicht eingereicht werden",
@@ -597,7 +649,7 @@
     "tip4Text": "Bau auf der Herausforderung auf, statt gegen andere Menschen zu argumentieren.",
     "next1": "Deine Idee wird der Herausforderung hinzugefügt und ist für alle sichtbar.",
     "next2": "Die Gemeinschaft kommentiert, ergänzt Belege und schlägt Verbesserungen vor.",
-    "next3": "Die stärksten Ideen fließen in den Entwurf der Herausforderung ein. Eine Prüfung durch Fachleute ist geplant.",
+    "next3": "Die stärksten Ideen fließen in den Entwurf der Herausforderung ein.",
     "signInRequired": "Bitte melde dich an, um eine Idee einzureichen..."
   },
   "authRequired": {
@@ -699,7 +751,7 @@
     "moreReputationFailed": "Weiterer Reputationsverlauf konnte nicht geladen werden.",
     "saveFailed": "Die Profiländerungen konnten nicht gespeichert werden.",
     "notificationSaveFailed": "Deine E-Mail-Benachrichtigungseinstellung konnte nicht gespeichert werden.",
-    "loading": "Bürgerausweis wird geladen",
+    "loading": "Profil wird geladen",
     "notFound": "Profil nicht gefunden",
     "connectionError": "Verbindungsfehler",
     "tryAgain": "Erneut versuchen",
@@ -755,11 +807,12 @@
     "loadingUpdates": "Neuigkeiten werden geladen...",
     "privateDetail": "Private Kontoangabe",
     "onlyYou": "Nur du kannst diese E-Mail-Adresse sehen.",
-    "civicIdentity": "Bürgeridentität",
+    "civicIdentity": "Öffentliches Profil",
     "displayName": "Anzeigename",
     "bio": "Über mich",
     "emailMe": "Schick mir E-Mails zu Antworten und zu Herausforderungen, denen ich folge",
-    "save": "Profil speichern"
+    "save": "Profil speichern",
+    "howReputationWorks": "So funktioniert Reputation"
   },
   "workbench": {
     "loadChallengeFailed": "Die Herausforderung konnte nicht geladen werden",
@@ -769,8 +822,8 @@
     "createDraftFailed": "Der Entwurf konnte nicht erstellt werden",
     "loadIdeasFailed": "Die Ideen konnten nicht geladen werden",
     "loadLinksFailed": "Die Links konnten nicht geladen werden",
-    "acceptFailed": "Der Vorschlag konnte nicht angenommen werden",
-    "rejectFailed": "Der Vorschlag konnte nicht abgelehnt werden",
+    "acceptFailed": "Die Änderungsanfrage konnte nicht angenommen werden",
+    "rejectFailed": "Die Änderungsanfrage konnte nicht abgelehnt werden",
     "voteFailed": "Deine Stimme konnte nicht gespeichert werden.",
     "structuralChanges": "Entwurf mit strukturellen Änderungen eingereicht.",
     "followAriaOne": "Dieser Herausforderung folgen ({{ count }} Follower)",
@@ -780,20 +833,20 @@
     "details": "Details der Herausforderung",
     "showChallenges": "Herausforderungen anzeigen: {{ label }}",
     "inPageNav": "Navigation auf der Seite",
-    "draftBill": "Gesetzentwurf",
-    "pendingOne": "{{ count }} offener Vorschlag",
-    "pendingOther": "{{ count }} offene Vorschläge",
+    "draftBill": "Entwurf",
+    "pendingOne": "{{ count }} offene Änderungsanfrage",
+    "pendingOther": "{{ count }} offene Änderungsanfragen",
     "links": "Links",
     "actions": "Aktionen",
     "loadingChallenge": "Herausforderung wird geladen...",
-    "emptyTitle": "Verfasse ausführliche Vorschläge mit Präzision.",
-    "emptyText": "Nutze die Werkstatt, um gut belegte Entwürfe zu erarbeiten und Versionen zu vergleichen, bevor sie die Gemeinschaft erreichen. Eine Prüfung durch Fachleute ist geplant.",
+    "emptyTitle": "Verfasse ausführliche Entwürfe mit Präzision.",
+    "emptyText": "Nutze die Werkstatt, um gut belegte Entwürfe zu erarbeiten und Versionen zu vergleichen, bevor sie die Gemeinschaft erreichen.",
     "editorPanel": "Editor",
     "draftWorkspace": "Entwurfswerkstatt",
     "draftWorkspaceText": "Formatiere Inhalte, belege sie mit Quellen und verfeinere deinen Text für die Veröffentlichung.",
     "draftMeta": "Erstellt von {{ creator }} • Zuletzt aktualisiert: {{ date }}",
-    "draftShareTitle": "Gesetzentwurf: {{ title }}",
-    "shareDraft": "Diesen Gesetzentwurf teilen",
+    "draftShareTitle": "Entwurf: {{ title }}",
+    "shareDraft": "Diesen Entwurf teilen",
     "doneEditing": "Bearbeitung beenden",
     "edit": "Bearbeiten",
     "paragraph": "Absatz",
@@ -803,10 +856,10 @@
     "noDraftHintHtml": "Klick auf <strong>Bearbeiten</strong>, um den ersten Entwurf zu schreiben, oder auf <strong>Stand speichern</strong>, um deine Arbeit zu sichern.",
     "formattingControls": "Formatierung",
     "clear": "Entfernen",
-    "articleEditor": "Artikel-Editor",
-    "editorPlaceholder": "Beginne mit dem Entwurf deines Artikels...",
-    "articlePreview": "Artikelvorschau",
-    "submitProposal": "Als Vorschlag einreichen",
+    "articleEditor": "Entwurfs-Editor",
+    "editorPlaceholder": "Beginne mit dem Schreiben des Entwurfs...",
+    "articlePreview": "Entwurfsvorschau",
+    "submitProposal": "Als Änderungsanfrage einreichen",
     "saveChanges": "Änderungen speichern",
     "revert": "Auf gespeicherten Stand zurücksetzen",
     "resetTemplate": "Auf Vorlage zurücksetzen",
@@ -814,18 +867,18 @@
     "diffPanel": "Vergleich",
     "liveDiff": "Live-Vergleich",
     "liveDiffText": "Sieh dir an, wie der Entwurf vom zuletzt gespeicherten Stand abweicht.",
-    "proposalBy": "Vorschlag von {{ name }}",
+    "proposalBy": "Änderungsanfrage von {{ name }}",
     "backToDiff": "Zurück zum Vergleich",
     "additions": "Hinzugefügt",
     "removals": "Entfernt",
     "unchanged": "Unverändert",
     "diffWords": "+{{ added }} / -{{ removed }} Wörter",
-    "editProposalAria": "Vorschlag vor dem Annehmen bearbeiten",
-    "noProposalDiff": "Keine Unterschiede zwischen Vorschlag und aktuellem Entwurf.",
+    "editProposalAria": "Änderungsanfrage vor dem Annehmen bearbeiten",
+    "noProposalDiff": "Keine Unterschiede zwischen Änderungsanfrage und aktuellem Entwurf.",
     "previewDiff": "Vergleich ansehen",
     "editBeforeAccept": "Vor dem Annehmen bearbeiten",
     "noDiff": "Keine Unterschiede gefunden. Bearbeite den Entwurf, um Änderungen zu sehen.",
-    "proposals": "Vorschläge",
+    "proposals": "Änderungsanfragen",
     "status": {
       "pending": "offen",
       "accepted": "angenommen",
@@ -838,7 +891,7 @@
     "loadingIdeas": "Ideen werden geladen...",
     "communityMood": "Stimmung der Gemeinschaft",
     "communityPreview": "Vorschau für die Gemeinschaft",
-    "wouldSupport": "Würdest du diesen Artikel unterstützen?",
+    "wouldSupport": "Würdest du diesen Entwurf unterstützen?",
     "voteDescription": "Stimme ab, um zu zeigen, ob der Text reif für die öffentliche Beratung ist. Du kannst deine Meinung bis zur Veröffentlichung jederzeit ändern.",
     "voteFooter": "Für Mitwirkende mit Bearbeitungsrechten werden die Stimmen in Echtzeit aktualisiert.",
     "draftDiff": "Vergleich zum Entwurf"
@@ -1303,9 +1356,68 @@
     "donationCheckFailed": "Wir konnten deine Zahlung noch nicht prüfen. Sie wird erfasst, sobald Stripe sie bestätigt."
   },
   "ranks": {
-    "CITIZEN": "BÜRGER",
-    "SCRIBE": "SCHREIBER",
-    "TRIBUNE": "TRIBUN",
-    "ARCHON": "ARCHON"
+    "CITIZEN": "Bürger",
+    "SCRIBE": "Schreiber",
+    "TRIBUNE": "Tribun",
+    "ARCHON": "Archon"
+  },
+  "about": {
+    "titleBefore": "Die Lösung gemeinsam",
+    "titleHighlight": "und offen gestalten.",
+    "lead": "Wir glauben: Wer mit einem Problem lebt, soll die Lösung mitgestalten können – offen und gemeinsam mit allen anderen. Hier erfährst du, wer die Plattform betreibt, wie sie finanziert wird und wo sie heute steht.",
+    "whatTitle": "Was es ist",
+    "whatText": "Eine Open-Source-Plattform für Bürgerbeteiligung, auf der alle ein Problem benennen, Ideen sammeln, einen gemeinsamen Entwurf schreiben und entscheiden können, wie sie handeln: rechtliche Schritte, wirtschaftlicher Druck, direkte Aktion, politische Arbeit, Informationskampagnen oder Proteste.",
+    "whoTitle": "Wer sie betreibt",
+    "whoText": "Betrieben wird die Plattform von der Wnagru Ltd., einem in Budapest, Ungarn, eingetragenen Unternehmen. Die tägliche Moderation übernehmen Administrator:innen der Plattform. Der Code ist Open Source, sodass alle prüfen können, wie sie funktioniert.",
+    "fundingTitle": "Wie sie finanziert wird",
+    "fundingText": "Durch einmalige Spenden aus der Gemeinschaft, abgewickelt über Stripe. Es gibt keine Sponsoren, die die Agenda bestimmen. Geld für einen bestimmten Rechtsfall oder eine Aufgabe wird getrennt geführt und ist dafür zweckgebunden.",
+    "valuesTitle": "Wofür wir stehen",
+    "valuesText": "Gleichheit, Selbstentfaltung und den Schutz unseres Planeten. Jedes Konto hat eine Stimme, Beiträge zählen nach Qualität statt Menge, und Regeln und Aufzeichnungen sind für alle lesbar.",
+    "statusTitle": "Wo wir heute stehen",
+    "statusText": "Time to unite Earth steht noch am Anfang. Wir sagen offen, was schon funktioniert und was noch nicht.",
+    "worksTitle": "Funktioniert jetzt",
+    "works1": "Herausforderungen, Vorschläge, Ideen, Kommentare und Abstimmungen",
+    "works2": "Gemeinsame Entwürfe mit Änderungsanfragen und vollständiger Versionsgeschichte",
+    "works3": "Reputation nach Bürgerbereich, mit öffentlichem Protokoll",
+    "works4": "Personen und Herausforderungen folgen, mit E-Mail-Updates",
+    "works5": "Frühe Versionen der sechs Aktionswerkzeuge und Spenden über Stripe",
+    "plannedTitle": "Noch nicht live",
+    "planned1": "Prüfung der Entwürfe durch Fachleute",
+    "planned2": "Treuhand und automatische Auszahlung für finanzierte Aufgaben und Rechtsfälle",
+    "planned3": "Gegenseitige Prüfung von Unternehmens- und Markenzuordnungen",
+    "planned4": "Ein sicherer Kanal für Whistleblower",
+    "contactTitle": "Kontakt",
+    "contactText": "Fragen, Ideen oder Bedenken? Schreib uns an",
+    "questionsBefore": "Viele häufige Fragen beantworten wir unter"
+  },
+  "ai": {
+    "button": "KI fragen",
+    "buttonTitle": "Nutze deinen eigenen KI-Assistenten für diese Herausforderung",
+    "providerLabel": "KI-Assistent",
+    "tasks": {
+      "summarize": "Herausforderung zusammenfassen",
+      "idea": "Hilf mir, eine Idee zu schreiben",
+      "debate": "Argumente dafür und dagegen",
+      "reviewDraft": "Entwurf prüfen"
+    },
+    "prompts": {
+      "summarize": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Fasse das Problem zusammen, wen es betrifft und die bisher stärksten Ideen. Zeig dann, was noch unklar ist oder fehlt.",
+      "idea": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Ich möchte eine Idee dazu vorschlagen. Frag mich zuerst, woran ich denke. Hilf mir dann, daraus eine klare Idee zu machen: was sich ändern soll und wer was tut, warum, wenn möglich mit Belegen, konstruktiv und neutral.",
+      "debate": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung. Nenne die stärksten fairen Argumente für und gegen die wichtigsten Ideen, auch Sichtweisen, denen viele widersprechen würden. Bleib ausgewogen und ergreif keine Partei.",
+      "reviewDraft": "Unten steht eine Herausforderung von Time to unite Earth, einer offenen Plattform für Bürgerbeteiligung, mit ihrem aktuellen Entwurf. Prüfe den Entwurf: Zeig unklare Formulierungen, fehlende Belege, Widersprüche und praktische Probleme auf und schlage konkrete Änderungsanfragen vor."
+    },
+    "copy": "Für KI kopieren",
+    "copied": "Für KI kopiert",
+    "note": "Öffnet sich in deinem eigenen KI-Konto. Von dieser Seite wird nichts gesendet.",
+    "context": {
+      "description": "Beschreibung",
+      "ideas": "Top-Ideen",
+      "draft": "Aktueller Entwurf",
+      "tags": "Tags",
+      "votes": "{{ count }} Stimmen",
+      "source": "Quelle"
+    },
+    "pasteNote": "Gemini kann keinen Prompt aus einem Link übernehmen, deshalb kopieren wir ihn für dich. Füge ihn dann in Gemini ein.",
+    "pasteDone": "Prompt kopiert. Füge ihn in Gemini ein."
   }
 }

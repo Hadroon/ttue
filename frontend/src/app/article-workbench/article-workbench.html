@@ -30,6 +30,7 @@
               [label]="t('share.share')"
               [ariaLabel]="t('challengeCard.share')">
             </app-share-button>
+            <app-ai-assist [resolveContext]="aiContext"></app-ai-assist>
           </div>
         </div>
         @if (followError()) {

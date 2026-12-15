@@ -16,6 +16,7 @@
         <div class="card-accent" aria-hidden="true"></div>
         <h2>{{ t('support.donateTitle') }}</h2>
         <p class="muted">{{ t('support.donateText') }}</p>
+        <p class="earmark-note">{{ t('support.earmarked') }}</p>
 
         <div class="amounts" role="group" [attr.aria-label]="t('support.amountLabel')">
           @for (amount of presets; track amount) {

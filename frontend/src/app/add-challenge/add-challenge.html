@@ -36,7 +36,7 @@
             </div>
 
             <div class="field-row two">
-              <mat-form-field appearance="outline">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
                 <mat-label>{{ t('addChallenge.topic') }}</mat-label>
                 <mat-select [ngModel]="challenge.category" (ngModelChange)="onCategoryChange($event)" name="category">
                   <mat-option [value]="">{{ t('addChallenge.none') }}</mat-option>
@@ -44,6 +44,7 @@
                     <mat-option [value]="category">{{ category | categoryLabel: lang }}</mat-option>
                   }
                 </mat-select>
+                <mat-hint>{{ t('addChallenge.topicHint') }}</mat-hint>
               </mat-form-field>
 
               <mat-form-field appearance="outline" subscriptSizing="dynamic">

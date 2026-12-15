@@ -41,7 +41,8 @@
     "supportUs": "Apóyanos",
     "terms": "Condiciones",
     "privacy": "Privacidad",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "about": "Acerca de"
   },
   "cookieBanner": {
     "label": "Consentimiento de cookies",
@@ -79,10 +80,11 @@
     "termsAfter": ".",
     "signInFailed": "Error al iniciar sesión",
     "confirmationEmailFailed": "No se pudo enviar el correo de confirmación",
-    "resetEmailFailed": "No se pudo enviar el correo de restablecimiento"
+    "resetEmailFailed": "No se pudo enviar el correo de restablecimiento",
+    "benefit": "Gratis y rápido. Con una cuenta puedes publicar desafíos e ideas, votar, comentar y seguir lo que te importa."
   },
   "feedback": {
-    "title": "Ayúdanos a mejorar timetounite.earth",
+    "title": "Ayúdanos a mejorar Time to unite Earth",
     "thanks": "¡Gracias!",
     "sentText": "Tus comentarios han llegado directamente a nuestro equipo principal.",
     "description": "¿Qué funciones o cambios de diseño harían que esta plataforma fuera mejor para ti?",
@@ -235,7 +237,7 @@
   "home": {
     "titleLine1": "Dando forma a nuestro futuro,",
     "titleLine2": "juntos y de forma directa.",
-    "leadHtml": "Para ayudar a nuestra sociedad a superar la fricción de sistemas políticos obsoletos y de estrechos intereses empresariales, entrando en una <strong>era transparente de acción colectiva</strong>. timetounite.earth es una <strong>plataforma de código abierto</strong> donde <strong>cada voz</strong> tiene su lugar. Sustituimos los debates a puerta cerrada por <strong>ideas abiertas</strong>, para que el camino hacia un mundo mejor, basado en <strong>la igualdad, la superación personal y el cuidado de nuestro planeta</strong>, lo construyamos entre todas las personas. Un hogar común, un viaje compartido y el poder de <strong>dar forma directamente a nuestro futuro</strong>.",
+    "leadHtml": "Time to unite Earth es una <strong>plataforma de código abierto</strong> donde cualquier persona puede señalar un problema, construir una solución con otras y convertirla en acción. Las ideas se ordenan por votos, los borradores se escriben a la vista de todos y cada cambio queda registrado. <strong>Sin puertas cerradas, sin patrocinadores que marquen la agenda.</strong> Basada en la igualdad, la superación personal y el cuidado de nuestro planeta.",
     "exploreChallenges": "Explorar desafíos",
     "statsLabel": "Estadísticas de la plataforma",
     "statChallenges": "desafíos y propuestas",
@@ -252,7 +254,7 @@
     "feedbackBadge": "Comentarios",
     "feedbackText": "¿Qué funciones o cambios de diseño harían que esta plataforma fuera mejor para ti? Envía tus comentarios directamente a nuestro equipo principal y ayúdanos a decidir las próximas mejoras.",
     "howTitle": "De un problema a un plan, en cinco pasos",
-    "howText": "Comparte un desafío, elabora soluciones en común y perfecciónalas a la vista de todos, hasta que haya un plan listo para presentar a quienes toman las decisiones. Está prevista una revisión por expertos.",
+    "howText": "Comparte un desafío, elabora soluciones en común y perfecciónalas a la vista de todos, hasta que haya un plan listo para presentar a quienes toman las decisiones.",
     "howButton": "Ver cómo funciona",
     "getInvolved": "Participa",
     "challengesIdeas": "Desafíos e ideas",
@@ -260,15 +262,10 @@
     "seeAll": "Ver todo",
     "trust": "Confianza",
     "safeguards": "Calidad y garantías",
-    "badge1": "Confianza ganada a la vista de todos",
     "badge2": "Código abierto, abierto al escrutinio",
-    "badge3": "Transparente por defecto",
     "badge4": "Reglas y registros que cualquiera puede leer",
     "badge5": "Nada oculto, nada vendido",
-    "badge6": "Un planeta, una conversación",
-    "badge7": "Un futuro común, construido entre todos",
     "badge8": "Una cuenta, una voz",
-    "badge9": "Todas las voces cuentan igual",
     "fineprint": "Pensado para premiar las contribuciones reflexivas, no el volumen.",
     "ctaTitle": "¿Quieres proponer algo mejor?",
     "ctaText": "Redacta un desafío en pocos minutos con una guía sencilla."
@@ -300,17 +297,70 @@
     "other2Link": "Participa en un desafío",
     "other2Text": "con ideas, votos y comentarios",
     "other3Link": "Envíanos tus comentarios",
-    "other3Text": "sobre qué mejorar"
+    "other3Text": "sobre qué mejorar",
+    "earmarked": "Esta donación apoya a la propia plataforma. Para financiar una acción legal o una tarea concreta, usa la sección «Acciones» de ese desafío; ese dinero se destina a ella."
   },
   "howItWorks": {
     "titleBefore": "Del desafío a la acción colectiva,",
     "titleHighlight": "en cinco pasos",
-    "lead": "Empieza con un problema real. Pasa por las ideas, la redacción colaborativa y las votaciones de la comunidad, hasta que haya un plan listo para que el mundo lo adopte. Está prevista una revisión por expertos.",
+    "lead": "Empieza con un problema real. Pasa por las ideas, la redacción colaborativa y las votaciones de la comunidad, hasta que haya un plan listo para que el mundo lo adopte.",
     "joinChallenges": "Participar en desafíos",
     "tryDemo": "Probar la demo",
     "ctaTitle": "¿Te animas a pasar de la idea al impacto?",
-    "ctaText": "Únete a un desafío, aporta datos, redacta una propuesta y reúne un apoyo reflexivo.",
-    "addChallenge": "Añadir desafío"
+    "ctaText": "Únete a un desafío, aporta datos, ayuda a redactar un borrador y reúne un apoyo reflexivo.",
+    "addChallenge": "Añadir desafío",
+    "steps": {
+      "challenge": {
+        "title": "Plantear un desafío",
+        "text": "Describe un problema real o presenta una propuesta concreta. Añade tema, lugar, idioma y etiquetas para que lo encuentren las personas adecuadas."
+      },
+      "ideas": {
+        "title": "Votar ideas",
+        "text": "Cualquier persona con sesión iniciada puede añadir ideas y votarlas. Los votos ordenan las ideas y dan reputación a quienes las proponen."
+      },
+      "draft": {
+        "title": "Redactar en común",
+        "text": "Las mejores ideas se incorporan a un borrador común. Cualquiera puede enviar una solicitud de cambio; se compara palabra por palabra y luego se acepta o se rechaza. Se guarda cada revisión."
+      },
+      "support": {
+        "title": "Apoyar el borrador",
+        "text": "La comunidad indica si apoya o rechaza el borrador, para que todos vean cuánto respaldo tiene."
+      },
+      "action": {
+        "title": "Pasar a la acción",
+        "text": "Los miembros recomiendan cómo llevar el cambio al mundo real. Cuando un admin aprueba una acción, sus herramientas se activan en el desafío."
+      }
+    },
+    "jumpTo": "Ir a un paso",
+    "stepsTitle": "Los cinco pasos",
+    "stepLabel": "Paso {{ step }}",
+    "faqTitle": "Preguntas frecuentes",
+    "faq": {
+      "who": {
+        "q": "¿Quién puede participar?",
+        "a": "Cualquiera puede leer la plataforma. Para publicar, comentar, votar o seguir necesitas una cuenta gratuita y tener al menos 16 años. Cada persona puede tener una sola cuenta."
+      },
+      "fair": {
+        "q": "¿Cómo se mantiene justa la votación?",
+        "a": "Cada cuenta tiene un voto por elemento y no puedes votar tu propio contenido. Usar otras cuentas para manipular votos incumple los Términos. Confirmamos las direcciones de correo, pero no verificamos la identidad."
+      },
+      "reputation": {
+        "q": "¿Qué es la reputación y qué significan los rangos?",
+        "a": "Ganas reputación cuando otras personas votan a favor de tus desafíos, ideas y comentarios. Se registra por ámbito cívico, así que muestra dónde contribuyes. Tu total fija tu rango: Ciudadano desde 0 puntos, Escriba desde 100, Tribuno desde 500 y Arconte desde 2000. Los rangos no dan poderes adicionales. Cada cambio aparece en tu registro público de reputación; quién votó sigue siendo privado."
+      },
+      "moderation": {
+        "q": "¿Quién modera y qué aprueban los admins?",
+        "a": "Los administradores de la plataforma revisan el contenido reportado, que sigue visible hasta la revisión. Los admins también aprueban qué acción usa un desafío y revisan las nuevas acciones legales y tareas del tablón de tareas cívicas antes de que puedan recibir donaciones. La aprobación es un control operativo, no un respaldo."
+      },
+      "money": {
+        "q": "¿Adónde va el dinero donado?",
+        "a": "Las donaciones de la página «Apóyanos» pagan el funcionamiento de la plataforma: servidores, desarrollo e independencia. Financiar una acción legal o una tarea es aparte y se destina a esa acción o tarea. Todos los pagos pasan por Stripe. El pago de los fondos a abogados o a quienes hacen el trabajo aún no está automatizado."
+      },
+      "experts": {
+        "q": "¿Revisan expertos los borradores?",
+        "a": "Todavía no. Está prevista una revisión por expertos. Hasta entonces, los borradores se forman con las ideas, las solicitudes de cambio y los votos de la comunidad."
+      }
+    }
   },
   "demo": {
     "kicker": "Demo interactiva",
@@ -329,11 +379,11 @@
       },
       "draft": {
         "title": "Redactar en común",
-        "hint": "Revisa un cambio propuesto como comparación y luego incorpóralo o recházalo."
+        "hint": "Revisa una solicitud de cambio como comparación y luego incorpórala o recházala."
       },
       "support": {
         "title": "Apoyar el borrador",
-        "hint": "Apoya el artículo redactado o manifiesta tu oposición."
+        "hint": "Apoya el borrador o manifiesta tu oposición."
       },
       "actions": {
         "title": "Pasar a la acción",
@@ -403,13 +453,13 @@
     "communityVoted": "La comunidad ha votado",
     "letCommunityVote": "Dejar votar a la comunidad",
     "voteTip": "Consejo: pulsa ▲ otra vez para quitar tu voto.",
-    "draftLabel": "Borrador del artículo · revisión {{ revision }}",
-    "proposalBy": "Propuesta de @maya",
+    "draftLabel": "Borrador · revisión {{ revision }}",
+    "proposalBy": "Solicitud de cambio de @maya",
     "proposalCites": "cita un estudio de 2024 sobre la cuenca",
     "acceptMerge": "Aceptar e incorporar",
     "reject": "Rechazar",
     "merged": "Incorporado. Cada revisión se conserva para que cualquiera pueda comprobar cómo cambió el texto.",
-    "rejected": "Rechazado. La propuesta queda registrada; cualquiera puede proponer un cambio mejor.",
+    "rejected": "Rechazada. La solicitud de cambio queda registrada; cualquiera puede enviar una mejor.",
     "undo": "Deshacer",
     "tallyLabel": "A favor o en contra",
     "supportCount": "a favor",
@@ -443,11 +493,11 @@
       "upvoted": "Voto a favor de «{{ title }}» → +1 rep. para @{{ author }}",
       "upvoteRemoved": "Voto retirado de «{{ title }}» → −1 rep. para @{{ author }}",
       "communityVoted": "La comunidad ha votado: +{{ boost }} en cada una de las otras ideas; la reputación va a quienes las propusieron",
-      "merged": "Propuesta de @maya incorporada: se ha registrado una nueva revisión del borrador",
-      "rejected": "Propuesta de @maya rechazada: el borrador no cambia",
+      "merged": "Solicitud de cambio de @maya incorporada: se ha registrado una nueva revisión del borrador",
+      "rejected": "Solicitud de cambio de @maya rechazada: el borrador no cambia",
       "voteWithdrawn": "Se ha retirado tu voto sobre el borrador",
-      "youSupport": "Apoyas el artículo redactado",
-      "youOppose": "Te opones al artículo redactado",
+      "youSupport": "Apoyas el borrador",
+      "youOppose": "Te opones al borrador",
       "recommended": "Has recomendado: {{ title }}",
       "recommendationRemoved": "Recomendación retirada: {{ title }}",
       "approved": "Un admin ha aprobado: {{ title }}. Sus herramientas ya están activas en el desafío",
@@ -506,8 +556,9 @@
     "pageSelect": "Elegir página de desafíos",
     "noMatches": "Ningún desafío coincide con estos filtros.",
     "clearFilters": "Borrar filtros",
-    "empty": "Todavía no hay desafíos. ¡Crea el primero!",
-    "loadingText": "Cargando desafíos..."
+    "empty": "Aún no hay desafíos. Empieza por un problema que conozcas bien; el formulario te guía.",
+    "loadingText": "Cargando desafíos...",
+    "emptyCta": "Añadir un desafío"
   },
   "addChallenge": {
     "earth": "Tierra",
@@ -522,7 +573,7 @@
     "kicker": "Nuevo desafío",
     "titleBefore": "Nombra un problema.",
     "titleHighlight": "Que todo el mundo ayude a resolverlo.",
-    "leadHtml": "Todo plan empieza con un problema bien descrito. Cuéntale a la comunidad qué va mal, a quién afecta y por qué importa, y ábrelo a <strong>ideas, pruebas y votos</strong>. Está prevista una revisión por expertos.",
+    "leadHtml": "Todo plan empieza con un problema bien descrito. Cuéntale a la comunidad qué va mal, a quién afecta y por qué importa, y ábrelo a <strong>ideas, pruebas y votos</strong>.",
     "basics": "Lo básico",
     "basicsHint": "Lo que la gente ve primero en la lista de desafíos.",
     "type": "Tipo",
@@ -564,8 +615,9 @@
     "nextTitle": "Qué pasa después",
     "next1": "Tu desafío se publica y queda abierto a las ideas de la comunidad.",
     "next2": "Quienes participan añaden datos, pruebas y borradores de soluciones.",
-    "next3": "Las mejores ideas se pulen en un borrador mediante propuestas de cambio y votaciones. Está prevista una revisión por expertos.",
-    "signInRequired": "Inicia sesión para crear un desafío..."
+    "next3": "Las mejores ideas se pulen en un borrador mediante solicitudes de cambio y votaciones.",
+    "signInRequired": "Inicia sesión para crear un desafío...",
+    "topicHint": "Ayuda a explorar y filtrar los desafíos."
   },
   "addIdea": {
     "submitFailed": "No se pudo enviar la idea",
@@ -597,7 +649,7 @@
     "tip4Text": "Construye sobre el desafío, no contra otras personas.",
     "next1": "Tu idea se añade al desafío y todo el mundo puede verla.",
     "next2": "La comunidad comenta, añade pruebas y sugiere mejoras.",
-    "next3": "Las mejores ideas alimentan el borrador del desafío. Está prevista una revisión por expertos.",
+    "next3": "Las mejores ideas alimentan el borrador del desafío.",
     "signInRequired": "Inicia sesión para enviar una idea..."
   },
   "authRequired": {
@@ -699,7 +751,7 @@
     "moreReputationFailed": "No se pudo cargar más historial de reputación.",
     "saveFailed": "No se pudieron guardar los cambios del perfil.",
     "notificationSaveFailed": "No se pudo guardar tu configuración de notificaciones por correo.",
-    "loading": "Cargando el pasaporte cívico",
+    "loading": "Cargando perfil",
     "notFound": "Perfil no encontrado",
     "connectionError": "Error de conexión",
     "tryAgain": "Reintentar",
@@ -755,11 +807,12 @@
     "loadingUpdates": "Cargando novedades...",
     "privateDetail": "Dato privado de la cuenta",
     "onlyYou": "Solo tú puedes ver esta dirección de correo.",
-    "civicIdentity": "Identidad cívica",
+    "civicIdentity": "Perfil público",
     "displayName": "Nombre visible",
     "bio": "Biografía",
     "emailMe": "Enviarme correos sobre respuestas y desafíos que sigo",
-    "save": "Guardar perfil"
+    "save": "Guardar perfil",
+    "howReputationWorks": "Cómo funciona la reputación"
   },
   "workbench": {
     "loadChallengeFailed": "No se pudo cargar el desafío",
@@ -769,8 +822,8 @@
     "createDraftFailed": "No se pudo crear el borrador",
     "loadIdeasFailed": "No se pudieron cargar las ideas",
     "loadLinksFailed": "No se pudieron cargar los enlaces",
-    "acceptFailed": "No se pudo aceptar la propuesta",
-    "rejectFailed": "No se pudo rechazar la propuesta",
+    "acceptFailed": "No se pudo aceptar la solicitud de cambio",
+    "rejectFailed": "No se pudo rechazar la solicitud de cambio",
     "voteFailed": "No se pudo guardar tu voto.",
     "structuralChanges": "Borrador enviado con cambios de estructura.",
     "followAriaOne": "Seguir este desafío ({{ count }} seguidor)",
@@ -780,20 +833,20 @@
     "details": "Detalles del desafío",
     "showChallenges": "Mostrar desafíos: {{ label }}",
     "inPageNav": "Navegación de la página",
-    "draftBill": "Borrador de ley",
-    "pendingOne": "{{ count }} propuesta pendiente",
-    "pendingOther": "{{ count }} propuestas pendientes",
+    "draftBill": "Borrador",
+    "pendingOne": "{{ count }} solicitud de cambio pendiente",
+    "pendingOther": "{{ count }} solicitudes de cambio pendientes",
     "links": "Enlaces",
     "actions": "Acciones",
     "loadingChallenge": "Cargando el desafío...",
-    "emptyTitle": "Redacta propuestas extensas con precisión.",
-    "emptyText": "Usa el taller para redactar borradores bien documentados y comparar revisiones antes de que lleguen al muro de la comunidad. Está prevista una revisión por expertos.",
+    "emptyTitle": "Redacta borradores extensos con precisión.",
+    "emptyText": "Usa el taller para redactar borradores bien documentados y comparar revisiones antes de que lleguen al muro de la comunidad.",
     "editorPanel": "Panel del editor",
     "draftWorkspace": "Espacio de redacción",
     "draftWorkspaceText": "Da formato al contenido, cita pruebas y pule tu texto antes de publicarlo.",
     "draftMeta": "Creado por {{ creator }} • Última actualización: {{ date }}",
-    "draftShareTitle": "Borrador de ley: {{ title }}",
-    "shareDraft": "Compartir este borrador de ley",
+    "draftShareTitle": "Borrador: {{ title }}",
+    "shareDraft": "Compartir este borrador",
     "doneEditing": "Terminar de editar",
     "edit": "Editar",
     "paragraph": "Párrafo",
@@ -803,10 +856,10 @@
     "noDraftHintHtml": "Pulsa <strong>Editar</strong> para empezar el primer borrador o <strong>Guardar instantánea</strong> para conservar tu trabajo.",
     "formattingControls": "Controles de formato",
     "clear": "Borrar",
-    "articleEditor": "Editor del artículo",
-    "editorPlaceholder": "Empieza a redactar tu artículo...",
-    "articlePreview": "Vista previa del artículo",
-    "submitProposal": "Enviar como propuesta",
+    "articleEditor": "Editor del borrador",
+    "editorPlaceholder": "Empieza a redactar el borrador...",
+    "articlePreview": "Vista previa del borrador",
+    "submitProposal": "Enviar como solicitud de cambio",
     "saveChanges": "Guardar cambios",
     "revert": "Volver a la instantánea",
     "resetTemplate": "Restablecer la plantilla",
@@ -814,18 +867,18 @@
     "diffPanel": "Panel de comparación",
     "liveDiff": "Comparación en directo",
     "liveDiffText": "Mira en qué se diferencia el borrador de la última instantánea guardada.",
-    "proposalBy": "Propuesta de {{ name }}",
+    "proposalBy": "Solicitud de cambio de {{ name }}",
     "backToDiff": "Volver a la comparación",
     "additions": "Añadidos",
     "removals": "Eliminados",
     "unchanged": "Sin cambios",
     "diffWords": "+{{ added }} / -{{ removed }} palabras",
-    "editProposalAria": "Editar la propuesta antes de aceptarla",
-    "noProposalDiff": "No hay diferencias entre la propuesta y el borrador actual.",
+    "editProposalAria": "Editar la solicitud de cambio antes de aceptarla",
+    "noProposalDiff": "No hay diferencias entre la solicitud de cambio y el borrador actual.",
     "previewDiff": "Vista previa de la comparación",
     "editBeforeAccept": "Editar antes de aceptar",
     "noDiff": "No se han detectado diferencias. Edita el borrador para ver los cambios.",
-    "proposals": "Propuestas",
+    "proposals": "Solicitudes de cambio",
     "status": {
       "pending": "pendiente",
       "accepted": "aceptada",
@@ -838,7 +891,7 @@
     "loadingIdeas": "Cargando ideas...",
     "communityMood": "Opinión de la comunidad",
     "communityPreview": "Vista previa para la comunidad",
-    "wouldSupport": "¿Apoyarías este artículo?",
+    "wouldSupport": "¿Apoyarías este borrador?",
     "voteDescription": "Vota para indicar que el texto está listo para el debate público. Puedes cambiar de opinión en cualquier momento antes de la publicación.",
     "voteFooter": "Los recuentos se actualizan en tiempo real para quienes tienen acceso de edición.",
     "draftDiff": "Comparación del borrador"
@@ -1303,9 +1356,68 @@
     "donationCheckFailed": "Todavía no hemos podido verificar tu pago. Se registrará en cuanto Stripe lo confirme."
   },
   "ranks": {
-    "CITIZEN": "CIUDADANO",
-    "SCRIBE": "ESCRIBA",
-    "TRIBUNE": "TRIBUNO",
-    "ARCHON": "ARCONTE"
+    "CITIZEN": "Ciudadano",
+    "SCRIBE": "Escriba",
+    "TRIBUNE": "Tribuno",
+    "ARCHON": "Arconte"
+  },
+  "about": {
+    "titleBefore": "Construir la solución juntos,",
+    "titleHighlight": "a la vista de todos.",
+    "lead": "Creemos que quienes viven un problema deben poder dar forma a la solución, abiertamente y con todos los demás. Esta página explica quién gestiona la plataforma, cómo se financia y en qué punto está.",
+    "whatTitle": "Qué es",
+    "whatText": "Una plataforma cívica de código abierto donde cualquiera puede señalar un problema, reunir ideas, redactar un borrador común y decidir cómo actuar: acción legal, presión económica, acción directa, trabajo político, campañas de información o protestas.",
+    "whoTitle": "Quién la gestiona",
+    "whoText": "La plataforma la opera Wnagru Ltd., una empresa registrada en Budapest, Hungría. La moderación diaria la realizan los administradores de la plataforma. El código es abierto, así que cualquiera puede comprobar cómo funciona.",
+    "fundingTitle": "Cómo se financia",
+    "fundingText": "Con donaciones puntuales de la comunidad, procesadas por Stripe. No hay patrocinadores que marquen la agenda. El dinero para una acción legal o una tarea concreta se mantiene aparte y se destina a ella.",
+    "valuesTitle": "Qué defendemos",
+    "valuesText": "La igualdad, la superación personal y el cuidado de nuestro planeta. Cada cuenta tiene un voto, las aportaciones cuentan por su calidad y no por su cantidad, y las reglas y registros están abiertos a todos.",
+    "statusTitle": "Dónde estamos hoy",
+    "statusText": "Time to unite Earth está en una fase temprana. Decimos abiertamente qué funciona y qué todavía no.",
+    "worksTitle": "Ya funciona",
+    "works1": "Desafíos, propuestas, ideas, comentarios y votos",
+    "works2": "Borradores comunes con solicitudes de cambio e historial completo de revisiones",
+    "works3": "Reputación por ámbito cívico, con registro público",
+    "works4": "Seguir a personas y desafíos, con avisos por correo",
+    "works5": "Primeras versiones de las seis herramientas de acción y donaciones con Stripe",
+    "plannedTitle": "Aún no disponible",
+    "planned1": "Revisión de los borradores por expertos",
+    "planned2": "Depósito en garantía y pagos automáticos para tareas y acciones legales financiadas",
+    "planned3": "Verificación entre pares de los vínculos entre empresas y marcas",
+    "planned4": "Un canal seguro para denunciantes",
+    "contactTitle": "Contacto",
+    "contactText": "¿Preguntas, ideas o dudas? Escríbenos a",
+    "questionsBefore": "Muchas preguntas habituales tienen respuesta en"
+  },
+  "ai": {
+    "button": "Preguntar a la IA",
+    "buttonTitle": "Usa tu propio asistente de IA con este desafío",
+    "providerLabel": "Asistente de IA",
+    "tasks": {
+      "summarize": "Resumir este desafío",
+      "idea": "Ayúdame a escribir una idea",
+      "debate": "Argumentos a favor y en contra",
+      "reviewDraft": "Revisar el borrador"
+    },
+    "prompts": {
+      "summarize": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Resume el problema, a quién afecta y las mejores ideas hasta ahora. Después señala qué sigue sin estar claro o falta.",
+      "idea": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Quiero proponer una idea. Primero pregúntame qué tengo en mente. Luego ayúdame a convertirla en una idea clara: qué debe cambiar y quién hace qué, por qué, con pruebas cuando sea posible, de forma constructiva y neutral.",
+      "debate": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta. Da los argumentos más sólidos y justos a favor y en contra de las ideas principales, incluidas posturas con las que mucha gente no estaría de acuerdo. Mantente equilibrado y no tomes partido.",
+      "reviewDraft": "A continuación hay un desafío de Time to unite Earth, una plataforma cívica abierta, con su borrador actual. Revisa el borrador: señala redacciones poco claras, pruebas que faltan, contradicciones y problemas prácticos, y sugiere solicitudes de cambio concretas."
+    },
+    "copy": "Copiar para la IA",
+    "copied": "Copiado para la IA",
+    "note": "Se abre en tu propia cuenta de IA. Desde este sitio no se envía nada.",
+    "context": {
+      "description": "Descripción",
+      "ideas": "Mejores ideas",
+      "draft": "Borrador actual",
+      "tags": "Etiquetas",
+      "votes": "{{ count }} votos",
+      "source": "Fuente"
+    },
+    "pasteNote": "Gemini no puede recibir un prompt desde un enlace, así que lo copiamos por ti. Después pégalo en Gemini.",
+    "pasteDone": "Prompt copiado. Pégalo en Gemini."
   }
 }

@@ -170,7 +170,7 @@
             }
             @case ('reputation') {
               <section class="tab-panel" role="tabpanel">
-                <div class="ledger-heading"><h3>{{ t('profile.ledgerTitle') }}</h3><p>{{ t('profile.ledgerText') }}</p></div>
+                <div class="ledger-heading"><h3>{{ t('profile.ledgerTitle') }}</h3><p>{{ t('profile.ledgerText') }} <a routerLink="/how-it-works" fragment="faq-reputation">{{ t('profile.howReputationWorks') }}</a></p></div>
                 @if (reputationEntries().length) {
                   <ol class="ledger-list">
                     @for (entry of reputationEntries(); track entry.id) {

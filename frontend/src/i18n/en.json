@@ -32,7 +32,7 @@
     "signOut": "Sign out",
     "addChallenge": "Add challenge",
     "openMenu": "Open menu",
-    "signInModalTitle": "Sign In",
+    "signInModalTitle": "Sign in",
     "signInModalMessage": "Sign in to participate in discussions and create proposals"
   },
   "footer": {
@@ -41,7 +41,8 @@
     "supportUs": "Support us",
     "terms": "Terms",
     "privacy": "Privacy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "about": "About"
   },
   "cookieBanner": {
     "label": "Cookie consent",
@@ -50,7 +51,7 @@
     "acceptAll": "Accept all"
   },
   "signin": {
-    "signInTitle": "Sign In",
+    "signInTitle": "Sign in",
     "createAccountTitle": "Create account",
     "resetPasswordTitle": "Reset password",
     "or": "or",
@@ -75,14 +76,15 @@
     "termsBefore": "By signing in you agree to our",
     "termsLink": "Terms of Use",
     "termsMiddle": "and",
-    "privacyLink": "Privacy Policy",
+    "privacyLink": "Privacy policy",
     "termsAfter": ".",
     "signInFailed": "Sign in failed",
     "confirmationEmailFailed": "Could not send the confirmation email",
-    "resetEmailFailed": "Could not send the reset email"
+    "resetEmailFailed": "Could not send the reset email",
+    "benefit": "Free and quick. With an account you can post challenges and ideas, vote, comment and follow what matters to you."
   },
   "feedback": {
-    "title": "Help us improve timetounite.earth",
+    "title": "Help us improve Time to unite Earth",
     "thanks": "Thank you!",
     "sentText": "Your feedback went straight to our core team.",
     "description": "What features or design changes would make this platform better for you?",
@@ -146,7 +148,7 @@
     "share": "Share this challenge",
     "voteFor": "Vote for {{ title }}",
     "proposedBy": "Proposed by",
-    "explore": "Explore Challenge"
+    "explore": "Explore challenge"
   },
   "share": {
     "share": "Share",
@@ -181,20 +183,20 @@
   "ideas": {
     "emptyTitle": "No ideas submitted yet",
     "emptyText": "Be the first to propose a solution for this challenge!",
-    "addIdea": "Add Idea",
+    "addIdea": "Add idea",
     "heading": "Ideas emerging from this challenge · {{ count }}",
     "status": "Status:",
     "statusAll": "All",
     "statusNew": "New",
-    "statusUnderReview": "Under Review",
-    "statusInDevelopment": "In Development",
+    "statusUnderReview": "Under review",
+    "statusInDevelopment": "In development",
     "statusImplemented": "Implemented",
     "sort": "Sort:",
     "sortVotes": "Most voted",
     "sortRecent": "Newest first",
     "sortOldest": "Oldest first",
     "sortTitle": "Alphabetical",
-    "leadingSolution": "Leading Solution",
+    "leadingSolution": "Leading solution",
     "share": "Share this idea",
     "viewDetails": "View details",
     "hideComments": "Hide comments",
@@ -235,7 +237,7 @@
   "home": {
     "titleLine1": "Shaping our future,",
     "titleLine2": "together and directly.",
-    "leadHtml": "To help our society move past the friction of obsolete political systems and narrow company interests, entering a <strong>transparent era of collective action</strong>. timetounite.earth is an <strong>open-source platform</strong> where <strong>every voice</strong> has a place. We replace closed-door debates with <strong>open ideas</strong>, ensuring that the path to a better world—rooted in <strong>equality, self-improvement, and the care of our planet</strong>—is built by all of us, together. A shared home, a common journey, and the power to <strong>shape our future directly</strong>.",
+    "leadHtml": "Time to unite Earth is an <strong>open-source platform</strong> where anyone can name a problem, shape a solution with others, and turn it into action. Ideas are ranked by votes, drafts are written in the open, and every change is on record. <strong>No closed doors, no sponsors setting the agenda.</strong> Built on equality, self-improvement and care for our planet.",
     "exploreChallenges": "Explore challenges",
     "statsLabel": "Platform stats",
     "statChallenges": "challenges & proposals",
@@ -252,7 +254,7 @@
     "feedbackBadge": "Feedback",
     "feedbackText": "What features or design changes would make this platform better for you? Send your feedback directly to our core team to shape our next updates.",
     "howTitle": "From a problem to a blueprint, in five steps",
-    "howText": "Share a challenge, draft solutions together and refine them in the open — until a plan is ready to put in front of decision-makers. Expert review is planned.",
+    "howText": "Share a challenge, draft solutions together and refine them in the open — until a plan is ready to put in front of decision-makers.",
     "howButton": "See how it works",
     "getInvolved": "Get involved",
     "challengesIdeas": "Challenges & Ideas",
@@ -260,15 +262,10 @@
     "seeAll": "See all",
     "trust": "Trust",
     "safeguards": "Quality & safeguards",
-    "badge1": "Trust earned in the open",
     "badge2": "Open source, open to scrutiny",
-    "badge3": "Transparent by default",
     "badge4": "Rules and records anyone can read",
     "badge5": "Nothing hidden, nothing sold",
-    "badge6": "One planet, one conversation",
-    "badge7": "A shared future, built together",
     "badge8": "One account, one vote",
-    "badge9": "Every voice, equal standing",
     "fineprint": "Designed to elevate thoughtful contributions — not volume.",
     "ctaTitle": "Ready to propose something better?",
     "ctaText": "Draft a challenge in minutes with simple guidance."
@@ -300,17 +297,70 @@
     "other2Link": "Join a challenge",
     "other2Text": "with ideas, votes and comments",
     "other3Link": "Send us feedback",
-    "other3Text": "on what to improve"
+    "other3Text": "on what to improve",
+    "earmarked": "This donation supports the platform itself. To fund a specific legal case or bounty-board task, use the Actions section of that challenge; that money is earmarked for it."
   },
   "howItWorks": {
     "titleBefore": "From challenge to collective action,",
     "titleHighlight": "in five steps",
-    "lead": "Start with a real-world problem. Move through ideas, collaborative drafting and community votes — until a blueprint is ready for the world to adopt. Expert review is planned.",
+    "lead": "Start with a real-world problem. Move through ideas, collaborative drafting and community votes — until a blueprint is ready for the world to adopt.",
     "joinChallenges": "Join challenges",
     "tryDemo": "Try the demo",
     "ctaTitle": "Ready to move from idea to impact?",
-    "ctaText": "Join a challenge, contribute facts, draft a proposal, and rally thoughtful support.",
-    "addChallenge": "Add a challenge"
+    "ctaText": "Join a challenge, contribute facts, help write a draft, and rally thoughtful support.",
+    "addChallenge": "Add a challenge",
+    "steps": {
+      "challenge": {
+        "title": "Raise a challenge",
+        "text": "Describe a real problem, or put forward a concrete proposal. Add a topic, place, language and tags so the right people find it."
+      },
+      "ideas": {
+        "title": "Vote on ideas",
+        "text": "Anyone signed in can add ideas and vote on them. Votes rank the ideas and earn reputation for their authors."
+      },
+      "draft": {
+        "title": "Draft together",
+        "text": "The strongest ideas are written into a shared draft. Anyone can send a change request; it is compared word by word, then merged or rejected. Every revision is kept."
+      },
+      "support": {
+        "title": "Back the draft",
+        "text": "The community says whether it supports or opposes the draft, so everyone can see how much backing it has."
+      },
+      "action": {
+        "title": "Take action",
+        "text": "Members recommend how to push the change into the real world. Once an admin approves an action, its tools go live on the challenge."
+      }
+    },
+    "jumpTo": "Jump to a step",
+    "stepsTitle": "The five steps",
+    "stepLabel": "Step {{ step }}",
+    "faqTitle": "Common questions",
+    "faq": {
+      "who": {
+        "q": "Who can take part?",
+        "a": "Anyone can read the platform. To post, comment, vote or follow, you need a free account, and you must be at least 16. Each person may have one account."
+      },
+      "fair": {
+        "q": "How is voting kept fair?",
+        "a": "Each account has one vote per item, and you can't vote on your own content. Using extra accounts to manipulate votes breaks the Terms. We confirm email addresses, but we don't verify identity."
+      },
+      "reputation": {
+        "q": "What is reputation, and what do ranks mean?",
+        "a": "You earn reputation when others upvote your challenges, ideas and comments. It is tracked per civic domain, so it shows where you contribute. Your total sets your rank: Citizen from 0 points, Scribe from 100, Tribune from 500 and Archon from 2,000. Ranks give no extra powers. Every change is listed in your public reputation ledger; who voted stays private."
+      },
+      "moderation": {
+        "q": "Who moderates, and what do admins approve?",
+        "a": "Platform administrators review reported content, which stays visible until the report is reviewed. Admins also approve which action a challenge uses, and check new legal cases and bounty-board tasks before they can receive donations. Approval is an operational check, not an endorsement."
+      },
+      "money": {
+        "q": "Where does donated money go?",
+        "a": "Donations on the Support page pay for running the platform: servers, development and staying independent. Funding a legal case or a bounty-board task is separate and earmarked for that case or task. All payments go through Stripe. Paying funds out to lawyers or to the people doing the work is not automated yet."
+      },
+      "experts": {
+        "q": "Do experts review the drafts?",
+        "a": "Not yet. Expert review is planned. Until then, drafts are shaped by the community's ideas, change requests and votes."
+      }
+    }
   },
   "demo": {
     "kicker": "Interactive demo",
@@ -329,11 +379,11 @@
       },
       "draft": {
         "title": "Draft together",
-        "hint": "Review a proposed edit as a diff, then merge or reject it."
+        "hint": "Review a change request as a diff, then merge or reject it."
       },
       "support": {
         "title": "Back the draft",
-        "hint": "Support or oppose the drafted article."
+        "hint": "Support or oppose the draft."
       },
       "actions": {
         "title": "Take action",
@@ -403,13 +453,13 @@
     "communityVoted": "Community has voted",
     "letCommunityVote": "Let the community vote",
     "voteTip": "Tip: click ▲ again to take your upvote back.",
-    "draftLabel": "Draft article · revision {{ revision }}",
-    "proposalBy": "Proposal by @maya",
+    "draftLabel": "Draft · revision {{ revision }}",
+    "proposalBy": "Change request by @maya",
     "proposalCites": "cites a 2024 watershed study",
     "acceptMerge": "Accept & merge",
     "reject": "Reject",
     "merged": "Merged. Every revision is kept so anyone can audit how the text evolved.",
-    "rejected": "Rejected. The proposal stays on record; anyone can propose a better edit.",
+    "rejected": "Rejected. The change request stays on record; anyone can send a better one.",
     "undo": "Undo",
     "tallyLabel": "Support versus oppose",
     "supportCount": "support",
@@ -443,11 +493,11 @@
       "upvoted": "Upvoted “{{ title }}” → +1 rep to @{{ author }}",
       "upvoteRemoved": "Upvote removed from “{{ title }}” → −1 rep to @{{ author }}",
       "communityVoted": "The community voted: +{{ boost }} on each of the other ideas, reputation flows to their authors",
-      "merged": "Proposal by @maya merged — a new draft revision was saved",
-      "rejected": "Proposal by @maya rejected — the draft stays as it was",
+      "merged": "Change request by @maya merged — a new draft revision was saved",
+      "rejected": "Change request by @maya rejected — the draft stays as it was",
       "voteWithdrawn": "Your vote on the draft was withdrawn",
-      "youSupport": "You support the drafted article",
-      "youOppose": "You oppose the drafted article",
+      "youSupport": "You support the draft",
+      "youOppose": "You oppose the draft",
       "recommended": "You recommended {{ title }}",
       "recommendationRemoved": "Recommendation for {{ title }} removed",
       "approved": "An admin approved {{ title }} — its tools are now live on the challenge",
@@ -506,8 +556,9 @@
     "pageSelect": "Select challenges page",
     "noMatches": "No challenges match these filters.",
     "clearFilters": "Clear filters",
-    "empty": "No challenges yet. Be the first to create one!",
-    "loadingText": "Loading challenges..."
+    "empty": "No challenges yet. Start with a problem you know well; the form guides you through it.",
+    "loadingText": "Loading challenges...",
+    "emptyCta": "Add a challenge"
   },
   "addChallenge": {
     "earth": "Earth",
@@ -522,7 +573,7 @@
     "kicker": "New challenge",
     "titleBefore": "Name a problem.",
     "titleHighlight": "Let everyone solve it.",
-    "leadHtml": "Every blueprint starts with a clearly described problem. Tell the community what is going wrong, who it affects and why it matters — then open it up for <strong>ideas, evidence and votes</strong>. Expert review is planned.",
+    "leadHtml": "Every blueprint starts with a clearly described problem. Tell the community what is going wrong, who it affects and why it matters — then open it up for <strong>ideas, evidence and votes</strong>.",
     "basics": "Basics",
     "basicsHint": "The essentials people see first in the challenge list.",
     "type": "Type",
@@ -549,8 +600,8 @@
     "tagsHint": "Tags make your challenge easier to find.",
     "add": "Add",
     "creating": "Creating...",
-    "createProposal": "Create Proposal",
-    "createChallenge": "Create Challenge",
+    "createProposal": "Create proposal",
+    "createChallenge": "Create challenge",
     "guidance": "Guidance",
     "strongTitle": "What makes a strong challenge",
     "tip1Title": "Be specific.",
@@ -564,8 +615,9 @@
     "nextTitle": "What happens next",
     "next1": "Your challenge goes live and is open for community ideas.",
     "next2": "Contributors add facts, evidence and draft solutions.",
-    "next3": "The strongest ideas are refined into a draft through change proposals and votes. Expert review is planned.",
-    "signInRequired": "Please sign in to create a challenge..."
+    "next3": "The strongest ideas are refined into a draft through change requests and votes.",
+    "signInRequired": "Please sign in to create a challenge...",
+    "topicHint": "Helps people browse and filter challenges."
   },
   "addIdea": {
     "submitFailed": "Failed to submit idea",
@@ -585,7 +637,7 @@
     "titleHint": "Name the change you propose.",
     "descriptionPlaceholder": "Describe your idea in detail. Include context, rationale, and potential impact.",
     "submitting": "Submitting...",
-    "submit": "Submit Idea",
+    "submit": "Submit idea",
     "strongTitle": "What makes a strong idea",
     "tip1Title": "Be concrete.",
     "tip1Text": "Say what should change and who does what.",
@@ -597,11 +649,11 @@
     "tip4Text": "Build on the challenge, not against other people.",
     "next1": "Your idea is added to the challenge for everyone to see.",
     "next2": "The community comments, adds evidence and suggests improvements.",
-    "next3": "The strongest ideas feed into the challenge's draft. Expert review is planned.",
+    "next3": "The strongest ideas feed into the challenge's draft.",
     "signInRequired": "Please sign in to submit an idea..."
   },
   "authRequired": {
-    "title": "Sign In Required",
+    "title": "Sign in required",
     "default": "Sign in to continue",
     "submitAChallenge": "Sign in to submit a challenge",
     "submitAnIdea": "Sign in to submit an idea",
@@ -699,7 +751,7 @@
     "moreReputationFailed": "More reputation history could not be loaded.",
     "saveFailed": "Profile changes could not be saved.",
     "notificationSaveFailed": "Your email notification setting could not be saved.",
-    "loading": "Loading civic passport",
+    "loading": "Loading profile",
     "notFound": "Profile not found",
     "connectionError": "Connection error",
     "tryAgain": "Try again",
@@ -755,11 +807,12 @@
     "loadingUpdates": "Loading updates...",
     "privateDetail": "Private account detail",
     "onlyYou": "Only you can see this email address.",
-    "civicIdentity": "Civic identity",
+    "civicIdentity": "Public profile",
     "displayName": "Display name",
     "bio": "Bio",
     "emailMe": "Email me about replies and challenges I follow",
-    "save": "Save profile"
+    "save": "Save profile",
+    "howReputationWorks": "How reputation works"
   },
   "workbench": {
     "loadChallengeFailed": "Failed to load challenge",
@@ -769,8 +822,8 @@
     "createDraftFailed": "Failed to create draft",
     "loadIdeasFailed": "Failed to load ideas",
     "loadLinksFailed": "Failed to load links",
-    "acceptFailed": "Failed to accept proposal",
-    "rejectFailed": "Failed to reject proposal",
+    "acceptFailed": "Failed to accept change request",
+    "rejectFailed": "Failed to reject change request",
     "voteFailed": "Could not save your vote.",
     "structuralChanges": "Draft submitted with structural changes.",
     "followAriaOne": "Follow this challenge ({{ count }} follower)",
@@ -780,21 +833,21 @@
     "details": "Challenge details",
     "showChallenges": "Show challenges: {{ label }}",
     "inPageNav": "In-page navigation",
-    "draftBill": "Draft bill",
-    "pendingOne": "{{ count }} pending proposal",
-    "pendingOther": "{{ count }} pending proposals",
+    "draftBill": "Draft",
+    "pendingOne": "{{ count }} pending change request",
+    "pendingOther": "{{ count }} pending change requests",
     "links": "Links",
     "actions": "Actions",
     "loadingChallenge": "Loading challenge...",
-    "emptyTitle": "Compose long-form proposals with precision.",
-    "emptyText": "Use the workbench to craft evidence-rich drafts and compare revisions before they reach the community feed. Expert review is planned.",
+    "emptyTitle": "Write long-form drafts with precision.",
+    "emptyText": "Use the workbench to craft evidence-rich drafts and compare revisions before they reach the community feed.",
     "editorPanel": "Editor panel",
     "draftWorkspace": "Draft workspace",
     "draftWorkspaceText": "Format content, cite evidence, and refine your narrative for publication.",
     "draftMeta": "Created by {{ creator }} • Last updated {{ date }}",
-    "draftShareTitle": "Draft bill: {{ title }}",
-    "shareDraft": "Share this draft bill",
-    "doneEditing": "Done Editing",
+    "draftShareTitle": "Draft: {{ title }}",
+    "shareDraft": "Share this draft",
+    "doneEditing": "Done editing",
     "edit": "Edit",
     "paragraph": "Paragraph",
     "quote": "Quote",
@@ -803,10 +856,10 @@
     "noDraftHintHtml": "Click <strong>Edit</strong> to start writing the first draft, or <strong>Save snapshot</strong> to persist your work.",
     "formattingControls": "Formatting controls",
     "clear": "Clear",
-    "articleEditor": "Article editor",
-    "editorPlaceholder": "Start drafting your article...",
-    "articlePreview": "Article preview",
-    "submitProposal": "Submit as proposal",
+    "articleEditor": "Draft editor",
+    "editorPlaceholder": "Start writing the draft...",
+    "articlePreview": "Draft preview",
+    "submitProposal": "Submit as change request",
     "saveChanges": "Save changes",
     "revert": "Revert to snapshot",
     "resetTemplate": "Reset to template",
@@ -814,18 +867,18 @@
     "diffPanel": "Diff panel",
     "liveDiff": "Live diff",
     "liveDiffText": "Inspect how the draft diverges from the last saved snapshot.",
-    "proposalBy": "Proposal by {{ name }}",
+    "proposalBy": "Change request by {{ name }}",
     "backToDiff": "Back to diff",
     "additions": "Additions",
     "removals": "Removals",
     "unchanged": "Unchanged",
     "diffWords": "+{{ added }} / -{{ removed }} words",
-    "editProposalAria": "Edit proposal before accepting",
-    "noProposalDiff": "No differences between proposal and current draft.",
+    "editProposalAria": "Edit change request before accepting",
+    "noProposalDiff": "No differences between the change request and the current draft.",
     "previewDiff": "Preview diff",
     "editBeforeAccept": "Edit before accept",
     "noDiff": "No differences detected. Make edits in the draft to see changes.",
-    "proposals": "Proposals",
+    "proposals": "Change requests",
     "status": {
       "pending": "pending",
       "accepted": "accepted",
@@ -838,7 +891,7 @@
     "loadingIdeas": "Loading ideas...",
     "communityMood": "Community mood",
     "communityPreview": "Community preview",
-    "wouldSupport": "Would you support this article?",
+    "wouldSupport": "Would you support this draft?",
     "voteDescription": "Vote to signal readiness for public deliberation. You can change your mind anytime before publication.",
     "voteFooter": "Voting tallies refresh in real time for collaborators with edit access.",
     "draftDiff": "Draft diff"
@@ -1084,11 +1137,11 @@
       "skillsRequired": "Skills required",
       "skills": {
         "electrician": "Electrician",
-        "softwareEngineer": "Software Engineer",
-        "heavyEquipment": "Heavy Equipment Operator",
-        "legalAdvisor": "Legal Advisor",
+        "softwareEngineer": "Software engineer",
+        "heavyEquipment": "Heavy equipment operator",
+        "legalAdvisor": "Legal advisor",
         "builder": "Builder",
-        "environmentalScientist": "Environmental Scientist",
+        "environmentalScientist": "Environmental scientist",
         "organiser": "Organiser"
       },
       "cost": "Estimated materials cost",
@@ -1105,7 +1158,7 @@
       "status": {
         "open": "Open",
         "funded": "Funded",
-        "inProgress": "In Progress",
+        "inProgress": "In progress",
         "verification": "Verification",
         "completed": "Completed"
       },
@@ -1303,9 +1356,68 @@
     "donationCheckFailed": "We could not check your payment yet. It will be recorded once Stripe confirms it."
   },
   "ranks": {
-    "CITIZEN": "CITIZEN",
-    "SCRIBE": "SCRIBE",
-    "TRIBUNE": "TRIBUNE",
-    "ARCHON": "ARCHON"
+    "CITIZEN": "Citizen",
+    "SCRIBE": "Scribe",
+    "TRIBUNE": "Tribune",
+    "ARCHON": "Archon"
+  },
+  "about": {
+    "titleBefore": "Shaping the fix together,",
+    "titleHighlight": "in the open.",
+    "lead": "We believe the people who live with a problem should be able to shape the fix, in the open, with everyone else. This page explains who runs the platform, how it is funded and where it stands.",
+    "whatTitle": "What it is",
+    "whatText": "An open-source civic platform where anyone can name a problem, gather ideas, write a shared draft and choose how to act on it: legal action, economic pressure, direct action, policy work, information campaigns or protests.",
+    "whoTitle": "Who runs it",
+    "whoText": "The platform is operated by Wnagru Ltd., a company registered in Budapest, Hungary. Day-to-day moderation is done by platform administrators. The code is open source, so anyone can check how it works.",
+    "fundingTitle": "How it is funded",
+    "fundingText": "Through one-time donations from the community, processed by Stripe. There are no sponsors deciding the agenda. Money given to a specific legal case or task is kept separate and earmarked for it.",
+    "valuesTitle": "What we stand for",
+    "valuesText": "Equality, self-improvement and care for our planet. Every account has one vote, contributions count for their quality rather than their volume, and the rules and records are open for anyone to read.",
+    "statusTitle": "Where we are today",
+    "statusText": "Time to unite Earth is at an early stage. We say openly what works and what doesn't yet.",
+    "worksTitle": "Working now",
+    "works1": "Challenges, proposals, ideas, comments and votes",
+    "works2": "Shared drafts with change requests and full revision history",
+    "works3": "Reputation by civic domain, with a public ledger",
+    "works4": "Following people and challenges, with email updates",
+    "works5": "Early versions of the six action tools, and donations through Stripe",
+    "plannedTitle": "Not live yet",
+    "planned1": "Expert review of drafts",
+    "planned2": "Escrow and automatic payouts for funded tasks and legal cases",
+    "planned3": "Peer verification of company and brand mappings",
+    "planned4": "A secure channel for whistleblowers",
+    "contactTitle": "Get in touch",
+    "contactText": "Questions, ideas or concerns? Write to us at",
+    "questionsBefore": "Many common questions are answered in"
+  },
+  "ai": {
+    "button": "Ask AI",
+    "buttonTitle": "Use your own AI assistant with this challenge",
+    "providerLabel": "AI assistant",
+    "tasks": {
+      "summarize": "Summarise this challenge",
+      "idea": "Help me write an idea",
+      "debate": "Show arguments for and against",
+      "reviewDraft": "Review the draft"
+    },
+    "prompts": {
+      "summarize": "Below is a challenge from Time to unite Earth, an open civic platform. Summarise the problem, who it affects and the strongest ideas so far. Then point out what is still unclear or missing.",
+      "idea": "Below is a challenge from Time to unite Earth, an open civic platform. I want to propose an idea for it. First ask me what I have in mind. Then help me shape it into a clear idea: say what should change and who does what, explain why, back it up with evidence where possible, and keep it constructive and neutral.",
+      "debate": "Below is a challenge from Time to unite Earth, an open civic platform. Give the strongest fair arguments for and against the main ideas, including views people might disagree with. Stay balanced and don't take sides.",
+      "reviewDraft": "Below is a challenge from Time to unite Earth, an open civic platform, with its current draft. Review the draft: point out unclear wording, missing evidence, contradictions and practical problems, and suggest concrete change requests."
+    },
+    "copy": "Copy for AI",
+    "copied": "Copied for AI",
+    "note": "Opens in your own AI account. Nothing is sent from this site.",
+    "context": {
+      "description": "Description",
+      "ideas": "Top ideas",
+      "draft": "Current draft",
+      "tags": "Tags",
+      "votes": "{{ count }} votes",
+      "source": "Source"
+    },
+    "pasteNote": "Gemini can't receive a prompt from a link, so we copy it for you. Then paste it into Gemini.",
+    "pasteDone": "Prompt copied. Paste it into Gemini."
   }
 }

@@ -176,6 +176,8 @@
   color: var(--accent);
   font-size: 11px;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
 }
 
 .identity-header h1 {

@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./privacy/privacy').then(({ Privacy }) => Privacy)
   },
   {
+    path: 'about',
+    loadComponent: () => import('./about/about').then(({ About }) => About)
+  },
+  {
     path: 'support',
     loadComponent: () => import('./support/support').then(({ Support }) => Support)
   },

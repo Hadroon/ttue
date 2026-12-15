@@ -1,0 +1,72 @@
+<ng-container *transloco="let t">
+<app-header></app-header>
+
+<main id="main" role="main">
+  <section class="hero">
+    <div class="container narrow">
+      <div class="kicker">{{ t('footer.about') }}</div>
+      <h1>{{ t('about.titleBefore') }} <span class="gradient-text">{{ t('about.titleHighlight') }}</span></h1>
+      <p class="lead">{{ t('about.lead') }}</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container narrow about-grid">
+      <article class="card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.whatTitle') }}</h2>
+        <p>{{ t('about.whatText') }}</p>
+        <a routerLink="/how-it-works">{{ t('header.howItWorks') }} →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.whoTitle') }}</h2>
+        <p>{{ t('about.whoText') }}</p>
+      </article>
+
+      <article class="card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.fundingTitle') }}</h2>
+        <p>{{ t('about.fundingText') }}</p>
+        <a routerLink="/support">{{ t('footer.supportUs') }} →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.valuesTitle') }}</h2>
+        <p>{{ t('about.valuesText') }}</p>
+      </article>
+
+      <article class="card wide">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.statusTitle') }}</h2>
+        <p>{{ t('about.statusText') }}</p>
+        <div class="status-grid">
+          <div>
+            <h3>{{ t('about.worksTitle') }}</h3>
+            <ul class="list works">
+              @for (n of works; track n) { <li>{{ t('about.works' + n) }}</li> }
+            </ul>
+          </div>
+          <div>
+            <h3>{{ t('about.plannedTitle') }}</h3>
+            <ul class="list planned">
+              @for (n of planned; track n) { <li>{{ t('about.planned' + n) }}</li> }
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide">
+        <div class="card-accent" aria-hidden="true"></div>
+        <h2>{{ t('about.contactTitle') }}</h2>
+        <p>{{ t('about.contactText') }} <a href="mailto:timetouniteearth@gmail.com">timetouniteearth&#64;gmail.com</a></p>
+        <p class="muted-small">{{ t('about.questionsBefore') }} <a routerLink="/how-it-works" fragment="faq-who">{{ t('howItWorks.faqTitle') }}</a>.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<app-footer />
+</ng-container>

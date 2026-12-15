@@ -10,6 +10,7 @@ h1 { font-size: 3rem; line-height: 1.05; letter-spacing: -.025em; margin: 0; }
 .donate-card .card-accent { background: linear-gradient(to right, #2563eb, #f59e0b); }
 .card h2 { font-size: 20px; letter-spacing: -.01em; margin: 0 0 8px; color: #0f172a; }
 .muted { color: #64748b; margin: 0 0 20px; }
+.earmark-note { margin: -8px 0 20px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; font-size: 14px; line-height: 1.5; }
 
 .support-section { padding: 24px 0 72px; }
 .support-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
