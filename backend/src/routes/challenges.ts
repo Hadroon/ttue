@@ -506,6 +506,75 @@ export async function handleGetChallenge(req: Request, challengeId: number): Pro
   }
 }
 
+// Update challenge title and description (creator only)
+export async function handleUpdateChallenge(req: Request, challengeId: number): Promise<Response> {
+  const authResult = await authenticate(req);
+  if (authResult instanceof Response) return authResult;
+  const limited = limitWrite(authResult.user.userId, "edit");
+  if (limited) return limited;
+
+  try {
+    const { title, description } = await req.json();
+
+    if (typeof title !== "string" || typeof description !== "string" || !title.trim() || !description.trim()) {
+      return new Response(
+        JSON.stringify({ error: "Title and description are required" }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const limitError = checkTextLimits({
+      Title: [title, TEXT_LIMITS.title],
+      Description: [description, TEXT_LIMITS.body],
+    });
+    if (limitError) return lengthError(limitError);
+
+    const [challenge] = await db
+      .select({ creatorId: challenges.creatorId, isMarked: challenges.isMarked })
+      .from(challenges)
+      .where(eq(challenges.id, challengeId))
+      .limit(1);
+
+    if (!challenge) {
+      return new Response(
+        JSON.stringify({ error: "Challenge not found" }),
+        { status: 404, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (challenge.creatorId !== authResult.user.userId) {
+      return new Response(
+        JSON.stringify({ error: "You don't have permission to edit this challenge" }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    if (challenge.isMarked) {
+      return new Response(
+        JSON.stringify({ error: "This content has been reviewed by a moderator and cannot be edited" }),
+        { status: 403, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const [updated] = await db
+      .update(challenges)
+      .set({ title: title.trim(), description, updatedAt: new Date() })
+      .where(eq(challenges.id, challengeId))
+      .returning({ id: challenges.id, title: challenges.title, description: challenges.description, updatedAt: challenges.updatedAt });
+
+    return new Response(
+      JSON.stringify(updated),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  } catch (error) {
+    console.error("Error updating challenge:", error);
+    return new Response(
+      JSON.stringify({ error: "Failed to update challenge" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+}
+
 // Get featured challenges (top 3 highest voted) with top idea and comments for each
 export async function handleGetFeaturedChallenge(req: Request): Promise<Response> {
   const authResult = await optionalAuth(req);

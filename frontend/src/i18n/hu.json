@@ -18,6 +18,8 @@
     "retry": "Újra",
     "backToHome": "Vissza a főoldalra",
     "saving": "Mentés...",
+    "save": "Mentés",
+    "saveFailed": "Nem sikerült menteni a módosításokat. Próbáld újra.",
     "showMore": "Több"
   },
   "header": {
@@ -125,6 +127,7 @@
   },
   "contentMenu": {
     "moreActions": "További műveletek",
+    "edit": "Szerkesztés",
     "report": "Jelentés",
     "signInToReport": "Jelentkezz be a jelentéshez"
   },

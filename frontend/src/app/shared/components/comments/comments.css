@@ -158,6 +158,16 @@
   margin-top: 12px;
 }
 
+.edit-box {
+  width: 100%;
+}
+
+.edit-error {
+  color: var(--color-error, #dc2626);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
 /* Empty State */
 .empty-state {
   text-align: center;

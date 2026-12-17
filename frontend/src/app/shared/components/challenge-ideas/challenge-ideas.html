@@ -70,11 +70,33 @@
               <app-content-actions-menu
                 contentType="idea"
                 [contentId]="idea.id"
-                [contentLabel]="idea.title">
+                [contentLabel]="idea.title"
+                [canEdit]="canEdit(idea)"
+                (edit)="startEdit(idea)">
               </app-content-actions-menu>
             </span>
           </div>
 
+          @if (editingId() === idea.id) {
+            <div class="idea-edit">
+              <input class="idea-edit-input" type="text" maxlength="200" required
+                [attr.aria-label]="t('addChallenge.title')"
+                [ngModel]="editTitle()" (ngModelChange)="editTitle.set($event)">
+              <textarea class="idea-edit-input" rows="5" maxlength="5000" required
+                [attr.aria-label]="t('addChallenge.description')"
+                [ngModel]="editDescription()" (ngModelChange)="editDescription.set($event)"></textarea>
+              @if (editError()) {
+                <p class="idea-edit-error" role="alert">{{ editError() }}</p>
+              }
+              <div class="idea-edit-actions">
+                <button type="button" class="btn ghost sm" (click)="cancelEdit()" [disabled]="editSaving()">{{ t('common.cancel') }}</button>
+                <button type="button" class="btn primary sm" (click)="saveEdit(idea)"
+                  [disabled]="!editTitle().trim() || !editDescription().trim() || editSaving()">
+                  {{ editSaving() ? t('common.saving') : t('common.save') }}
+                </button>
+              </div>
+            </div>
+          } @else {
           <div class="idea-card-body">
             <div class="idea-vote-row">
               <button class="vote-btn-mini" [class.voted]="idea.voted" (click)="onVoteIdea(idea.id)"
@@ -103,6 +125,7 @@
               </time>
             </div>
           </div>
+          }
 
           @if (isExpanded) {
             <div class="idea-card-actions">

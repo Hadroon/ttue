@@ -13,7 +13,7 @@ import { handleGetDonationConfig, handleCreateDonationSession, handleConfirmDona
 import { handleCreateIdea, handleGetIdeas, handleGetIdea, handleUpdateIdea, handleDeleteIdea } from "./routes/ideas";
 import { handleCreateComment, handleGetThreadComments, handleUpdateComment, handleDeleteComment, handleAcceptComment } from "./routes/comments";
 import { handleVoteIdea, handleVoteComment, handleGetIdeaVote } from "./routes/votes";
-import { handleGetChallenges, handleGetChallengeTags, handleCreateChallenge, handleVoteChallenge, handleGetChallenge, handleGetFeaturedChallenge, handleCreateChallengeDraft, handleGetChallengeDraft, handleUpdateChallengeDraft, handleGetChallengeDraftRevisions, handleGetDraftProposals, handleResolveDraftProposal } from "./routes/challenges";
+import { handleGetChallenges, handleGetChallengeTags, handleCreateChallenge, handleVoteChallenge, handleGetChallenge, handleUpdateChallenge, handleGetFeaturedChallenge, handleCreateChallengeDraft, handleGetChallengeDraft, handleUpdateChallengeDraft, handleGetChallengeDraftRevisions, handleGetDraftProposals, handleResolveDraftProposal } from "./routes/challenges";
 import { handleGetDraftVotes, handleVoteDraft } from "./routes/draft-votes";
 import { handleGetChallengeLinks, handleCreateChallengeLink, handleDeleteChallengeLink } from "./routes/challenge-links";
 import { handleGetChallengeActions, handleVoteChallengeAction, handleSetChallengeActionActivation } from "./routes/challenge-actions";
@@ -251,6 +251,10 @@ async function route(req: Request): Promise<Response> {
     if (url.pathname.match(/^\/api\/challenges\/\d+$/) && req.method === "GET") {
       const challengeId = parseInt(url.pathname.split("/")[3]);
       return handleGetChallenge(req, challengeId);
+    }
+    if (url.pathname.match(/^\/api\/challenges\/\d+$/) && req.method === "PUT") {
+      const challengeId = parseInt(url.pathname.split("/")[3]);
+      return handleUpdateChallenge(req, challengeId);
     }
     if (url.pathname.match(/^\/api\/challenges\/\d+\/comments$/) && req.method === "GET") {
       const challengeId = parseInt(url.pathname.split("/")[3]);

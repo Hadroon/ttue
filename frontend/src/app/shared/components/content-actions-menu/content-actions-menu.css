@@ -49,6 +49,10 @@
   transition: background 0.12s;
 }
 
+.cam-item:hover {
+  background: #f3f4f6;
+}
+
 .cam-item.report {
   color: #dc2626;
 }

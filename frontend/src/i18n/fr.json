@@ -18,6 +18,8 @@
     "retry": "Réessayer",
     "backToHome": "Retour à l'accueil",
     "saving": "Enregistrement...",
+    "save": "Enregistrer",
+    "saveFailed": "Impossible d'enregistrer tes modifications. Réessaie.",
     "showMore": "Afficher plus"
   },
   "header": {
@@ -125,6 +127,7 @@
   },
   "contentMenu": {
     "moreActions": "Plus d'actions",
+    "edit": "Modifier",
     "report": "Signaler",
     "signInToReport": "Connecte-toi pour signaler"
   },

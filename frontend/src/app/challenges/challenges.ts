@@ -282,6 +282,7 @@ export class Challenges implements OnInit {
       title: idea.title,
       description: idea.content,
       author: idea.authorDisplayName || idea.authorUsername || this.transloco.translate('common.unknown'),
+      authorId: idea.authorId,
       authorUsername: idea.authorUsername,
       votes: idea.score,
       voted: idea.voted,
@@ -296,6 +297,7 @@ export class Challenges implements OnInit {
     return {
       id: comment.id.toString(),
       author: comment.authorDisplayName || comment.authorUsername || this.transloco.translate('common.unknown'),
+      authorId: comment.authorId,
       authorUsername: comment.authorUsername,
       authorRole: undefined, // Not available
       content: comment.content,

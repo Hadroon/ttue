@@ -18,6 +18,8 @@
     "retry": "Retry",
     "backToHome": "Back to home",
     "saving": "Saving...",
+    "save": "Save",
+    "saveFailed": "Couldn't save your changes. Please try again.",
     "showMore": "Show more"
   },
   "header": {
@@ -125,6 +127,7 @@
   },
   "contentMenu": {
     "moreActions": "More actions",
+    "edit": "Edit",
     "report": "Report",
     "signInToReport": "Sign in to report"
   },

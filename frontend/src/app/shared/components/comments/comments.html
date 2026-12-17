@@ -85,7 +85,9 @@
                 <app-content-actions-menu
                   contentType="comment"
                   [contentId]="comment.id"
-                  [contentLabel]="t('comments.commentBy', { author: comment.author })">
+                  [contentLabel]="t('comments.commentBy', { author: comment.author })"
+                  [canEdit]="canEdit(comment)"
+                  (edit)="startEdit(comment)">
                 </app-content-actions-menu>
               </span>
             </div>
@@ -99,7 +101,7 @@
                 </button>
               </div>
               <div class="comment-body">
-                <p>{{ comment.content }}</p>
+                <ng-container *ngTemplateOutlet="commentBody; context: { $implicit: comment }"></ng-container>
               </div>
             </div>
 
@@ -155,14 +157,23 @@
                           }
                           <span class="comment-time">{{ reply.createdAt | timeAgo: lang }}</span>
                         </div>
-                        <app-share-button
-                          [title]="t('comments.replyBy', { author: reply.author })"
-                          [text]="reply.content"
-                          [path]="sharePathFor(reply.challengeId)"
-                          [queryParams]="{ section: shareSection }"
-                          [fragment]="shareFragment ?? 'comment-' + reply.id"
-                          [ariaLabel]="t('comments.shareReply')">
-                        </app-share-button>
+                        <span class="share-tools">
+                          <app-share-button
+                            [title]="t('comments.replyBy', { author: reply.author })"
+                            [text]="reply.content"
+                            [path]="sharePathFor(reply.challengeId)"
+                            [queryParams]="{ section: shareSection }"
+                            [fragment]="shareFragment ?? 'comment-' + reply.id"
+                            [ariaLabel]="t('comments.shareReply')">
+                          </app-share-button>
+                          <app-content-actions-menu
+                            contentType="comment"
+                            [contentId]="reply.id"
+                            [contentLabel]="t('comments.replyBy', { author: reply.author })"
+                            [canEdit]="canEdit(reply)"
+                            (edit)="startEdit(reply)">
+                          </app-content-actions-menu>
+                        </span>
                       </div>
 
                       <div class="comment-main">
@@ -174,7 +185,7 @@
                           </button>
                         </div>
                         <div class="comment-body">
-                          <p>{{ reply.content }}</p>
+                          <ng-container *ngTemplateOutlet="commentBody; context: { $implicit: reply }"></ng-container>
                         </div>
                       </div>
                     </div>
@@ -204,4 +215,30 @@
     }
   }
 </div>
+
+<ng-template #commentBody let-c>
+  @if (editingId() === c.id) {
+    <div class="edit-box">
+      <textarea
+        [ngModel]="editText()"
+        (ngModelChange)="editText.set($event)"
+        [attr.aria-label]="t('contentMenu.edit')"
+        rows="3"
+        maxlength="2000"
+        appAutofocus
+        class="comment-textarea"></textarea>
+      @if (editError()) {
+        <p class="edit-error" role="alert">{{ editError() }}</p>
+      }
+      <div class="comment-actions">
+        <button class="btn ghost sm" (click)="cancelEdit()" [disabled]="editSaving()">{{ t('common.cancel') }}</button>
+        <button class="btn primary sm" (click)="saveEdit(c.id)" [disabled]="!editText().trim() || editSaving()">
+          {{ editSaving() ? t('common.saving') : t('common.save') }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <p>{{ c.content }}</p>
+  }
+</ng-template>
 </ng-container>

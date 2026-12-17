@@ -11,6 +11,8 @@ import { AuthGuardService } from '../shared/services/auth-guard.service';
 import { ChallengeIdeas } from '../shared/components/challenge-ideas/challenge-ideas';
 import { Comments, CommentSort } from '../shared/components/comments/comments';
 import { ShareButton } from '../shared/components/share-button/share-button';
+import { ContentActionsMenu } from '../shared/components/content-actions-menu/content-actions-menu';
+import { RichTextEditor } from '../shared/components/rich-text-editor/rich-text-editor';
 import { Actions } from './actions/actions';
 import { ChallengeLinks } from './links/challenge-links';
 import { Idea as BaseIdea, Comment as BaseComment } from '../shared/models/baseModels';
@@ -40,7 +42,7 @@ interface RevisionSnapshot {
 @Component({
   selector: 'app-article-workbench',
   standalone: true,
-  imports: [TranslocoDirective, CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, AiAssist, Actions, ChallengeLinks],
+  imports: [TranslocoDirective, CommonModule, FormsModule, MatTabsModule, Header, Footer, ChallengeIdeas, Comments, ShareButton, AiAssist, Actions, ChallengeLinks, ContentActionsMenu, RichTextEditor],
   templateUrl: './article-workbench.html',
   styleUrl: './article-workbench.css'
 })
@@ -103,6 +105,23 @@ export class ArticleWorkbench implements AfterViewInit {
   readonly challenge: WritableSignal<Challenge | null> = signal(null);
   readonly loadingChallenge: WritableSignal<boolean> = signal(false);
   readonly challengeError: WritableSignal<string | null> = signal(null);
+
+  // Editing the challenge itself (its creator only)
+  readonly editingChallenge: WritableSignal<boolean> = signal(false);
+  readonly challengeEditTitle: WritableSignal<string> = signal('');
+  readonly challengeEditDescription: WritableSignal<string> = signal('');
+  readonly challengeEditSaving: WritableSignal<boolean> = signal(false);
+  readonly challengeEditError: WritableSignal<string | null> = signal(null);
+  readonly canEditChallenge = computed(() => {
+    const c = this.challenge();
+    const user = this.authService.currentUser();
+    return !!c && !!user && c.creatorId != null && c.creatorId === user.id && !c.isMarked;
+  });
+  readonly canSaveChallengeEdit = computed(() =>
+    !this.challengeEditSaving() &&
+    this.challengeEditTitle().trim().length > 0 &&
+    this.stripHtml(this.challengeEditDescription()).length > 0
+  );
   readonly sharePath = computed(() => challengePath(this.challengeId() ?? '', this.challenge()?.title));
   // Clickable details under the title; each opens /challenges filtered by that value
   /** What the "Ask AI" menu hands to the user's own assistant: the challenge, top ideas and draft. */
@@ -164,6 +183,7 @@ export class ArticleWorkbench implements AfterViewInit {
       title: idea.title,
       description: idea.content || '',
       author: idea.authorDisplayName || idea.authorUsername || this.transloco.translate('common.anonymous'),
+      authorId: idea.authorId,
       authorUsername: idea.authorUsername,
       votes: idea.score,
       voted: idea.voted,
@@ -602,6 +622,60 @@ export class ArticleWorkbench implements AfterViewInit {
     this.router.navigate(['/add-idea'], extras);
   }
 
+  startChallengeEdit(): void {
+    const c = this.challenge();
+    if (!c) {
+      return;
+    }
+    this.challengeEditTitle.set(c.title);
+    this.challengeEditDescription.set(c.description);
+    this.challengeEditError.set(null);
+    this.editingChallenge.set(true);
+    this.scrollToSection('challenge');
+  }
+
+  cancelChallengeEdit(): void {
+    this.editingChallenge.set(false);
+    this.challengeEditError.set(null);
+  }
+
+  saveChallengeEdit(): void {
+    const id = this.challengeId();
+    if (id == null || !this.canSaveChallengeEdit()) {
+      return;
+    }
+    this.challengeEditSaving.set(true);
+    this.challengeEditError.set(null);
+    this.apiService.updateChallenge(id, {
+      title: this.challengeEditTitle().trim(),
+      description: this.challengeEditDescription(),
+    }).subscribe({
+      next: (updated) => {
+        this.challenge.update(c => c && { ...c, title: updated.title, description: updated.description, updatedAt: updated.updatedAt });
+        this.syncChallengeUrl(id, updated.title);
+        this.challengeEditSaving.set(false);
+        this.editingChallenge.set(false);
+      },
+      error: () => {
+        this.challengeEditSaving.set(false);
+        this.challengeEditError.set(this.transloco.translate('common.saveFailed'));
+      }
+    });
+  }
+
+  onIdeaUpdated(change: { id: string; title: string; description: string }): void {
+    const numId = Number(change.id);
+    this.ideas.update(list =>
+      list.map(idea => idea.id === numId ? { ...idea, title: change.title, content: change.description } : idea)
+    );
+  }
+
+  onCommentUpdated(change: { id: string; content: string }): void {
+    this.challengeComments.update(list =>
+      list.map(c => c.id === change.id ? { ...c, content: change.content } : c)
+    );
+  }
+
   onVoteIdea(ideaId: string): void {
     if (!this.authGuard.requireAuth('authRequired.voteOnThisIdea')) {
       return;
@@ -774,6 +848,7 @@ export class ArticleWorkbench implements AfterViewInit {
         const mapped: BaseComment[] = res.comments.map(c => ({
           id: String(c.id),
           author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
+          authorId: c.authorId,
           authorUsername: c.authorUsername,
           content: c.content,
           createdAt: new Date(c.createdAt || c.created_at || Date.now()),

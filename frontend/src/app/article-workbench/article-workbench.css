@@ -1264,3 +1264,43 @@
 .challenge-header .challenge-tags .challenge-place {
   margin: 0;
 }
+
+/* Editing the challenge (creator only) */
+.challenge-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.challenge-edit-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.challenge-edit-title {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border, #d1d5db);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.challenge-edit-title:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(110, 168, 255, 0.2);
+}
+
+.challenge-edit-error {
+  color: var(--color-error, #dc2626);
+  margin: 0;
+}
+
+.challenge-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}

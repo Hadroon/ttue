@@ -174,6 +174,7 @@ export async function handleGetThreadComments(req: Request, thread: CommentThrea
       ideaId: comments.ideaId,
       challengeId: comments.challengeId,
       draftId: comments.draftId,
+      authorId: comments.authorId,
       parentId: comments.parentId,
       score: comments.score,
       isAccepted: comments.isAccepted,

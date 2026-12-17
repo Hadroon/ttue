@@ -11,6 +11,11 @@
 
   @if (isOpen) {
     <div class="cam-dropdown" role="menu">
+      @if (canEdit) {
+        <button class="cam-item" role="menuitem" (click)="onEdit($event)">
+          ✎ {{ t('contentMenu.edit') }}
+        </button>
+      }
       @if (isLoggedIn) {
         <button class="cam-item report" role="menuitem" (click)="openFlagModal($event)">
           ⚑ {{ t('contentMenu.report') }}

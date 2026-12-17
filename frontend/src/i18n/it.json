@@ -18,6 +18,8 @@
     "retry": "Riprova",
     "backToHome": "Torna alla home",
     "saving": "Salvataggio...",
+    "save": "Salva",
+    "saveFailed": "Impossibile salvare le modifiche. Riprova.",
     "showMore": "Mostra altro"
   },
   "header": {
@@ -125,6 +127,7 @@
   },
   "contentMenu": {
     "moreActions": "Altre azioni",
+    "edit": "Modifica",
     "report": "Segnala",
     "signInToReport": "Accedi per segnalare"
   },

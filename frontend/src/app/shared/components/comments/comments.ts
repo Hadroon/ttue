@@ -49,6 +49,7 @@ export class Comments implements OnInit, OnChanges {
   @Output() voteComment = new EventEmitter<string>();
   @Output() sortChange = new EventEmitter<CommentSort>();
   @Output() loadMore = new EventEmitter<void>();
+  @Output() commentUpdated = new EventEmitter<{ id: string; content: string }>();
 
   private authGuard = inject(AuthGuardService);
   private apiService = inject(ApiService);
@@ -93,6 +94,10 @@ export class Comments implements OnInit, OnChanges {
   expandedReplies = signal<ReadonlySet<string>>(new Set());
   sortBy = signal<CommentSort>('recent');
   showCommentBox = signal(false);
+  editingId = signal<string | null>(null);
+  editText = signal('');
+  editSaving = signal(false);
+  editError = signal<string | null>(null);
   // Top-level comments posted locally since the last totalCount from the server
   private addedSinceLoad = signal(0);
 
@@ -160,6 +165,7 @@ export class Comments implements OnInit, OnChanges {
     return {
       id: String(c.id),
       author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
+      authorId: c.authorId,
       authorUsername: c.authorUsername,
       content: c.content,
       createdAt: new Date(c.createdAt || c.created_at || Date.now()),
@@ -289,6 +295,7 @@ export class Comments implements OnInit, OnChanges {
           const newComment: Comment = {
             id: String(c.id),
             author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
+            authorId: c.authorId,
             authorUsername: c.authorUsername,
             content: c.content,
             createdAt: new Date(c.createdAt || Date.now()),
@@ -347,6 +354,7 @@ export class Comments implements OnInit, OnChanges {
           const newReply: Comment = {
             id: String(c.id),
             author: c.authorDisplayName || c.authorUsername || this.transloco.translate('common.anonymous'),
+            authorId: c.authorId,
             authorUsername: c.authorUsername,
             content: c.content,
             createdAt: new Date(c.createdAt || Date.now()),
@@ -386,6 +394,45 @@ export class Comments implements OnInit, OnChanges {
 
     // Emit event to parent component to handle the vote
     this.voteComment.emit(commentId);
+  }
+
+  canEdit(comment: Comment): boolean {
+    const user = this.authService.currentUser();
+    return !!user && comment.authorId != null && comment.authorId === user.id && !comment.isMarked;
+  }
+
+  startEdit(comment: Comment) {
+    this.editingId.set(comment.id);
+    this.editText.set(comment.content);
+    this.editError.set(null);
+  }
+
+  cancelEdit() {
+    this.editingId.set(null);
+    this.editText.set('');
+    this.editError.set(null);
+  }
+
+  saveEdit(commentId: string) {
+    const content = this.editText().trim();
+    if (!content || this.editSaving()) {
+      return;
+    }
+    this.editSaving.set(true);
+    this.editError.set(null);
+    this.apiService.updateComment(Number(commentId), content).subscribe({
+      next: () => {
+        this.allComments = this.allComments.map(c => c.id === commentId ? { ...c, content } : c);
+        this.editSaving.set(false);
+        this.cancelEdit();
+        this.filterAndSortComments();
+        this.commentUpdated.emit({ id: commentId, content });
+      },
+      error: () => {
+        this.editSaving.set(false);
+        this.editError.set(this.transloco.translate('common.saveFailed'));
+      }
+    });
   }
 
   private targetFields(): { ideaId?: number; challengeId?: number; draftId?: number } {

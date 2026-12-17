@@ -8,6 +8,8 @@ import { ContentActionsMenu } from '../content-actions-menu/content-actions-menu
 import { Comments } from '../comments/comments';
 import { ShareButton } from '../share-button/share-button';
 import { challengePath } from '../../utils/challenge-url';
+import { ApiService } from '../../services/api.service';
+import { AuthService } from '../../services/auth.service';
 
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { LocalDatePipe } from '../../i18n/display-pipes';
@@ -28,6 +30,15 @@ export class ChallengeIdeas implements OnInit {
   @Input() totalCount?: number;
   @Input() showStepBadge: boolean = true;
   @Output() voteIdea = new EventEmitter<string>();
+  @Output() ideaUpdated = new EventEmitter<{ id: string; title: string; description: string }>();
+
+  private readonly apiService = inject(ApiService);
+  private readonly authService = inject(AuthService);
+  readonly editingId = signal<string | null>(null);
+  readonly editTitle = signal('');
+  readonly editDescription = signal('');
+  readonly editSaving = signal(false);
+  readonly editError = signal<string | null>(null);
 
   isExpanded = false;
   filteredIdeas: Idea[] = [];
@@ -176,6 +187,47 @@ export class ChallengeIdeas implements OnInit {
 
   onVoteIdea(ideaId: string) {
     this.voteIdea.emit(ideaId);
+  }
+
+  canEdit(idea: Idea): boolean {
+    const user = this.authService.currentUser();
+    return !!user && idea.authorId != null && idea.authorId === user.id && !idea.isMarked;
+  }
+
+  startEdit(idea: Idea) {
+    this.editingId.set(idea.id);
+    this.editTitle.set(idea.title);
+    this.editDescription.set(idea.description);
+    this.editError.set(null);
+  }
+
+  cancelEdit() {
+    this.editingId.set(null);
+    this.editError.set(null);
+  }
+
+  saveEdit(idea: Idea) {
+    const title = this.editTitle().trim();
+    const description = this.editDescription().trim();
+    if (!title || !description || this.editSaving()) {
+      return;
+    }
+    this.editSaving.set(true);
+    this.editError.set(null);
+    this.apiService.updateIdea(Number(idea.id), { title, content: description }).subscribe({
+      next: () => {
+        // Shown right away; the parent can also refresh its own copy via ideaUpdated
+        idea.title = title;
+        idea.description = description;
+        this.editSaving.set(false);
+        this.editingId.set(null);
+        this.ideaUpdated.emit({ id: idea.id, title, description });
+      },
+      error: () => {
+        this.editSaving.set(false);
+        this.editError.set(this.transloco.translate('common.saveFailed'));
+      }
+    });
   }
 
   getStatusClass(status: string): string {

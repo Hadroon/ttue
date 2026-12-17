@@ -31,6 +31,13 @@
               [ariaLabel]="t('challengeCard.share')">
             </app-share-button>
             <app-ai-assist [resolveContext]="aiContext"></app-ai-assist>
+            <app-content-actions-menu
+              contentType="challenge"
+              [contentId]="challenge()!.id"
+              [contentLabel]="challenge()!.title"
+              [canEdit]="canEditChallenge()"
+              (edit)="startChallengeEdit()">
+            </app-content-actions-menu>
           </div>
         </div>
         @if (followError()) {
@@ -80,7 +87,28 @@
 
   @if (activeSection() === 'challenge') {
       <article class="card-body" id="challenge">
-        @if (challenge()) {
+        @if (challenge() && editingChallenge()) {
+          <div class="challenge-edit">
+            <label class="challenge-edit-label" for="challenge-edit-title">{{ t('addChallenge.title') }}</label>
+            <input id="challenge-edit-title" class="challenge-edit-title" type="text" maxlength="200" required
+              [ngModel]="challengeEditTitle()" (ngModelChange)="challengeEditTitle.set($event)">
+            <app-rich-text-editor
+              [label]="t('addChallenge.description')"
+              required
+              [ngModel]="challengeEditDescription()"
+              (ngModelChange)="challengeEditDescription.set($event)">
+            </app-rich-text-editor>
+            @if (challengeEditError()) {
+              <p class="challenge-edit-error" role="alert">{{ challengeEditError() }}</p>
+            }
+            <div class="challenge-edit-actions">
+              <button type="button" class="btn" (click)="cancelChallengeEdit()" [disabled]="challengeEditSaving()">{{ t('common.cancel') }}</button>
+              <button type="button" class="btn primary" (click)="saveChallengeEdit()" [disabled]="!canSaveChallengeEdit()">
+                {{ challengeEditSaving() ? t('common.saving') : t('common.save') }}
+              </button>
+            </div>
+          </div>
+        } @else if (challenge()) {
           <div class="document-body rich-text" [innerHTML]="challenge()!.description"></div>
         } @else if (loadingChallenge()) {
           <p class="document-body">{{ t('workbench.loadingChallenge') }}</p>
@@ -129,7 +157,8 @@
               [loadingMore]="commentsLoadingMore()"
               (sortChange)="onCommentsSortChange($event)"
               (loadMore)="onLoadMoreComments()"
-              (voteComment)="onVoteComment($event)">
+              (voteComment)="onVoteComment($event)"
+              (commentUpdated)="onCommentUpdated($event)">
             </app-comments>
           }
         </div>
@@ -384,7 +413,8 @@
           [allIdeas]="mappedIdeas()"
           [compact]="false"
           [showStepBadge]="false"
-          (voteIdea)="onVoteIdea($event)">
+          (voteIdea)="onVoteIdea($event)"
+          (ideaUpdated)="onIdeaUpdated($event)">
         </app-challenge-ideas>
       }
     </div>

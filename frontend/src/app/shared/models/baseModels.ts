@@ -3,6 +3,7 @@ export interface Idea {
   title: string;
   description: string;
   author: string;
+  authorId?: number;
   authorUsername?: string;
   votes: number;
   voted?: boolean;
@@ -69,6 +70,7 @@ export interface ChallengeDraftProposal {
 export interface Comment {
   id: string;
   author: string;
+  authorId?: number;
   authorUsername?: string;
   authorRole?: string;
   content: string;

@@ -403,6 +403,47 @@
   margin: 0;
 }
 
+.idea-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.idea-edit-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+textarea.idea-edit-input {
+  resize: vertical;
+}
+
+.idea-edit-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px rgba(110, 168, 255, 0.2);
+}
+
+.idea-edit-error {
+  color: var(--color-error, #dc2626);
+  font-size: 13px;
+  margin: 0;
+}
+
+.idea-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
 .idea-description-mini,
 .idea-footer {
   padding-left: 0;

@@ -913,6 +913,11 @@ export class ApiService {
     return this.http.get<Challenge>(`${this.baseUrl}/challenges/${challengeId}`);
   }
 
+  /** Update the title and description of a challenge (its creator only). */
+  updateChallenge(challengeId: number, data: { title: string; description: string }) {
+    return this.http.put<Pick<Challenge, 'id' | 'title' | 'description' | 'updatedAt'>>(`${this.baseUrl}/challenges/${challengeId}`, data);
+  }
+
   /**
    * Create a new challenge
    */

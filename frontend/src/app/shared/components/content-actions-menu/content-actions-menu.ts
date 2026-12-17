@@ -1,4 +1,4 @@
-import { Component, Input, inject, HostListener, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from '../../services/auth.service';
@@ -16,6 +16,9 @@ export class ContentActionsMenu {
   @Input() contentType!: 'idea' | 'comment' | 'challenge';
   @Input() contentId!: string | number;
   @Input() contentLabel: string = 'this content';
+  // Shows an Edit item; the parent decides who may edit (usually the author)
+  @Input() canEdit = false;
+  @Output() edit = new EventEmitter<void>();
 
   isOpen = false;
 
@@ -37,6 +40,12 @@ export class ContentActionsMenu {
     if (!this.elementRef.nativeElement.contains(event.target)) {
       this.isOpen = false;
     }
+  }
+
+  onEdit(event: MouseEvent) {
+    event.stopPropagation();
+    this.isOpen = false;
+    this.edit.emit();
   }
 
   openFlagModal(event: MouseEvent) {
