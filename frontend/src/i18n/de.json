@@ -33,7 +33,7 @@
     "addChallenge": "Herausforderung hinzufügen",
     "openMenu": "Menü öffnen",
     "signInModalTitle": "Anmelden",
-    "signInModalMessage": "Melde dich an, um an Diskussionen teilzunehmen und Vorschläge zu erstellen"
+    "signInModalMessage": "Melde dich an, um Herausforderungen und Ideen zu posten, abzustimmen und zu kommentieren."
   },
   "footer": {
     "tagline": "Ein offenes, überparteiliches Bürgerprojekt für hochwertige Beteiligung.",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Melde dich an, um dein Profil zu sehen.",
-    "notExist": "Dieses Bürgerprofil gibt es nicht.",
-    "loadFailed": "Das Bürgerprofil konnte nicht geladen werden.",
+    "notExist": "Dieses Profil gibt es nicht.",
+    "loadFailed": "Das Profil konnte nicht geladen werden.",
     "updatesFailed": "Die Neuigkeiten von Personen, denen du folgst, konnten nicht geladen werden.",
     "followFailed": "Der Folgen-Status konnte nicht geändert werden.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Dabei seit",
     "website": "Website",
     "visitWebsite": "Website besuchen",
-    "civicAuthority": "Bürgerautorität",
+    "civicAuthority": "Reputation",
     "totalReputation": "Gesamtreputation",
     "progressTo": "Fortschritt zu: {{ rank }}",
     "pointsTo": "Noch {{ points }} Punkte bis {{ rank }}",
-    "highestRank": "Höchster Bürgerrang erreicht",
-    "competenceMap": "Kompetenzkarte",
+    "highestRank": "Höchster Rang erreicht",
+    "competenceMap": "Reputation nach Bereich",
     "domainReputation": "Reputation nach Bereichen",
     "edit": "Profil bearbeiten",
     "publicRecord": "Öffentliches Protokoll",
-    "activityTitle": "Bürgeraktivität und Rechenschaft",
+    "activityTitle": "Aktivität und Beiträge",
     "sections": "Profilbereiche",
     "tabActivity": "Aktivität",
     "tabContributions": "Beiträge",
@@ -839,11 +839,11 @@
     "links": "Links",
     "actions": "Aktionen",
     "loadingChallenge": "Herausforderung wird geladen...",
-    "emptyTitle": "Verfasse ausführliche Entwürfe mit Präzision.",
-    "emptyText": "Nutze die Werkstatt, um gut belegte Entwürfe zu erarbeiten und Versionen zu vergleichen, bevor sie die Gemeinschaft erreichen.",
+    "emptyTitle": "Schreibt die Lösung gemeinsam.",
+    "emptyText": "Hier entsteht der gemeinsame Entwurf für eine Herausforderung. Jede gespeicherte Änderung bleibt erhalten.",
     "editorPanel": "Editor",
     "draftWorkspace": "Entwurfswerkstatt",
-    "draftWorkspaceText": "Formatiere Inhalte, belege sie mit Quellen und verfeinere deinen Text für die Veröffentlichung.",
+    "draftWorkspaceText": "Schreib und formatiere den Entwurf, nenne deine Quellen und reiche deine Änderungen ein.",
     "draftMeta": "Erstellt von {{ creator }} • Zuletzt aktualisiert: {{ date }}",
     "draftShareTitle": "Entwurf: {{ title }}",
     "shareDraft": "Diesen Entwurf teilen",
@@ -853,7 +853,7 @@
     "quote": "Zitat",
     "loadingDraft": "Entwurf wird geladen...",
     "noDraft": "Für diese Herausforderung wurde noch kein Entwurf erstellt.",
-    "noDraftHintHtml": "Klick auf <strong>Bearbeiten</strong>, um den ersten Entwurf zu schreiben, oder auf <strong>Stand speichern</strong>, um deine Arbeit zu sichern.",
+    "noDraftHintHtml": "Klick auf <strong>Bearbeiten</strong>, um den ersten Entwurf zu schreiben, und dann auf <strong>Änderungen speichern</strong>.",
     "formattingControls": "Formatierung",
     "clear": "Entfernen",
     "articleEditor": "Entwurfs-Editor",
@@ -863,7 +863,7 @@
     "saveChanges": "Änderungen speichern",
     "revert": "Auf gespeicherten Stand zurücksetzen",
     "resetTemplate": "Auf Vorlage zurücksetzen",
-    "snapshotNote": "Gespeicherte Stände halten das genaue Markup für rechtliche Prüfungen und Änderungsprotokolle fest.",
+    "snapshotNote": "Jede gespeicherte Fassung bleibt erhalten, sodass alle sehen können, wie sich der Text verändert hat.",
     "diffPanel": "Vergleich",
     "liveDiff": "Live-Vergleich",
     "liveDiffText": "Sieh dir an, wie der Entwurf vom zuletzt gespeicherten Stand abweicht.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "Von der Gemeinschaft eingereichte Ideen zu dieser Herausforderung, nach Stimmen sortiert.",
     "loadingIdeas": "Ideen werden geladen...",
     "communityMood": "Stimmung der Gemeinschaft",
-    "communityPreview": "Vorschau für die Gemeinschaft",
     "wouldSupport": "Würdest du diesen Entwurf unterstützen?",
-    "voteDescription": "Stimme ab, um zu zeigen, ob der Text reif für die öffentliche Beratung ist. Du kannst deine Meinung bis zur Veröffentlichung jederzeit ändern.",
-    "voteFooter": "Für Mitwirkende mit Bearbeitungsrechten werden die Stimmen in Echtzeit aktualisiert.",
+    "voteDescription": "Zeig, ob du ihn unterstützt, damit alle sehen, wie viel Rückhalt er hat. Du kannst deine Stimme jederzeit ändern.",
     "draftDiff": "Vergleich zum Entwurf"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "Die Werkzeuge unten sind eine frühe Version: Was du hinzufügst, wird auf der Plattform gespeichert und anderen dort gezeigt, wo es geteilt wird. Treuhand, Verifizierung und sichere Übermittlung sind noch nicht in Betrieb. Eine Aufgabe auf der Aufgabenbörse zu finanzieren ist eine echte Spende über Stripe. Jeder Abschnitt sagt, was funktioniert und was nicht.",
       "items": {
         "legal": {
-          "title": "Rechtliche Schritte & strategische Prozessführung",
-          "summary": "Wenn Institutionen die Forderungen der Gemeinschaft ignorieren, zwingt sie oft der Rechtsweg zum Handeln.",
+          "title": "Rechtliche Schritte",
+          "summary": "Wenn Regeln gebrochen werden, kann ein gut vorbereitetes Verfahren ihnen Geltung verschaffen.",
           "includes": {
             "caseFiles": "Fallakten und Einreichungen",
             "evidenceVault": "Beweisarchiv mit Hashwerten",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Wirtschaftlicher & Marktdruck",
-          "summary": "Boykotte, Buykotte und Divestment: Organisierter wirtschaftlicher Druck erzwingt schnellere Reaktionen.",
+          "title": "Wirtschaftlicher Druck",
+          "summary": "Boykotte, Buykotte und Divestment: Entscheide, wohin dein Geld fließt.",
           "includes": {
             "targets": "Ziele und Zuordnung von Untermarken",
             "alternatives": "Ethische Alternativen",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Direkte Aktion & alternative Infrastruktur",
-          "summary": "Statt um Erlaubnis zu bitten, ein Problem zu lösen: parallele, selbstverwaltete Lösungen aufbauen.",
+          "title": "Direkte Aktion",
+          "summary": "Vor Ort anpacken: kleine, konkrete Aufgaben finanzieren und organisieren.",
           "includes": {
             "bountyBoard": "Bürger-Aufgabenbörse",
             "skillMatcher": "Fähigkeiten-Abgleich",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Gesetzesinitiativen & direkte Lobbyarbeit",
+          "title": "Politik & Lobbyarbeit",
           "summary": "Entwirf den Text und leg ihn denen vor, die entscheiden.",
           "includes": {
             "legislativeStudio": "Gesetzeswerkstatt mit Vergleichen",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Informationskampagnen & Aktionärsaktivismus",
+          "title": "Informationskampagnen",
           "summary": "Teile offenes Kampagnenmaterial und koordiniere Kleinaktionäre.",
           "includes": {
             "mediaLibrary": "Medien- und Meme-Bibliothek",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Proteste & öffentliche Versammlungen",
+          "title": "Proteste",
           "summary": "Zeig, wo und wann sich Menschen treffen – mit Karte und Link zu den Organisierenden.",
           "includes": {
             "events": "Veranstaltungen mit Datum und Ort",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Ort oder Koordinaten",
       "device": "Rohe Gerätemetadaten",
       "devicePlaceholder": "Kamera- / Sensormodell, Firmware, Einstellungen",
-      "affidavit": "Ich versichere an Eides statt, dass dieser Beweis echt und unverändert ist.",
+      "affidavit": "Ich bestätige nach bestem Wissen, dass dieser Beweis echt und unverändert ist.",
       "hashing": "Hashwert wird berechnet…",
       "recordEvidence": "Beweis erfassen",
       "capturedInfo": "Aufgenommen am {{ date }} in {{ location }} · {{ size }} Bytes",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Medien- und Meme-Werkstatt",
+      "mediaTitle": "Medienbibliothek",
       "mediaLead": "Eine gemeinsame Bibliothek offenen Kampagnenmaterials: Infografiken, Logos, kurze Videos und Pressemappen. Füge einen Link zum Speicherort der Datei hinzu und gib ihre Lizenz an.",
       "noMedia": "Noch kein Material. Teile unten das erste.",
       "mediaTypes": {

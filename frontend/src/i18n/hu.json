@@ -33,7 +33,7 @@
     "addChallenge": "Kihívás hozzáadása",
     "openMenu": "Menü megnyitása",
     "signInModalTitle": "Bejelentkezés",
-    "signInModalMessage": "Jelentkezz be, hogy részt vehess a beszélgetésekben és javaslatokat tehess"
+    "signInModalMessage": "Jelentkezz be, hogy kihívásokat és ötleteket oszthass meg, szavazhass és hozzászólhass."
   },
   "footer": {
     "tagline": "Nyitott, pártsemleges civil kezdeményezés a minőségi részvételért.",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Jelentkezz be a profilod megtekintéséhez.",
-    "notExist": "Ez a civil profil nem létezik.",
-    "loadFailed": "Nem sikerült betölteni a civil profilt.",
+    "notExist": "Ez a profil nem létezik.",
+    "loadFailed": "Nem sikerült betölteni a profilt.",
     "updatesFailed": "Nem sikerült betölteni a követett emberek frissítéseit.",
     "followFailed": "Nem sikerült frissíteni a követést.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Csatlakozott",
     "website": "Weboldal",
     "visitWebsite": "Weboldal megnyitása",
-    "civicAuthority": "Civil tekintély",
+    "civicAuthority": "Hírnév",
     "totalReputation": "Összes hírnév",
     "progressTo": "Előrehaladás a következő rangig: {{ rank }}",
     "pointsTo": "még {{ points }} pont a következő rangig ({{ rank }})",
-    "highestRank": "Elérte a legmagasabb civil rangot",
-    "competenceMap": "Kompetenciatérkép",
+    "highestRank": "Elérte a legmagasabb rangot",
+    "competenceMap": "Hírnév területenként",
     "domainReputation": "Hírnév területenként",
     "edit": "Profil szerkesztése",
     "publicRecord": "Nyilvános adatlap",
-    "activityTitle": "Civil tevékenység és elszámoltathatóság",
+    "activityTitle": "Tevékenység és hozzájárulások",
     "sections": "Profil részei",
     "tabActivity": "Tevékenység",
     "tabContributions": "Hozzájárulások",
@@ -839,11 +839,11 @@
     "links": "Linkek",
     "actions": "Akciók",
     "loadingChallenge": "Kihívás betöltése...",
-    "emptyTitle": "Írj hosszú tervezeteket precízen.",
-    "emptyText": "A műhelyben bizonyítékokkal alátámasztott tervezeteket írhatsz, és összevetheted a változatokat, mielőtt a közösség elé kerülnének.",
+    "emptyTitle": "Írjátok meg együtt a megoldást.",
+    "emptyText": "Itt készül egy kihívás közös tervezete. Minden mentett változás megmarad.",
     "editorPanel": "Szerkesztőpanel",
     "draftWorkspace": "Tervezet-munkaterület",
-    "draftWorkspaceText": "Formázd a tartalmat, hivatkozz bizonyítékokra, és csiszold a szöveget a közzétételhez.",
+    "draftWorkspaceText": "Írd és formázd a tervezetet, hivatkozz a forrásaidra, és küldd be a változtatásaidat.",
     "draftMeta": "Létrehozta: {{ creator }} • Utoljára frissítve: {{ date }}",
     "draftShareTitle": "Tervezet: {{ title }}",
     "shareDraft": "Tervezet megosztása",
@@ -853,7 +853,7 @@
     "quote": "Idézet",
     "loadingDraft": "Tervezet betöltése...",
     "noDraft": "Ehhez a kihíváshoz még nem készült tervezet.",
-    "noDraftHintHtml": "Kattints a <strong>Szerkesztés</strong> gombra az első tervezet megírásához, vagy a <strong>Mentés</strong> gombra a munkád rögzítéséhez.",
+    "noDraftHintHtml": "Kattints a <strong>Szerkesztés</strong> gombra az első tervezet megírásához, majd a <strong>Változások mentése</strong> gombra.",
     "formattingControls": "Formázási eszközök",
     "clear": "Törlés",
     "articleEditor": "Tervezetszerkesztő",
@@ -863,7 +863,7 @@
     "saveChanges": "Változások mentése",
     "revert": "Vissza a mentett változatra",
     "resetTemplate": "Vissza a sablonhoz",
-    "snapshotNote": "A mentett változatok a pontos jelölést rögzítik a jogi ellenőrzéshez és a változásnaplókhoz.",
+    "snapshotNote": "Minden mentett változat megmarad, így bárki láthatja, hogyan változott a szöveg.",
     "diffPanel": "Eltéréspanel",
     "liveDiff": "Élő eltérések",
     "liveDiffText": "Nézd meg, miben tér el a tervezet a legutóbb mentett változattól.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "A közösség által beküldött ötletek ehhez a kihíváshoz, szavazatok szerint rendezve.",
     "loadingIdeas": "Ötletek betöltése...",
     "communityMood": "Közösségi hangulat",
-    "communityPreview": "Közösségi előnézet",
     "wouldSupport": "Támogatnád ezt a tervezetet?",
-    "voteDescription": "Szavazz, hogy jelezd, készen áll-e a nyilvános vitára. A közzétételig bármikor meggondolhatod magad.",
-    "voteFooter": "A szerkesztési joggal rendelkezők valós időben látják a szavazatok alakulását.",
+    "voteDescription": "Jelezd, támogatod-e, hogy mindenki lássa, mekkora a támogatottsága. A szavazatodat bármikor megváltoztathatod.",
     "draftDiff": "Tervezet eltérései"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "Az alábbi eszközök korai változatok: amit hozzáadsz, az a platformon mentésre kerül, és mások is látják ott, ahol megosztják, de a letéti kezelés, az ellenőrzés és a biztonságos dokumentumleadás még nem működik. Egy feladat finanszírozása a feladattáblán valódi adomány a Stripe-on keresztül. Minden rész leírja, mi működik és mi nem.",
       "items": {
         "legal": {
-          "title": "Jogi lépések és stratégiai pereskedés",
-          "summary": "Ha az intézmények figyelmen kívül hagyják a közösség követeléseit, a jogi keretek gyakran rákényszerítik őket a teljesítésre.",
+          "title": "Jogi lépések",
+          "summary": "Ha valaki megszegi a szabályokat, egy jól előkészített per érvényt szerezhet nekik.",
           "includes": {
             "caseFiles": "Ügyiratok és beadványok",
             "evidenceVault": "Bizonyítéktár hash-eléssel",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Gazdasági és piaci nyomás",
-          "summary": "Bojkott, tudatos vásárlás és tőkekivonás: a szervezett gazdasági nyomás gyorsabb választ kényszerít ki.",
+          "title": "Gazdasági nyomás",
+          "summary": "Bojkott, tudatos vásárlás és tőkekivonás: döntsd el, hová megy a pénzed.",
           "includes": {
             "targets": "Célpontok és almárkák feltérképezése",
             "alternatives": "Etikus alternatívák",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Közvetlen cselekvés és alternatív infrastruktúra",
-          "summary": "Ahelyett, hogy engedélyt kérnél egy probléma megoldására, építs párhuzamos, önszerveződő megoldásokat.",
+          "title": "Közvetlen cselekvés",
+          "summary": "Oldd meg helyben: finanszírozz és szervezz kis, konkrét feladatokat.",
           "includes": {
             "bountyBoard": "Közösségi feladattábla",
             "skillMatcher": "Készségek szerinti párosítás",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Szabályozási javaslatok és közvetlen lobbizás",
+          "title": "Szakpolitika és lobbi",
           "summary": "Írd meg a szöveget, aztán juttasd el azokhoz, akik döntenek.",
           "includes": {
             "legislativeStudio": "Jogszabályszerkesztő változáskövetéssel",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Információs hadviselés és részvényesi aktivizmus",
+          "title": "Tájékoztató kampányok",
           "summary": "Ossz meg szabadon használható kampányanyagokat, és hangold össze a kisrészvényeseket.",
           "includes": {
             "mediaLibrary": "Média- és mémtár",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Tüntetések és nyilvános gyűlések",
+          "title": "Tüntetések",
           "summary": "Mutasd meg, hol és mikor gyűlnek össze az emberek, térképpel és a szervezők elérhetőségével.",
           "includes": {
             "events": "Események időponttal és helyszínnel",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Hely vagy koordináták",
       "device": "Eszköz nyers metaadatai",
       "devicePlaceholder": "Kamera / szenzor típusa, firmware, beállítások",
-      "affidavit": "Eskü alatt kijelentem, hogy ez a bizonyíték hiteles és módosítatlan.",
+      "affidavit": "Megerősítem, hogy legjobb tudomásom szerint ez a bizonyíték hiteles és módosítatlan.",
       "hashing": "Hash készítése…",
       "recordEvidence": "Bizonyíték rögzítése",
       "capturedInfo": "Rögzítve: {{ date }}, {{ location }} · {{ size }} bájt",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Média- és mémgyár",
+      "mediaTitle": "Médiatár",
       "mediaLead": "Szabadon használható kampányanyagok közös tára: infografikák, logók, rövid videók és sajtócsomagok. Add meg, hol található a fájl, és milyen licenccel használható.",
       "noMedia": "Még nincs anyag. Oszd meg az elsőt lent.",
       "mediaTypes": {
