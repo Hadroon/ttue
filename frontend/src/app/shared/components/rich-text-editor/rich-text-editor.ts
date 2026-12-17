@@ -14,6 +14,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import { looksLikeMarkdown, markdownToHtml, sanitizePastedHtml } from './paste-format';
+
 type FormatCommand = 'bold' | 'italic' | 'underline' | 'insertUnorderedList' | 'insertOrderedList';
 
 interface ToolbarAction {
@@ -121,10 +123,18 @@ export class RichTextEditor implements ControlValueAccessor, AfterViewInit {
   }
 
   onPaste(event: ClipboardEvent): void {
-    // Paste as plain text to keep markup minimal and predictable
+    // Keep bold, italic, underline, lists, paragraphs and links, cleaned to the toolbar's own tags.
+    // Pasted Markdown (for example from an AI assistant's copy button) becomes the same formatting.
     event.preventDefault();
     const text = event.clipboardData?.getData('text/plain') ?? '';
-    document.execCommand('insertText', false, text);
+    const html = event.clipboardData?.getData('text/html') ?? '';
+    const formatted = (html && sanitizePastedHtml(html)) || (looksLikeMarkdown(text) ? markdownToHtml(text) : '');
+    if (formatted) {
+      document.execCommand('insertHTML', false, formatted);
+    } else {
+      document.execCommand('insertText', false, text);
+    }
+    this.onInput();
   }
 
   apply(command: FormatCommand): void {

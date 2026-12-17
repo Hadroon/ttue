@@ -33,7 +33,7 @@
     "addChallenge": "Ajouter un défi",
     "openMenu": "Ouvrir le menu",
     "signInModalTitle": "Connexion",
-    "signInModalMessage": "Connecte-toi pour participer aux discussions et créer des propositions"
+    "signInModalMessage": "Connecte-toi pour publier des défis et des idées, voter et commenter."
   },
   "footer": {
     "tagline": "Un projet civique ouvert et non partisan pour une participation de qualité.",
@@ -236,7 +236,7 @@
   },
   "home": {
     "titleLine1": "Façonner notre avenir,",
-    "titleLine2": "ensemble et directement.",
+    "titleLine2": "ensemble et en personne.",
     "leadHtml": "Time to unite Earth est une <strong>plateforme open source</strong> où chacun peut nommer un problème, construire une solution avec d'autres et la transformer en action. Les idées sont classées par les votes, les brouillons s'écrivent au grand jour et chaque modification est consignée. <strong>Pas de huis clos, pas de sponsors qui fixent l'ordre du jour.</strong> Le tout fondé sur l'égalité, l'épanouissement personnel et le soin de notre planète.",
     "exploreChallenges": "Découvrir les défis",
     "statsLabel": "Statistiques de la plateforme",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Connecte-toi pour voir ton profil.",
-    "notExist": "Ce profil civique n'existe pas.",
-    "loadFailed": "Impossible de charger le profil civique.",
+    "notExist": "Ce profil n'existe pas.",
+    "loadFailed": "Impossible de charger le profil.",
     "updatesFailed": "Impossible de charger les nouveautés des personnes que tu suis.",
     "followFailed": "Impossible de mettre à jour l'abonnement.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Inscription",
     "website": "Site web",
     "visitWebsite": "Visiter le site web",
-    "civicAuthority": "Autorité civique",
+    "civicAuthority": "Réputation",
     "totalReputation": "Réputation totale",
     "progressTo": "Progression vers {{ rank }}",
     "pointsTo": "{{ points }} points avant {{ rank }}",
-    "highestRank": "Rang civique maximal atteint",
-    "competenceMap": "Carte des compétences",
+    "highestRank": "Rang maximal atteint",
+    "competenceMap": "Réputation par domaine",
     "domainReputation": "Réputation par domaine",
     "edit": "Modifier le profil",
     "publicRecord": "Registre public",
-    "activityTitle": "Activité civique et responsabilité",
+    "activityTitle": "Activité et contributions",
     "sections": "Sections du profil",
     "tabActivity": "Activité",
     "tabContributions": "Contributions",
@@ -839,11 +839,11 @@
     "links": "Liens",
     "actions": "Actions",
     "loadingChallenge": "Chargement du défi...",
-    "emptyTitle": "Rédige des brouillons détaillés avec précision.",
-    "emptyText": "Utilise l'atelier pour rédiger des brouillons riches en preuves et comparer les révisions avant qu'elles n'arrivent dans le fil de la communauté.",
+    "emptyTitle": "Écrivez la solution ensemble.",
+    "emptyText": "Ici s'écrit le brouillon commun d'un défi. Chaque modification enregistrée est conservée.",
     "editorPanel": "Panneau d'édition",
     "draftWorkspace": "Espace de rédaction",
-    "draftWorkspaceText": "Mets en forme le contenu, cite tes preuves et affine ton texte avant publication.",
+    "draftWorkspaceText": "Rédige et mets en forme le brouillon, cite tes sources et envoie tes modifications.",
     "draftMeta": "Créé par {{ creator }} • Dernière mise à jour le {{ date }}",
     "draftShareTitle": "Brouillon : {{ title }}",
     "shareDraft": "Partager ce brouillon",
@@ -853,7 +853,7 @@
     "quote": "Citation",
     "loadingDraft": "Chargement du brouillon...",
     "noDraft": "Aucun brouillon n'a encore été créé pour ce défi.",
-    "noDraftHintHtml": "Clique sur <strong>Modifier</strong> pour commencer le premier brouillon, ou sur <strong>Enregistrer un instantané</strong> pour sauvegarder ton travail.",
+    "noDraftHintHtml": "Clique sur <strong>Modifier</strong> pour commencer le premier brouillon, puis sur <strong>Enregistrer les modifications</strong>.",
     "formattingControls": "Outils de mise en forme",
     "clear": "Effacer",
     "articleEditor": "Éditeur du brouillon",
@@ -863,7 +863,7 @@
     "saveChanges": "Enregistrer les modifications",
     "revert": "Revenir à l'instantané",
     "resetTemplate": "Réinitialiser le modèle",
-    "snapshotNote": "Les instantanés conservent le balisage exact pour l'audit juridique et l'historique des modifications.",
+    "snapshotNote": "Chaque version enregistrée est conservée : chacun peut voir comment le texte a évolué.",
     "diffPanel": "Panneau de comparaison",
     "liveDiff": "Comparaison en direct",
     "liveDiffText": "Vois en quoi le brouillon diffère du dernier instantané enregistré.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "Idées proposées par la communauté pour ce défi, classées par votes.",
     "loadingIdeas": "Chargement des idées...",
     "communityMood": "Humeur de la communauté",
-    "communityPreview": "Aperçu pour la communauté",
     "wouldSupport": "Soutiendrais-tu ce brouillon ?",
-    "voteDescription": "Vote pour indiquer que le texte est prêt pour la délibération publique. Tu peux changer d'avis à tout moment avant la publication.",
-    "voteFooter": "Les résultats des votes se mettent à jour en temps réel pour les personnes ayant accès à l'édition.",
+    "voteDescription": "Indique si tu le soutiens, pour que chacun voie quel appui il reçoit. Tu peux changer ton vote à tout moment.",
     "draftDiff": "Comparaison du brouillon"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "Les outils ci-dessous sont une première version : ce que tu ajoutes est enregistré sur la plateforme et montré aux autres là où c'est partagé, mais le séquestre, la vérification et les dépôts sécurisés ne sont pas encore en service. Financer une mission du tableau des missions passe par un vrai don via Stripe. Chaque section indique ce qui fonctionne et ce qui ne fonctionne pas encore.",
       "items": {
         "legal": {
-          "title": "Action en justice et contentieux stratégique",
-          "summary": "Quand les institutions ignorent les demandes de la communauté, le cadre juridique les oblige souvent à s'y conformer.",
+          "title": "Action en justice",
+          "summary": "Quand des règles sont enfreintes, une action en justice bien préparée peut les faire respecter.",
           "includes": {
             "caseFiles": "Dossiers et pièces de procédure",
             "evidenceVault": "Coffre de preuves avec empreinte numérique",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Pression économique et de marché",
-          "summary": "Boycotts, buycotts et désinvestissement : un levier économique organisé force une réponse plus rapide.",
+          "title": "Pression économique",
+          "summary": "Boycotts, buycotts et désinvestissement : choisis où va ton argent.",
           "includes": {
             "targets": "Cibles et cartographie des sous-marques",
             "alternatives": "Alternatives éthiques",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Action directe et infrastructures alternatives",
-          "summary": "Au lieu de demander la permission de régler un problème, construis des solutions parallèles et autogérées.",
+          "title": "Action directe",
+          "summary": "Agir sur place : finance et organise de petites tâches concrètes.",
           "includes": {
             "bountyBoard": "Tableau des missions citoyennes",
             "skillMatcher": "Mise en relation des compétences",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Propositions législatives et plaidoyer direct",
+          "title": "Politiques publiques et plaidoyer",
           "summary": "Rédige le texte, puis présente-le aux personnes qui décident.",
           "includes": {
             "legislativeStudio": "Atelier législatif avec comparaisons",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Guerre de l'information et activisme actionnarial",
+          "title": "Campagnes d'information",
           "summary": "Partage du matériel de campagne libre et coordonne les petits actionnaires.",
           "includes": {
             "mediaLibrary": "Médiathèque et mèmes",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Manifestations et rassemblements publics",
+          "title": "Manifestations",
           "summary": "Indique où et quand les gens se réunissent, avec une carte et un lien vers les organisateurs.",
           "includes": {
             "events": "Événements avec date et lieu",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Lieu ou coordonnées",
       "device": "Métadonnées brutes de l'appareil",
       "devicePlaceholder": "Modèle d'appareil photo / capteur, firmware, réglages",
-      "affidavit": "J'atteste sur l'honneur que cette preuve est authentique et non modifiée.",
+      "affidavit": "Je confirme, à ma connaissance, que cette preuve est authentique et non modifiée.",
       "hashing": "Hachage…",
       "recordEvidence": "Enregistrer la preuve",
       "capturedInfo": "Capturé le {{ date }} à {{ location }} · {{ size }} octets",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Fabrique de médias et de mèmes",
+      "mediaTitle": "Médiathèque",
       "mediaLead": "Une bibliothèque partagée de matériel de campagne libre : infographies, logos, courtes vidéos et dossiers de presse. Ajoute un lien vers l'endroit où le fichier est hébergé et indique sa licence.",
       "noMedia": "Aucun support pour l'instant. Partage le premier ci-dessous.",
       "mediaTypes": {

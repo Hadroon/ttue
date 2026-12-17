@@ -33,7 +33,7 @@
     "addChallenge": "Add challenge",
     "openMenu": "Open menu",
     "signInModalTitle": "Sign in",
-    "signInModalMessage": "Sign in to participate in discussions and create proposals"
+    "signInModalMessage": "Sign in to post challenges and ideas, vote and comment."
   },
   "footer": {
     "tagline": "An open, nonpartisan civic project for high-quality participation.",
@@ -236,7 +236,7 @@
   },
   "home": {
     "titleLine1": "Shaping our future,",
-    "titleLine2": "together and directly.",
+    "titleLine2": "together and first-hand.",
     "leadHtml": "Time to unite Earth is an <strong>open-source platform</strong> where anyone can name a problem, shape a solution with others, and turn it into action. Ideas are ranked by votes, drafts are written in the open, and every change is on record. <strong>No closed doors, no sponsors setting the agenda.</strong> Built on equality, self-improvement and care for our planet.",
     "exploreChallenges": "Explore challenges",
     "statsLabel": "Platform stats",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Sign in to view your profile.",
-    "notExist": "This civic profile does not exist.",
-    "loadFailed": "The civic profile could not be loaded.",
+    "notExist": "This profile does not exist.",
+    "loadFailed": "The profile could not be loaded.",
     "updatesFailed": "Updates from people you follow could not be loaded.",
     "followFailed": "Follow status could not be updated.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Joined",
     "website": "Website",
     "visitWebsite": "Visit website",
-    "civicAuthority": "Civic authority",
+    "civicAuthority": "Reputation",
     "totalReputation": "Total reputation",
     "progressTo": "Progress to {{ rank }}",
     "pointsTo": "{{ points }} points to {{ rank }}",
-    "highestRank": "Highest civic rank reached",
-    "competenceMap": "Competence map",
+    "highestRank": "Top rank reached",
+    "competenceMap": "Reputation by domain",
     "domainReputation": "Domain reputation",
     "edit": "Edit profile",
     "publicRecord": "Public record",
-    "activityTitle": "Civic activity and accountability",
+    "activityTitle": "Activity and contributions",
     "sections": "Profile sections",
     "tabActivity": "Activity",
     "tabContributions": "Contributions",
@@ -839,11 +839,11 @@
     "links": "Links",
     "actions": "Actions",
     "loadingChallenge": "Loading challenge...",
-    "emptyTitle": "Write long-form drafts with precision.",
-    "emptyText": "Use the workbench to craft evidence-rich drafts and compare revisions before they reach the community feed.",
+    "emptyTitle": "Write the fix together.",
+    "emptyText": "This is where the shared draft for a challenge is written. Every saved change is kept.",
     "editorPanel": "Editor panel",
     "draftWorkspace": "Draft workspace",
-    "draftWorkspaceText": "Format content, cite evidence, and refine your narrative for publication.",
+    "draftWorkspaceText": "Write and format the draft, cite your sources, and send your changes.",
     "draftMeta": "Created by {{ creator }} • Last updated {{ date }}",
     "draftShareTitle": "Draft: {{ title }}",
     "shareDraft": "Share this draft",
@@ -853,7 +853,7 @@
     "quote": "Quote",
     "loadingDraft": "Loading draft...",
     "noDraft": "No draft has been created for this challenge yet.",
-    "noDraftHintHtml": "Click <strong>Edit</strong> to start writing the first draft, or <strong>Save snapshot</strong> to persist your work.",
+    "noDraftHintHtml": "Click <strong>Edit</strong> to start writing the first draft, then <strong>Save changes</strong>.",
     "formattingControls": "Formatting controls",
     "clear": "Clear",
     "articleEditor": "Draft editor",
@@ -863,7 +863,7 @@
     "saveChanges": "Save changes",
     "revert": "Revert to snapshot",
     "resetTemplate": "Reset to template",
-    "snapshotNote": "Snapshots capture the exact markup for legal auditing and change logs.",
+    "snapshotNote": "Every saved version is kept, so anyone can see how the text changed.",
     "diffPanel": "Diff panel",
     "liveDiff": "Live diff",
     "liveDiffText": "Inspect how the draft diverges from the last saved snapshot.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "Community-submitted ideas for this challenge, ranked by votes.",
     "loadingIdeas": "Loading ideas...",
     "communityMood": "Community mood",
-    "communityPreview": "Community preview",
     "wouldSupport": "Would you support this draft?",
-    "voteDescription": "Vote to signal readiness for public deliberation. You can change your mind anytime before publication.",
-    "voteFooter": "Voting tallies refresh in real time for collaborators with edit access.",
+    "voteDescription": "Show whether you back it, so everyone can see how much support it has. You can change your vote at any time.",
     "draftDiff": "Draft diff"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "The tools below are an early version: what you add is saved to the platform and shown to others where it is shared, while escrow, verification and secure drops are not live yet. Funding a bounty-board task takes a real donation through Stripe. Each section says what is and isn't working.",
       "items": {
         "legal": {
-          "title": "Legal Action & Strategic Litigation",
-          "summary": "When institutions ignore community demands, legal frameworks often force them to comply.",
+          "title": "Legal action",
+          "summary": "When rules are being broken, a well-prepared case can get them enforced.",
           "includes": {
             "caseFiles": "Case files and filings",
             "evidenceVault": "Evidence vault with hashing",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Economic & Market Pressure",
-          "summary": "Boycotts, buycotts and divestment: organised economic leverage forces a faster response.",
+          "title": "Economic pressure",
+          "summary": "Boycotts, buycotts and divestment: choose where your money goes.",
           "includes": {
             "targets": "Targets and sub-brand mapping",
             "alternatives": "Ethical alternatives",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Direct Action & Alternative Infrastructure",
-          "summary": "Instead of asking permission to fix a problem, build parallel, self-governing solutions.",
+          "title": "Direct action",
+          "summary": "Fix it locally: fund and organise small, concrete tasks.",
           "includes": {
             "bountyBoard": "Civic bounty board",
             "skillMatcher": "Skill matcher",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Policy Injection & Direct Lobbying",
+          "title": "Policy & lobbying",
           "summary": "Draft the text, then put it in front of the people who decide.",
           "includes": {
             "legislativeStudio": "Legislative studio with diffs",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Information Warfare & Shareholder Activism",
+          "title": "Info campaigns",
           "summary": "Share open campaign material and coordinate small shareholders.",
           "includes": {
             "mediaLibrary": "Media and meme library",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Protests & Public Gatherings",
+          "title": "Protests",
           "summary": "Show where and when people are meeting, with a map and a link to the organisers.",
           "includes": {
             "events": "Events with date and place",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Place or coordinates",
       "device": "Raw device metadata",
       "devicePlaceholder": "Camera / sensor model, firmware, settings",
-      "affidavit": "I confirm under oath that this evidence is authentic and unaltered.",
+      "affidavit": "I confirm that, to the best of my knowledge, this evidence is authentic and unaltered.",
       "hashing": "Hashing…",
       "recordEvidence": "Record evidence",
       "capturedInfo": "Captured {{ date }} at {{ location }} · {{ size }} bytes",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Media and meme factory",
+      "mediaTitle": "Media library",
       "mediaLead": "A shared library of open campaign material: infographics, logos, short videos and press kits. Add a link to where the file is hosted and state its license.",
       "noMedia": "No material yet. Share the first asset below.",
       "mediaTypes": {

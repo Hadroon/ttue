@@ -406,7 +406,7 @@
       @if (activeSection() === 'draft') {
       <aside class="sidebar-sticky draft-vote" [attr.aria-label]="t('workbench.communityMood')">
         <div class="voting-card">
-          <span class="voting-header">{{ t('workbench.communityPreview') }}</span>
+          <span class="voting-header">{{ t('workbench.communityMood') }}</span>
           <h3 class="voting-title">{{ t('workbench.wouldSupport') }}</h3>
           <p class="voting-description">{{ t('workbench.voteDescription') }}</p>
           <div class="tally-grid">
@@ -431,7 +431,6 @@
                     [attr.aria-pressed]="userVote() === 'oppose'"
                     (click)="castVote('oppose')">✕ {{ t('demo.oppose') }}</button>
           </div>
-          <p class="voting-footer">{{ t('workbench.voteFooter') }}</p>
           @if (voteError()) {
             <p class="voting-footer" style="color: var(--color-error, red);">{{ voteError() }}</p>
           }

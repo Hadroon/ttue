@@ -33,7 +33,7 @@
     "addChallenge": "Añadir desafío",
     "openMenu": "Abrir menú",
     "signInModalTitle": "Iniciar sesión",
-    "signInModalMessage": "Inicia sesión para participar en los debates y crear propuestas"
+    "signInModalMessage": "Inicia sesión para publicar desafíos e ideas, votar y comentar."
   },
   "footer": {
     "tagline": "Un proyecto cívico abierto y no partidista para una participación de calidad.",
@@ -236,7 +236,7 @@
   },
   "home": {
     "titleLine1": "Dando forma a nuestro futuro,",
-    "titleLine2": "juntos y de forma directa.",
+    "titleLine2": "juntos y en primera persona.",
     "leadHtml": "Time to unite Earth es una <strong>plataforma de código abierto</strong> donde cualquier persona puede señalar un problema, construir una solución con otras y convertirla en acción. Las ideas se ordenan por votos, los borradores se escriben a la vista de todos y cada cambio queda registrado. <strong>Sin puertas cerradas, sin patrocinadores que marquen la agenda.</strong> Basada en la igualdad, la superación personal y el cuidado de nuestro planeta.",
     "exploreChallenges": "Explorar desafíos",
     "statsLabel": "Estadísticas de la plataforma",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Inicia sesión para ver tu perfil.",
-    "notExist": "Este perfil cívico no existe.",
-    "loadFailed": "No se pudo cargar el perfil cívico.",
+    "notExist": "Este perfil no existe.",
+    "loadFailed": "No se pudo cargar el perfil.",
     "updatesFailed": "No se pudieron cargar las novedades de las personas que sigues.",
     "followFailed": "No se pudo actualizar el seguimiento.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Se unió",
     "website": "Sitio web",
     "visitWebsite": "Visitar el sitio web",
-    "civicAuthority": "Autoridad cívica",
+    "civicAuthority": "Reputación",
     "totalReputation": "Reputación total",
     "progressTo": "Progreso hacia {{ rank }}",
     "pointsTo": "{{ points }} puntos para {{ rank }}",
-    "highestRank": "Rango cívico máximo alcanzado",
-    "competenceMap": "Mapa de competencias",
+    "highestRank": "Rango máximo alcanzado",
+    "competenceMap": "Reputación por ámbito",
     "domainReputation": "Reputación por ámbito",
     "edit": "Editar perfil",
     "publicRecord": "Registro público",
-    "activityTitle": "Actividad cívica y rendición de cuentas",
+    "activityTitle": "Actividad y contribuciones",
     "sections": "Secciones del perfil",
     "tabActivity": "Actividad",
     "tabContributions": "Contribuciones",
@@ -839,11 +839,11 @@
     "links": "Enlaces",
     "actions": "Acciones",
     "loadingChallenge": "Cargando el desafío...",
-    "emptyTitle": "Redacta borradores extensos con precisión.",
-    "emptyText": "Usa el taller para redactar borradores bien documentados y comparar revisiones antes de que lleguen al muro de la comunidad.",
+    "emptyTitle": "Escribe la solución en equipo.",
+    "emptyText": "Aquí se escribe el borrador común de un desafío. Cada cambio guardado se conserva.",
     "editorPanel": "Panel del editor",
     "draftWorkspace": "Espacio de redacción",
-    "draftWorkspaceText": "Da formato al contenido, cita pruebas y pule tu texto antes de publicarlo.",
+    "draftWorkspaceText": "Escribe y da formato al borrador, cita tus fuentes y envía tus cambios.",
     "draftMeta": "Creado por {{ creator }} • Última actualización: {{ date }}",
     "draftShareTitle": "Borrador: {{ title }}",
     "shareDraft": "Compartir este borrador",
@@ -853,7 +853,7 @@
     "quote": "Cita",
     "loadingDraft": "Cargando el borrador...",
     "noDraft": "Todavía no se ha creado ningún borrador para este desafío.",
-    "noDraftHintHtml": "Pulsa <strong>Editar</strong> para empezar el primer borrador o <strong>Guardar instantánea</strong> para conservar tu trabajo.",
+    "noDraftHintHtml": "Pulsa <strong>Editar</strong> para empezar el primer borrador y después <strong>Guardar cambios</strong>.",
     "formattingControls": "Controles de formato",
     "clear": "Borrar",
     "articleEditor": "Editor del borrador",
@@ -863,7 +863,7 @@
     "saveChanges": "Guardar cambios",
     "revert": "Volver a la instantánea",
     "resetTemplate": "Restablecer la plantilla",
-    "snapshotNote": "Las instantáneas guardan el marcado exacto para auditorías legales e historiales de cambios.",
+    "snapshotNote": "Cada versión guardada se conserva, así que cualquiera puede ver cómo cambió el texto.",
     "diffPanel": "Panel de comparación",
     "liveDiff": "Comparación en directo",
     "liveDiffText": "Mira en qué se diferencia el borrador de la última instantánea guardada.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "Ideas enviadas por la comunidad para este desafío, ordenadas por votos.",
     "loadingIdeas": "Cargando ideas...",
     "communityMood": "Opinión de la comunidad",
-    "communityPreview": "Vista previa para la comunidad",
     "wouldSupport": "¿Apoyarías este borrador?",
-    "voteDescription": "Vota para indicar que el texto está listo para el debate público. Puedes cambiar de opinión en cualquier momento antes de la publicación.",
-    "voteFooter": "Los recuentos se actualizan en tiempo real para quienes tienen acceso de edición.",
+    "voteDescription": "Indica si lo apoyas, para que todos vean cuánto respaldo tiene. Puedes cambiar tu voto en cualquier momento.",
     "draftDiff": "Comparación del borrador"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "Las herramientas de abajo son una primera versión: lo que añades se guarda en la plataforma y se muestra a otras personas donde se comparte, pero la custodia de fondos, la verificación y los buzones seguros todavía no funcionan. Financiar una tarea del tablón es una donación real a través de Stripe. Cada sección indica qué funciona y qué no.",
       "items": {
         "legal": {
-          "title": "Acción legal y litigio estratégico",
-          "summary": "Cuando las instituciones ignoran las demandas de la comunidad, el marco legal a menudo las obliga a cumplir.",
+          "title": "Acción legal",
+          "summary": "Cuando se incumplen las normas, un caso bien preparado puede hacer que se respeten.",
           "includes": {
             "caseFiles": "Expedientes y escritos",
             "evidenceVault": "Archivo de pruebas con huella digital",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Presión económica y de mercado",
-          "summary": "Boicots, compras responsables y desinversión: la presión económica organizada fuerza una respuesta más rápida.",
+          "title": "Presión económica",
+          "summary": "Boicots, compras responsables y desinversión: elige adónde va tu dinero.",
           "includes": {
             "targets": "Objetivos y mapa de submarcas",
             "alternatives": "Alternativas éticas",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Acción directa e infraestructura alternativa",
-          "summary": "En lugar de pedir permiso para arreglar un problema, construye soluciones paralelas y autogestionadas.",
+          "title": "Acción directa",
+          "summary": "Arréglalo en tu zona: financia y organiza tareas pequeñas y concretas.",
           "includes": {
             "bountyBoard": "Tablón de tareas cívicas",
             "skillMatcher": "Búsqueda por habilidades",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Propuestas normativas e incidencia directa",
+          "title": "Políticas públicas e incidencia",
           "summary": "Redacta el texto y ponlo delante de quienes deciden.",
           "includes": {
             "legislativeStudio": "Taller legislativo con comparaciones",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Guerra informativa y activismo accionarial",
+          "title": "Campañas informativas",
           "summary": "Comparte material de campaña libre y coordina a pequeños accionistas.",
           "includes": {
             "mediaLibrary": "Mediateca y memes",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Protestas y concentraciones públicas",
+          "title": "Protestas",
           "summary": "Muestra dónde y cuándo se reúne la gente, con un mapa y un enlace a la organización.",
           "includes": {
             "events": "Eventos con fecha y lugar",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Lugar o coordenadas",
       "device": "Metadatos del dispositivo",
       "devicePlaceholder": "Modelo de cámara / sensor, firmware, ajustes",
-      "affidavit": "Declaro bajo juramento que esta prueba es auténtica y no ha sido alterada.",
+      "affidavit": "Confirmo que, a mi leal saber y entender, esta prueba es auténtica y no ha sido alterada.",
       "hashing": "Calculando hash…",
       "recordEvidence": "Registrar prueba",
       "capturedInfo": "Capturada el {{ date }} en {{ location }} · {{ size }} bytes",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Fábrica de medios y memes",
+      "mediaTitle": "Mediateca",
       "mediaLead": "Una biblioteca compartida de material de campaña libre: infografías, logotipos, vídeos cortos y dosieres de prensa. Añade un enlace al lugar donde está alojado el archivo e indica su licencia.",
       "noMedia": "Todavía no hay material. Comparte el primero abajo.",
       "mediaTypes": {

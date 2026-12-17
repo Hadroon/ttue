@@ -33,7 +33,7 @@
     "addChallenge": "Aggiungi una sfida",
     "openMenu": "Apri il menu",
     "signInModalTitle": "Accedi",
-    "signInModalMessage": "Accedi per partecipare alle discussioni e creare proposte"
+    "signInModalMessage": "Accedi per pubblicare sfide e idee, votare e commentare."
   },
   "footer": {
     "tagline": "Un progetto civico aperto e apartitico per una partecipazione di qualità.",
@@ -236,7 +236,7 @@
   },
   "home": {
     "titleLine1": "Costruire il nostro futuro,",
-    "titleLine2": "insieme e direttamente.",
+    "titleLine2": "insieme e in prima persona.",
     "leadHtml": "Time to unite Earth è una <strong>piattaforma open source</strong> dove chiunque può indicare un problema, costruire una soluzione insieme ad altri e trasformarla in azione. Le idee sono ordinate dai voti, le bozze si scrivono alla luce del sole e ogni modifica resta registrata. <strong>Niente porte chiuse, nessuno sponsor che detta l'agenda.</strong> Fondata su uguaglianza, crescita personale e cura del pianeta.",
     "exploreChallenges": "Esplora le sfide",
     "statsLabel": "Statistiche della piattaforma",
@@ -730,8 +730,8 @@
   },
   "profile": {
     "signInToView": "Accedi per vedere il tuo profilo.",
-    "notExist": "Questo profilo civico non esiste.",
-    "loadFailed": "Impossibile caricare il profilo civico.",
+    "notExist": "Questo profilo non esiste.",
+    "loadFailed": "Impossibile caricare il profilo.",
     "updatesFailed": "Impossibile caricare le novità dalle persone che segui.",
     "followFailed": "Impossibile aggiornare lo stato di follow.",
     "activity": {
@@ -768,16 +768,16 @@
     "joined": "Iscrizione",
     "website": "Sito web",
     "visitWebsite": "Visita il sito",
-    "civicAuthority": "Autorevolezza civica",
+    "civicAuthority": "Reputazione",
     "totalReputation": "Reputazione totale",
     "progressTo": "Avanzamento verso: {{ rank }}",
     "pointsTo": "Ancora {{ points }} punti per {{ rank }}",
-    "highestRank": "Grado civico massimo raggiunto",
-    "competenceMap": "Mappa delle competenze",
+    "highestRank": "Grado massimo raggiunto",
+    "competenceMap": "Reputazione per ambito",
     "domainReputation": "Reputazione per ambito",
     "edit": "Modifica profilo",
     "publicRecord": "Registro pubblico",
-    "activityTitle": "Attività civica e responsabilità",
+    "activityTitle": "Attività e contributi",
     "sections": "Sezioni del profilo",
     "tabActivity": "Attività",
     "tabContributions": "Contributi",
@@ -839,11 +839,11 @@
     "links": "Link",
     "actions": "Azioni",
     "loadingChallenge": "Caricamento della sfida...",
-    "emptyTitle": "Scrivi bozze articolate con precisione.",
-    "emptyText": "Usa il laboratorio per costruire bozze ricche di prove e confrontare le revisioni prima che arrivino alla comunità.",
+    "emptyTitle": "Scrivete insieme la soluzione.",
+    "emptyText": "Qui si scrive la bozza condivisa di una sfida. Ogni modifica salvata viene conservata.",
     "editorPanel": "Pannello dell'editor",
     "draftWorkspace": "Spazio di lavoro della bozza",
-    "draftWorkspaceText": "Formatta i contenuti, cita le prove e perfeziona il testo per la pubblicazione.",
+    "draftWorkspaceText": "Scrivi e formatta la bozza, cita le fonti e invia le tue modifiche.",
     "draftMeta": "Creata da {{ creator }} • Ultimo aggiornamento: {{ date }}",
     "draftShareTitle": "Bozza: {{ title }}",
     "shareDraft": "Condividi questa bozza",
@@ -853,7 +853,7 @@
     "quote": "Citazione",
     "loadingDraft": "Caricamento della bozza...",
     "noDraft": "Per questa sfida non è stata ancora creata una bozza.",
-    "noDraftHintHtml": "Clicca su <strong>Modifica</strong> per iniziare a scrivere la prima bozza, oppure su <strong>Salva istantanea</strong> per conservare il tuo lavoro.",
+    "noDraftHintHtml": "Clicca su <strong>Modifica</strong> per iniziare a scrivere la prima bozza, poi su <strong>Salva le modifiche</strong>.",
     "formattingControls": "Controlli di formattazione",
     "clear": "Cancella",
     "articleEditor": "Editor della bozza",
@@ -863,7 +863,7 @@
     "saveChanges": "Salva le modifiche",
     "revert": "Torna all'istantanea",
     "resetTemplate": "Ripristina il modello",
-    "snapshotNote": "Le istantanee conservano il markup esatto per verifiche legali e registri delle modifiche.",
+    "snapshotNote": "Ogni versione salvata viene conservata, così chiunque può vedere come è cambiato il testo.",
     "diffPanel": "Pannello del confronto",
     "liveDiff": "Confronto in tempo reale",
     "liveDiffText": "Controlla in cosa la bozza si discosta dall'ultima istantanea salvata.",
@@ -890,10 +890,8 @@
     "ideasSubtitle": "Idee proposte dalla comunità per questa sfida, ordinate per voti.",
     "loadingIdeas": "Caricamento delle idee...",
     "communityMood": "Umore della comunità",
-    "communityPreview": "Anteprima per la comunità",
     "wouldSupport": "Sosterresti questa bozza?",
-    "voteDescription": "Vota per indicare se il testo è pronto per la discussione pubblica. Puoi cambiare idea in qualsiasi momento prima della pubblicazione.",
-    "voteFooter": "Per chi collabora con diritti di modifica, i voti si aggiornano in tempo reale.",
+    "voteDescription": "Indica se la sostieni, così tutti vedono quanto sostegno ha. Puoi cambiare il tuo voto in qualsiasi momento.",
     "draftDiff": "Confronto della bozza"
   },
   "actions": {
@@ -934,8 +932,8 @@
       "activeBanner": "Gli strumenti qui sotto sono una prima versione: ciò che aggiungi viene salvato sulla piattaforma e mostrato agli altri dove è condiviso, mentre deposito di garanzia, verifica e invio sicuro non sono ancora attivi. Finanziare un compito della bacheca è una vera donazione tramite Stripe. Ogni sezione indica cosa funziona e cosa no.",
       "items": {
         "legal": {
-          "title": "Azione legale e contenzioso strategico",
-          "summary": "Quando le istituzioni ignorano le richieste della comunità, spesso è la legge a costringerle ad adeguarsi.",
+          "title": "Azione legale",
+          "summary": "Quando le regole vengono violate, una causa ben preparata può farle rispettare.",
           "includes": {
             "caseFiles": "Fascicoli e atti",
             "evidenceVault": "Archivio delle prove con hash",
@@ -944,8 +942,8 @@
           }
         },
         "economic": {
-          "title": "Pressione economica e di mercato",
-          "summary": "Boicottaggi, buycott e disinvestimenti: una leva economica organizzata impone risposte più rapide.",
+          "title": "Pressione economica",
+          "summary": "Boicottaggi, buycott e disinvestimenti: scegli dove vanno i tuoi soldi.",
           "includes": {
             "targets": "Obiettivi e mappatura dei sottomarchi",
             "alternatives": "Alternative etiche",
@@ -954,8 +952,8 @@
           }
         },
         "direct": {
-          "title": "Azione diretta e infrastrutture alternative",
-          "summary": "Invece di chiedere il permesso per risolvere un problema, costruisci soluzioni parallele e autogestite.",
+          "title": "Azione diretta",
+          "summary": "Risolvilo sul posto: finanzia e organizza piccoli compiti concreti.",
           "includes": {
             "bountyBoard": "Bacheca dei compiti civici",
             "skillMatcher": "Abbinamento delle competenze",
@@ -964,7 +962,7 @@
           }
         },
         "policy": {
-          "title": "Iniziativa normativa e lobbying diretto",
+          "title": "Politiche e lobbying",
           "summary": "Scrivi il testo, poi mettilo davanti a chi decide.",
           "includes": {
             "legislativeStudio": "Laboratorio legislativo con confronti",
@@ -973,7 +971,7 @@
           }
         },
         "info": {
-          "title": "Guerra dell'informazione e attivismo azionario",
+          "title": "Campagne informative",
           "summary": "Condividi materiali aperti per le campagne e coordina i piccoli azionisti.",
           "includes": {
             "mediaLibrary": "Libreria di media e meme",
@@ -982,7 +980,7 @@
           }
         },
         "protest": {
-          "title": "Proteste e assemblee pubbliche",
+          "title": "Proteste",
           "summary": "Mostra dove e quando le persone si incontrano, con una mappa e un link a chi organizza.",
           "includes": {
             "events": "Eventi con data e luogo",
@@ -1043,7 +1041,7 @@
       "locationPlaceholder": "Luogo o coordinate",
       "device": "Metadati grezzi del dispositivo",
       "devicePlaceholder": "Modello di fotocamera / sensore, firmware, impostazioni",
-      "affidavit": "Dichiaro sotto giuramento che questa prova è autentica e non alterata.",
+      "affidavit": "Confermo che, per quanto a mia conoscenza, questa prova è autentica e non alterata.",
       "hashing": "Calcolo dell'hash…",
       "recordEvidence": "Registra la prova",
       "capturedInfo": "Acquisita il {{ date }} a {{ location }} · {{ size }} byte",
@@ -1258,7 +1256,7 @@
       }
     },
     "info": {
-      "mediaTitle": "Fabbrica di media e meme",
+      "mediaTitle": "Mediateca",
       "mediaLead": "Una libreria condivisa di materiali aperti per le campagne: infografiche, loghi, brevi video e cartelle stampa. Aggiungi un link a dove è ospitato il file e indicane la licenza.",
       "noMedia": "Nessun materiale ancora. Condividi il primo qui sotto.",
       "mediaTypes": {
